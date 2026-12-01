@@ -1,0 +1,257 @@
+version: 1
+meta:
+  title: "Raconter un voyage passé"
+  subject: espagnol
+  level: 4e
+  chapter: "Transports, activités et impressions de voyage"
+  language: fr
+  description: "Vocabulaire des transports, de l'hébergement et des adjectifs, et passé simple à la première personne."
+questions:
+  - id: q1
+    prompt: "Comment dit-on « la voiture » en espagnol ?"
+    choices:
+      - text: "El coche"
+        correct: true
+      - text: "El tren"
+      - text: "El barco"
+      - text: "El autobús"
+    hint: "C'est un transport à quatre roues pour la route."
+    explanation: "« El coche » désigne la voiture. « El tren » est le train, « el barco » le bateau et « el autobús » le bus."
+  - id: q2
+    prompt: "Quel mot espagnol désigne le train ?"
+    choices:
+      - text: "El avión"
+      - text: "El tren"
+        correct: true
+      - text: "La moto"
+      - text: "El crucero"
+    hint: "Ce transport roule sur des rails."
+    explanation: "Le train se dit « el tren »."
+  - id: q3
+    prompt: "Que signifie « el avión » ?"
+    choices:
+      - text: "Le bateau"
+      - text: "Le bus"
+      - text: "L'avion"
+        correct: true
+      - text: "La moto"
+    hint: "Ce transport vole dans le ciel."
+    explanation: "« El avión » signifie l'avion."
+  - id: q4
+    prompt: "Quel mot espagnol désigne le bus ?"
+    choices:
+      - text: "El tren"
+      - text: "El coche"
+      - text: "La moto"
+      - text: "El autobús"
+        correct: true
+    hint: "Le mot ressemble au mot français."
+    explanation: "Le bus se dit « el autobús »."
+  - id: q5
+    prompt: "Que signifie « el crucero » ?"
+    choices:
+      - text: "La croisière"
+        correct: true
+      - text: "Le carrefour"
+      - text: "Le voyage"
+      - text: "Le train"
+    hint: "C'est un voyage en grand bateau."
+    explanation: "« El crucero » signifie la croisière. « El barco » désigne le bateau."
+  - id: q6
+    prompt: "Quel est le genre du mot « moto » en espagnol ?"
+    choices:
+      - text: "Masculin : el moto"
+      - text: "Féminin : la moto"
+        correct: true
+    hint: "Le mot se termine par -o, mais regarde l'article du cours."
+    explanation: "On dit « la moto », avec l'article féminin."
+  - id: q7
+    prompt: "Quelle phrase veut dire « Mon meilleur voyage a eu lieu en avion » ?"
+    choices:
+      - text: "Mi mejor viaje fue en coche."
+      - text: "Mi mejor viaje fue en barco."
+      - text: "Mi mejor viaje fue en tren."
+      - text: "Mi mejor viaje fue en avión."
+        correct: true
+    hint: "Repère le mot qui signifie avion."
+    explanation: "On dit « en avión » pour voyager en avion. Les autres phrases parlent d'un autre transport."
+  - id: q8
+    prompt: "Quelle préposition suit toujours le verbe IR, qui veut dire aller ?"
+    choices:
+      - text: "en"
+      - text: "de"
+      - text: "a"
+        correct: true
+      - text: "por"
+    hint: "Fui ___ la playa."
+    explanation: "Le verbe IR est toujours suivi de la préposition « a », comme dans « fui a la playa »."
+  - id: q9
+    prompt: "Comment dit-on « je suis allé à la plage » ?"
+    choices:
+      - text: "Fui a la playa."
+        correct: true
+      - text: "Hice la playa."
+      - text: "Di a la playa."
+      - text: "Visité la playa."
+    hint: "Utilise le passé simple du verbe IR."
+    explanation: "Le passé simple de IR à la première personne est « fui »."
+  - id: q10
+    prompt: "Quelle est la terminaison du passé simple à la première personne pour un verbe en -AR, comme visitar ?"
+    choices:
+      - text: "-í"
+      - text: "-é"
+        correct: true
+      - text: "-o"
+      - text: "-aba"
+    hint: "Pense à « visité monumentos »."
+    explanation: "Les verbes en -AR prennent -é au passé simple avec « yo » : visité."
+  - id: q11
+    prompt: "Quelle est la terminaison du passé simple à la première personne pour un verbe en -ER ou -IR ?"
+    choices:
+      - text: "-é"
+      - text: "-ó"
+      - text: "-í"
+        correct: true
+      - text: "-ía"
+    hint: "Pense à « comí » et « descubrí »."
+    explanation: "Les verbes en -ER et -IR prennent -í avec « yo » : comí, descubrí."
+  - id: q12
+    prompt: "Que veut dire « Visité monumentos / museos » ?"
+    choices:
+      - text: "J'ai mangé dans des musées."
+      - text: "J'ai visité des monuments et des musées."
+        correct: true
+      - text: "J'ai découvert des lieux."
+      - text: "Je me suis promené dans des musées."
+    hint: "Visitar veut dire visiter."
+    explanation: "« Visité » est le passé simple de visitar : j'ai visité."
+  - id: q13
+    prompt: "Quelle phrase veut dire « J'ai mangé de la nourriture locale » ?"
+    choices:
+      - text: "Descubrí la comida local."
+      - text: "Visité la comida local."
+      - text: "Hice la comida local."
+      - text: "Comí la comida local."
+        correct: true
+    hint: "Le verbe est comer."
+    explanation: "« Comí » est le passé simple de comer à la première personne."
+  - id: q14
+    prompt: "Que signifie « Descubrí lugares » ?"
+    choices:
+      - text: "J'ai découvert des lieux."
+        correct: true
+      - text: "J'ai visité des musées."
+      - text: "J'ai fait des visites."
+      - text: "J'ai mangé des plats locaux."
+    hint: "Descubrir se rapproche de découvrir."
+    explanation: "« Descubrí » est le passé simple de descubrir, et « lugares » veut dire lieux."
+  - id: q15
+    prompt: "Comment dit-on « je me suis promené » ?"
+    choices:
+      - text: "Fui un paseo."
+      - text: "Hice un paseo."
+      - text: "Di un paseo."
+        correct: true
+      - text: "Visité un paseo."
+    hint: "Le verbe est dar, au passé simple."
+    explanation: "On dit « di un paseo », avec le passé simple irrégulier de dar."
+  - id: q16
+    prompt: "Comment dit-on « j'ai fait des visites » ?"
+    choices:
+      - text: "Di visitas."
+      - text: "Fui visitas."
+      - text: "Comí visitas."
+      - text: "Hice visitas."
+        correct: true
+    hint: "Le verbe est hacer, au passé simple."
+    explanation: "Le passé simple irrégulier de hacer à la première personne est « hice »."
+  - id: q17
+    prompt: "Quel verbe correspond à « di », « fui » et « hice » ?"
+    choices:
+      - text: "Dar, ir et hacer"
+        correct: true
+      - text: "Visitar, comer et descubrir"
+      - text: "Dar, comer et visitar"
+      - text: "Ir, hacer et descubrir"
+    hint: "Ce sont trois verbes irréguliers au passé simple."
+    explanation: "« Di » vient de dar, « fui » de ir et « hice » de hacer."
+  - id: q18
+    prompt: "Comment dit-on « une auberge » en espagnol, d'après le cours ?"
+    choices:
+      - text: "Un camping"
+      - text: "Una cabaña"
+      - text: "Un hostal"
+        correct: true
+      - text: "Un hotel resort"
+    hint: "Le mot ressemble au mot français hôtel."
+    explanation: "« Un hostal » désigne une auberge."
+  - id: q19
+    prompt: "Que signifie « una cabaña » ?"
+    choices:
+      - text: "Une cabane"
+        correct: true
+      - text: "Une tente"
+      - text: "Une auberge"
+      - text: "Une plage"
+    hint: "C'est un petit logement en bois."
+    explanation: "« Una cabaña » signifie une cabane."
+  - id: q20
+    prompt: "Dans quel hébergement dort-on sous une tente ?"
+    choices:
+      - text: "Un hotel resort"
+      - text: "Un hostal"
+      - text: "Una cabaña"
+      - text: "Un camping"
+        correct: true
+    hint: "Ce mot est le même qu'en français."
+    explanation: "Un camping est un lieu où l'on installe sa tente."
+  - id: q21
+    prompt: "Quel adjectif espagnol veut dire « magnifique » ?"
+    choices:
+      - text: "Hermoso"
+        correct: true
+      - text: "Increíble"
+      - text: "Memorable"
+      - text: "Espectacular"
+    hint: "Il commence par la lettre h."
+    explanation: "« Hermoso » signifie magnifique, tandis qu'« increíble » signifie incroyable."
+  - id: q22
+    prompt: "Que veut dire l'adjectif « increíble » ?"
+    choices:
+      - text: "Magnifique"
+      - text: "Mémorable"
+      - text: "Spectaculaire"
+      - text: "Incroyable"
+        correct: true
+    hint: "Le mot ressemble au mot français."
+    explanation: "« Increíble » signifie incroyable."
+  - id: q23
+    prompt: "Quel adjectif espagnol veut dire « spectaculaire » ?"
+    choices:
+      - text: "Extraordinario"
+      - text: "Espectacular"
+        correct: true
+      - text: "Genial"
+      - text: "Hermoso"
+    hint: "Il garde presque la même écriture qu'en français."
+    explanation: "« Espectacular » signifie spectaculaire."
+  - id: q24
+    prompt: "Comment dit-on « Ce fut extraordinaire » ?"
+    choices:
+      - text: "Fui extraordinario."
+      - text: "Fue extraordinario."
+        correct: true
+      - text: "Fui extraordinaria."
+      - text: "Fuimos extraordinario."
+    hint: "Le verbe Ser au passé simple s'utilise pour parler d'une chose."
+    explanation: "On dit « fue extraordinario », avec le passé simple irrégulier du verbe Ser."
+  - id: q25
+    prompt: "Quelle expression veut dire « très bien » ?"
+    choices:
+      - text: "Genial"
+      - text: "Muy bien"
+        correct: true
+      - text: "Memorable"
+      - text: "Extraordinario"
+    hint: "Elle est formée de deux mots."
+    explanation: "« Muy bien » signifie très bien."
