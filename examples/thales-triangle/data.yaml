@@ -1,0 +1,181 @@
+version: 1
+meta:
+  title: "Le théorème de Thalès dans le triangle"
+  subject: maths
+  level: 4e
+  chapter: "Théorème de Thalès dans le triangle"
+  language: fr
+  description: "Seize questions avec figures : reconnaître quand utiliser Thalès, écrire la bonne égalité, mettre la rédaction dans l'ordre et calculer une longueur."
+questions:
+  - id: q1
+    prompt: "Dans le triangle ABC, M ∈ [AB] et N ∈ [AC]. Quelle autre condition permet d'utiliser le théorème de Thalès ?"
+    choices:
+      - text: "MN = BC ÷ 2"
+      - text: "ABC est rectangle"
+      - text: "(MN) // (BC)"
+        correct: true
+      - text: "AM = AN"
+    hint: "Le théorème parle de deux droites qui ont la même direction."
+    explanation: "Le théorème de Thalès demande trois conditions : M ∈ [AB], N ∈ [AC] et (MN) // (BC)."
+  - id: q2
+    prompt: "Sur la figure, les droites (UV) et (ST) se coupent en K. Peut-on utiliser le théorème de Thalès dans le triangle RST ?"
+    image: media/thales_droites_secantes.webp
+    choices:
+      - text: "Non, car (UV) et (ST) se coupent"
+        correct: true
+      - text: "Oui, car U et V sont sur les côtés"
+      - text: "Oui, car on peut mesurer les longueurs"
+      - text: "Non, car il faut un triangle rectangle"
+    hint: "Deux droites qui se coupent ne sont jamais parallèles."
+    explanation: "Pour utiliser Thalès, (UV) et (ST) doivent être parallèles. Ici elles se coupent en K : la condition manque."
+  - id: q3
+    prompt: "Sur quelle figure peut-on utiliser le théorème de Thalès dans le triangle EFG ?"
+    image: media/thales_quatre_figures.webp
+    choices:
+      - text: "La figure A"
+      - text: "La figure B"
+        correct: true
+      - text: "La figure C"
+      - text: "La figure D"
+    hint: "Cherche la figure où les trois conditions sont écrites."
+    explanation: "Seule la figure B donne (KL) // (FG), K ∈ [EF] et L ∈ [EG]. Les autres figures ne donnent pas de droites parallèles."
+  - id: q4
+    prompt: "On connaît la hauteur du bâton et la longueur des deux ombres. Quel outil permet de calculer la hauteur du poteau ?"
+    image: media/thales_ombre_poteau.webp
+    choices:
+      - text: "Le théorème de Pythagore"
+      - text: "Le calcul d'une aire"
+      - text: "Le calcul d'un périmètre"
+      - text: "Le théorème de Thalès"
+        correct: true
+    hint: "Repère un petit triangle dans un grand triangle, avec deux côtés parallèles."
+    explanation: "Le bâton et le poteau sont parallèles, et les deux ombres partent du même point. On a la configuration de Thalès : un petit triangle dans un grand triangle."
+  - id: q5
+    prompt: "Sur la figure, (MN) // (BC). Le triangle bleu AMN est…"
+    image: media/thales_amn_abc_couleur.webp
+    choices:
+      - text: "un agrandissement du triangle ABC"
+      - text: "une réduction du triangle ABC"
+        correct: true
+      - text: "une copie exacte du triangle ABC"
+      - text: "un triangle sans lien avec ABC"
+    hint: "Compare la taille du triangle bleu et celle du triangle orange."
+    explanation: "Le triangle AMN a la même forme que ABC, en plus petit. C'est une réduction du triangle ABC."
+  - id: q6
+    prompt: "Sur la figure, (MN) // (BC). Comment sont les longueurs des côtés des triangles AMN et ABC ?"
+    image: media/thales_amn_abc_couleur.webp
+    choices:
+      - text: "Elles sont égales"
+      - text: "Elles sont toutes doublées"
+      - text: "Elles sont proportionnelles"
+        correct: true
+      - text: "Elles sont sans rapport"
+    hint: "Une réduction multiplie toutes les longueurs par le même nombre."
+    explanation: "Les longueurs des côtés de AMN et de ABC sont proportionnelles. C'est ce qu'écrit l'égalité des rapports de Thalès."
+  - id: q7
+    prompt: "Sur la figure, quel point est le sommet commun aux triangles AMN et ABC ?"
+    image: media/thales_amn_abc_couleur.webp
+    choices:
+      - text: "Le point A"
+        correct: true
+      - text: "Le point B"
+      - text: "Le point C"
+      - text: "Le point M"
+    hint: "Cherche le point qui appartient au triangle bleu et au triangle orange."
+    explanation: "Le point A est un sommet du triangle AMN et un sommet du triangle ABC. Les rapports de Thalès partent tous de ce point."
+  - id: q8
+    prompt: "Sur la figure, (DE) // (BC), D ∈ [AB] et E ∈ [AC]. Quelle égalité est juste ?"
+    image: media/thales_ade_abc_couleur.webp
+    choices:
+      - text: "AD/AB = AC/AE = DE/BC"
+      - text: "AD/DB = AE/EC = DE/BC"
+      - text: "AD/AC = AE/AB = DE/BC"
+      - text: "AD/AB = AE/AC = DE/BC"
+        correct: true
+    hint: "Chaque rapport s'écrit : côté du petit triangle sur côté du grand triangle."
+    explanation: "On compare chaque côté du petit triangle ADE au côté correspondant du grand triangle ABC : AD/AB = AE/AC = DE/BC."
+  - id: q9
+    prompt: "Dans l'égalité AD/AB = AE/AC = DE/BC, d'où viennent les longueurs écrites en haut des rapports ?"
+    image: media/thales_ade_abc_couleur.webp
+    choices:
+      - text: "Du grand triangle ABC"
+      - text: "Du petit triangle ADE"
+        correct: true
+      - text: "Des côtés les plus longs"
+      - text: "Du côté [BC] seulement"
+    hint: "Regarde la couleur des segments AD, AE et DE sur la figure."
+    explanation: "AD, AE et DE sont les côtés du petit triangle ADE, en bleu. Ils sont en haut de chaque rapport."
+  - id: q10
+    prompt: "Sur la figure, (BC) // (B'C'). Le triangle A'B'C' agrandit ABC, avec A' = A. Quel côté de A'B'C' correspond au côté [BC] ?"
+    image: media/thales_agrandissement_couleur.webp
+    choices:
+      - text: "Le côté [AB']"
+      - text: "Le côté [AC']"
+      - text: "Le côté [B'C']"
+        correct: true
+      - text: "Le côté [BB']"
+    hint: "Le côté [BC] est en face du sommet commun A."
+    explanation: "[BC] et [B'C'] sont tous les deux en face du sommet A. Ces côtés se correspondent : on écrit le rapport BC/B'C'."
+  - id: q11
+    prompt: "Par quelle phrase commence la rédaction du théorème de Thalès ?"
+    choices:
+      - text: "Je sais que, dans le triangle ABC, (DE) // (BC), D ∈ [AB] et E ∈ [AC]."
+        correct: true
+      - text: "Or, d'après le théorème de Thalès, on a AD/AB = AE/AC = DE/BC."
+      - text: "Je remplace les longueurs par leurs valeurs."
+      - text: "Donc AC = 10 cm."
+    hint: "Avant d'utiliser un théorème, on écrit ce que l'on sait sur la figure."
+    explanation: "On commence par « Je sais que » et les trois conditions. Ensuite seulement, on cite le théorème de Thalès."
+  - id: q12
+    prompt: "Remets la rédaction dans l'ordre. ① Or, d'après le théorème de Thalès : AD/AB = AE/AC = DE/BC. ② Je sais que (DE) // (BC), D ∈ [AB], E ∈ [AC]. ③ Je garde deux rapports et je calcule. ④ Je remplace les longueurs connues. ⑤ Donc AC = 10 cm."
+    choices:
+      - text: "①, ②, ④, ③, ⑤"
+      - text: "②, ④, ①, ③, ⑤"
+      - text: "②, ①, ③, ④, ⑤"
+      - text: "②, ①, ④, ③, ⑤"
+        correct: true
+    hint: "Les conditions d'abord, puis le théorème, puis les nombres, puis la conclusion."
+    explanation: "On écrit : « Je sais que » (②), « Or d'après le théorème de Thalès » (①), on remplace les longueurs (④), on garde deux rapports et on calcule (③), puis « Donc » (⑤)."
+  - id: q13
+    prompt: "Une rédaction commence ainsi : « Je sais que (DE) // (BC) et D ∈ [AB]. » Quelle information manque pour utiliser Thalès ?"
+    choices:
+      - text: "ABC est rectangle"
+      - text: "E ∈ [AC]"
+        correct: true
+      - text: "DE = BC"
+      - text: "AD = AE"
+    hint: "Il faut trois conditions : une sur les droites et une sur chacun des deux points."
+    explanation: "Il faut citer le parallélisme et la position des deux points. Ici, la position de E manque : E ∈ [AC]."
+  - id: q14
+    prompt: "Sur la figure, on cherche AC. Quels deux rapports gardes-tu ?"
+    image: media/thales_calcul_ac.webp
+    choices:
+      - text: "AD/AB et DE/BC"
+      - text: "AE/AC et DE/BC"
+      - text: "AD/AB et AE/AC"
+        correct: true
+      - text: "AD/AE et AB/AC"
+    hint: "Garde le rapport qui contient AC, et un rapport dont tu connais les deux longueurs."
+    explanation: "AE/AC contient la longueur cherchée AC. AD/AB est connu : 3/7,5. On garde donc AD/AB = AE/AC."
+  - id: q15
+    prompt: "Sur la figure, on a 3/7,5 = 4/AC. Quel calcul donne AC ?"
+    image: media/thales_calcul_ac.webp
+    choices:
+      - text: "AC = 7,5 × 4 ÷ 3"
+        correct: true
+      - text: "AC = 3 × 4 ÷ 7,5"
+      - text: "AC = 7,5 × 3 ÷ 4"
+      - text: "AC = 7,5 + 4 − 3"
+    hint: "Fais un produit en croix : multiplie les deux nombres en diagonale, puis divise par le troisième."
+    explanation: "Avec le produit en croix : AC = 7,5 × 4 ÷ 3 = 30 ÷ 3 = 10 cm."
+  - id: q16
+    prompt: "Sur la figure, (DE) // (BC), AD = 2 cm, AB = 5 cm et BC = 8 cm. Combien mesure DE ?"
+    image: media/thales_calcul_de.webp
+    choices:
+      - text: "20 cm"
+      - text: "1,25 cm"
+      - text: "5 cm"
+      - text: "3,2 cm"
+        correct: true
+    hint: "Garde AD/AB = DE/BC, puis fais un produit en croix."
+    explanation: "2/5 = DE/8, donc DE = 8 × 2 ÷ 5 = 16 ÷ 5 = 3,2 cm."

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="'DejaVu Sans', 'Segoe UI', Arial, sans-serif">
+<rect width="960" height="600" fill="#fbfcfe"/>
+<polygon points="470,70 140,530 800,530" fill="#fed7aa" stroke="#ea580c" stroke-width="7" stroke-linejoin="round"/><polygon points="470,70 321.5,277 618.5,277" fill="#bae6fd" stroke="#0284c7" stroke-width="7" stroke-linejoin="round"/><path d="M 463 63 L 477 77 M 463 77 L 477 63" stroke="#1f2937" stroke-width="3"/>
+  <text x="470" y="50.5" font-size="30" font-weight="700" fill="#1f2937" text-anchor="middle">A</text><path d="M 133 523 L 147 537 M 133 537 L 147 523" stroke="#1f2937" stroke-width="3"/>
+  <text x="112.79348093068327" y="553.1414129008947" font-size="30" font-weight="700" fill="#1f2937" text-anchor="middle">B</text><path d="M 793 523 L 807 537 M 793 537 L 807 523" stroke="#1f2937" stroke-width="3"/>
+  <text x="827.2065190693168" y="553.1414129008947" font-size="30" font-weight="700" fill="#1f2937" text-anchor="middle">C</text><path d="M 314.5 270 L 328.5 284 M 314.5 284 L 328.5 270" stroke="#1f2937" stroke-width="3"/>
+  <text x="297.12385248110945" y="270.01276373644805" font-size="30" font-weight="700" fill="#1f2937" text-anchor="middle">M</text><path d="M 611.5 270 L 625.5 284 M 611.5 284 L 625.5 270" stroke="#1f2937" stroke-width="3"/>
+  <text x="642.8761475188905" y="270.01276373644805" font-size="30" font-weight="700" fill="#1f2937" text-anchor="middle">N</text>
+<text x="40" y="60" font-size="28" font-weight="700" fill="#1f2937">(MN) // (BC)</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="'DejaVu Sans', 'Segoe UI', Arial, sans-serif">
+<rect width="960" height="600" fill="#fbfcfe"/>
+<polygon points="130,90 380,540 820,460" fill="#fed7aa" stroke="#ea580c" stroke-width="7" stroke-linejoin="round"/><polygon points="130,90 225,261 392.2,230.6" fill="#bae6fd" stroke="#0284c7" stroke-width="7" stroke-linejoin="round"/><path d="M 123 83 L 137 97 M 123 97 L 137 83" stroke="#1f2937" stroke-width="3"/>
+  <text x="107.39292828523098" y="80.77893744030789" font-size="30" font-weight="700" fill="#1f2937" text-anchor="middle">A</text><path d="M 373 533 L 387 547 M 373 547 L 387 533" stroke="#1f2937" stroke-width="3"/>
+  <text x="369.87616112511324" y="578.7401821246842" font-size="30" font-weight="700" fill="#1f2937" text-anchor="middle">B</text><path d="M 813 453 L 827 467 M 813 467 L 827 453" stroke="#1f2937" stroke-width="3"/>
+  <text x="849.0583289355914" y="477.95744724895707" font-size="30" font-weight="700" fill="#1f2937" text-anchor="middle">C</text><path d="M 218 254 L 232 268 M 218 268 L 232 254" stroke="#1f2937" stroke-width="3"/>
+  <text x="198.77528171635387" y="286.06928793535894" font-size="30" font-weight="700" fill="#1f2937" text-anchor="middle">D</text><path d="M 385.2 223.6 L 399.2 237.6 M 385.2 237.6 L 399.2 223.6" stroke="#1f2937" stroke-width="3"/>
+  <text x="406.37727428090074" y="214.66129931399595" font-size="30" font-weight="700" fill="#1f2937" text-anchor="middle">E</text>
+<text x="560" y="80" font-size="28" font-weight="700" fill="#1f2937">(DE) // (BC)</text>
+<text x="560" y="120" font-size="28" font-weight="700" fill="#1f2937">D ∈ [AB], E ∈ [AC]</text>
+</svg>

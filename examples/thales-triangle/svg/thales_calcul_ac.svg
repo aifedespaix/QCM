@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="'DejaVu Sans', 'Segoe UI', Arial, sans-serif">
+<rect width="960" height="600" fill="#fbfcfe"/>
+<polygon points="120,80 140,540 560,440" fill="none" stroke="#1f2937" stroke-width="4" stroke-linejoin="round"/><line x1="128" y1="264" x2="296" y2="224" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/><path d="M 113 73 L 127 87 M 113 87 L 127 73" stroke="#1f2937" stroke-width="3"/>
+  <text x="105.32247077150267" y="64.3357087665917" font-size="30" font-weight="700" fill="#1f2937" text-anchor="middle">A</text><path d="M 133 533 L 147 547 M 133 547 L 147 533" stroke="#1f2937" stroke-width="3"/>
+  <text x="122.56285418842711" y="574.9120041362021" font-size="30" font-weight="700" fill="#1f2937" text-anchor="middle">B</text><path d="M 553 433 L 567 447 M 553 447 L 567 433" stroke="#1f2937" stroke-width="3"/>
+  <text x="588.7163428189583" y="459.1816850382897" font-size="30" font-weight="700" fill="#1f2937" text-anchor="middle">C</text><path d="M 121 257 L 135 271 M 121 271 L 135 257" stroke="#1f2937" stroke-width="3"/>
+  <text x="98.02831524934821" y="275.8031167282892" font-size="30" font-weight="700" fill="#1f2937" text-anchor="middle">D</text><path d="M 289 217 L 303 231 M 289 231 L 303 217" stroke="#1f2937" stroke-width="3"/>
+  <text x="314.99713370771786" y="211.28128102390036" font-size="30" font-weight="700" fill="#1f2937" text-anchor="middle">E</text>
+<rect x="600" y="70" width="330" height="340" rx="18" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+<text x="624" y="120" font-size="28" fill="#1f2937">(DE) // (BC)</text>
+<text x="624" y="170" font-size="28" fill="#1f2937">D ∈ [AB], E ∈ [AC]</text>
+<text x="624" y="220" font-size="28" fill="#1f2937">AD = 3 cm</text>
+<text x="624" y="270" font-size="28" fill="#1f2937">AB = 7,5 cm</text>
+<text x="624" y="320" font-size="28" fill="#1f2937">AE = 4 cm</text>
+<text x="624" y="370" font-size="28" fill="#1f2937">AC = ?</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="'DejaVu Sans', 'Segoe UI', Arial, sans-serif">
+<rect width="960" height="600" fill="#fbfcfe"/>
+
+<polygon points="420,70 260,520 600,520" fill="none" stroke="#1f2937" stroke-width="4" stroke-linejoin="round"/>
+<line x1="308" y1="385" x2="483" y2="227.5" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/><line x1="308" y1="385" x2="158" y2="520" stroke="#1f2937" stroke-width="3" stroke-linecap="round" stroke-dasharray="12 10"/><line x1="260" y1="520" x2="158" y2="520" stroke="#1f2937" stroke-width="3" stroke-linecap="round" stroke-dasharray="12 10"/>
+<path d="M 413 63 L 427 77 M 413 77 L 427 63" stroke="#1f2937" stroke-width="3"/>
+  <text x="419.33349788144557" y="50.507404665051695" font-size="30" font-weight="700" fill="#1f2937" text-anchor="middle">R</text><path d="M 253 513 L 267 527 M 253 527 L 267 513" stroke="#1f2937" stroke-width="3"/>
+  <text x="238.78679656440357" y="551.7132034355964" font-size="30" font-weight="700" fill="#1f2937" text-anchor="middle">S</text><path d="M 593 513 L 607 527 M 593 527 L 607 513" stroke="#1f2937" stroke-width="3"/>
+  <text x="622.6850604738833" y="550.1313023331683" font-size="30" font-weight="700" fill="#1f2937" text-anchor="middle">T</text>
+<path d="M 301 378 L 315 392 M 301 392 L 315 378" stroke="#1f2937" stroke-width="3"/>
+  <text x="280.14569927344223" y="384.3582797093769" font-size="30" font-weight="700" fill="#1f2937" text-anchor="middle">U</text><path d="M 476 220.5 L 490 234.5 M 476 234.5 L 490 220.5" stroke="#1f2937" stroke-width="3"/>
+  <text x="510.85430072655777" y="226.8582797093769" font-size="30" font-weight="700" fill="#1f2937" text-anchor="middle">V</text><path d="M 151 513 L 165 527 M 151 527 L 165 513" stroke="#1f2937" stroke-width="3"/>
+  <text x="146.8582797093769" y="558.3543007265578" font-size="30" font-weight="700" fill="#1f2937" text-anchor="middle">K</text>
+<rect x="650" y="150" width="280" height="248" rx="18" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+<text x="674" y="200" font-size="30" fill="#1f2937">U ∈ [RS]</text>
+<text x="674" y="252" font-size="30" fill="#1f2937">V ∈ [RT]</text>
+<text x="674" y="304" font-size="30" fill="#1f2937">(UV) et (ST)</text>
+<text x="674" y="356" font-size="30" fill="#1f2937">se coupent en K</text>
+</svg>
