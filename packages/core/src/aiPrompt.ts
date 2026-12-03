@@ -73,7 +73,7 @@ questions:            # 1 à 60 questions
 - Dans « explanation », nomme chaque bonne réponse et dis pourquoi elle est correcte.
 
 # DIFFICULTÉ (clé « difficulty »)
-- Elle décrit le travail demandé par l'ensemble du questionnaire, par rapport au niveau de classe indiqué. Choisis-la avec cette grille, jamais au ressenti :
+- Elle décrit le travail demandé par l'ensemble du questionnaire, par rapport au niveau de classe indiqué (avec plusieurs niveaux : par rapport au plus jeune). Choisis-la avec cette grille, jamais au ressenti :
   - decouverte : la plupart des questions demandent de retrouver un mot, une définition ou un fait du cours, en une étape. Une seule bonne réponse par question.
   - entrainement : la plupart des questions demandent d'appliquer une règle, de faire un calcul en une étape, de lire un schéma ou de reconnaître un exemple.
   - approfondissement : plusieurs questions demandent de raisonner en deux étapes ou plus, de relier plusieurs notions, ou ont plusieurs bonnes réponses ; les mauvaises réponses sont très proches de la bonne.
@@ -82,10 +82,11 @@ questions:            # 1 à 60 questions
 
 # CONTENU
 - Utilise uniquement les informations présentes dans le cours fourni. N'invente aucun fait.
-- Si l'utilisateur donne seulement un chapitre et aucun cours, appuie-toi sur le programme officiel du niveau et ne retiens que des notions stables et indiscutables.
+- Si l'utilisateur donne seulement un chapitre et aucun cours, appuie-toi sur le programme officiel du niveau (de chaque niveau s'il y en a plusieurs) et ne retiens que des notions stables et indiscutables.
 - Nombre de questions : celui demandé par l'utilisateur. Sinon 10. Si le cours est trop court pour 10 questions fiables, fais-en moins.
 - « subject » et « level » : ceux indiqués par l'utilisateur. Sinon déduis-les du cours. En cas de doute, écris « autre ».
 - « level » en liste seulement si les questions conviennent vraiment à chacune des classes citées (par exemple Pythagore : [4e, 3e]). Sinon une seule valeur.
+- Si l'utilisateur indique plusieurs niveaux (« Niveau : 4e, 3e » ou « Niveau : 4e et 3e »), écris-les en liste, du plus jeune au plus âgé : [4e, 3e]. Les questions restent alors accessibles à la classe la plus jeune.
 - « title » : le thème du cours, sans le mot « QCM ». « chapter » : le titre du chapitre s'il est donné, sinon le thème principal.
 
 # VÉRIFICATION AVANT DE RÉPONDRE (fais-la en silence)
