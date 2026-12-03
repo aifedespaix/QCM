@@ -23,8 +23,15 @@ const inMoi = ['/moi', '/admin', '/agent', '/editeur'].some((prefix) => path.sta
 const initial = computed(() => (user.value?.name?.trim()[0] ?? '?').toLocaleUpperCase('fr'))
 const firstName = computed(() => user.value?.name?.trim().split(/\s+/)[0] || 'Moi')
 
+const root = ref<HTMLElement | null>(null)
+
 function onKeydown(event: KeyboardEvent): void {
   if (event.key === 'Escape') open.value = false
+}
+
+/** Un appui hors du menu le referme (le flou du bandeau empêche un voile plein écran de couvrir la page). */
+function onPointerDown(event: PointerEvent): void {
+  if (open.value && root.value && !root.value.contains(event.target as Node)) open.value = false
 }
 
 // Pastille « QCM à valider » sur l'onglet, pour les modérateurs.
@@ -41,13 +48,20 @@ watch(
   { immediate: true },
 )
 
-onMounted(() => window.addEventListener('keydown', onKeydown))
-onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown)
+  document.addEventListener('pointerdown', onPointerDown)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKeydown)
+  document.removeEventListener('pointerdown', onPointerDown)
+})
 </script>
 
 <template>
   <!-- Onglet de la barre du bas -->
   <a v-if="placement === 'tabbar'" href="/moi" class="site-tab" :aria-current="inMoi ? 'page' : undefined">
+    <span class="site-pill" aria-hidden="true" />
     <span class="site-tab-icon relative">
       <span v-if="user" class="flex size-6 items-center justify-center rounded-full border-2 border-current text-xs leading-none font-extrabold" aria-hidden="true">{{ initial }}</span>
       <svg v-else viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -60,7 +74,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   </a>
 
   <!-- Bouton et menu du bandeau -->
-  <div v-else class="relative">
+  <div v-else ref="root" class="relative">
     <button
       type="button"
       class="site-nav-link whitespace-nowrap"
@@ -69,6 +83,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
       aria-controls="moi-menu"
       @click="open = !open"
     >
+      <span class="site-pill" aria-hidden="true" />
       <span class="flex size-8 flex-none items-center justify-center rounded-full border-2 border-line bg-selected text-sm font-extrabold" aria-hidden="true">
         <template v-if="user">{{ initial }}</template>
         <svg v-else viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
@@ -81,10 +96,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
     </button>
 
-    <template v-if="open">
-      <!-- Un clic à côté referme le menu. -->
-      <div class="fixed inset-0 z-40" aria-hidden="true" @click="open = false" />
-      <div id="moi-menu" class="qcm-card qcm-enter absolute top-full right-0 z-50 mt-2 flex w-80 flex-col gap-4 p-4" role="dialog" aria-label="Moi">
+    <Transition name="site-menu">
+      <div v-if="open" id="moi-menu" class="qcm-card absolute top-full right-0 z-50 mt-2 flex w-80 origin-top-right flex-col gap-4 p-4" role="dialog" aria-label="Moi">
         <a href="/moi" class="site-menu-link rounded-2xl border-2 border-line bg-surface px-3">
           <span class="flex items-center gap-3">
             <span class="flex h-9 min-w-9 items-center justify-center rounded-xl border-2 border-line bg-primary px-1.5 text-sm font-extrabold" aria-hidden="true">{{ level ? LEVEL_LABELS[level] : '?' }}</span>
@@ -94,6 +107,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
         </a>
         <MoiSections @done="open = false" />
       </div>
-    </template>
+    </Transition>
   </div>
 </template>

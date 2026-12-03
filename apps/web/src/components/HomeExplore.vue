@@ -19,7 +19,11 @@ const level = ref<Level | ''>('')
 onMounted(() => (level.value = storedLevel.value))
 watch(storedLevel, (value) => (level.value = value))
 
+/** Vrai après un choix de classe : les tuiles réapparaissent en cascade (pas au chargement). */
+const cascade = ref(false)
+
 function pick(option: Level): void {
+  cascade.value = true
   setLevel(level.value === option ? '' : option)
 }
 
@@ -70,8 +74,8 @@ const allHref = computed(() => libraryHref(''))
         </h2>
         <a :href="allHref" class="hidden font-bold whitespace-nowrap sm:inline">Toutes les matières</a>
       </div>
-      <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-        <li v-for="{ subject, mark } in tiles" :key="subject">
+      <ul :key="cascade ? level || 'toutes' : 'initial'" class="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4" :class="{ 'site-cascade': cascade }">
+        <li v-for="({ subject, mark }, index) in tiles" :key="subject" :style="{ '--i': index }">
           <a :href="libraryHref(subject)" class="site-subject-tile" :class="SUBJECT_HUES[subject]">
             <span class="site-subject-mark" aria-hidden="true">
               <svg v-if="'path' in mark" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -82,7 +86,7 @@ const allHref = computed(() => libraryHref(''))
             {{ SUBJECT_LABELS[subject] }}
           </a>
         </li>
-        <li>
+        <li :style="{ '--i': tiles.length }">
           <a :href="allHref" class="site-subject-tile site-subject-tile-all">
             <span class="site-subject-mark" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
