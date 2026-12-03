@@ -6,7 +6,11 @@ import {
   MIN_SCALE,
   applyGesture,
   clampScale,
+  EDGE_MAX_SPEED,
+  EDGE_ZONE,
   clampState,
+  edgeVelocity,
+  toContentPoint,
   fitSize,
   toggleZoom,
   zoomAt,
@@ -88,5 +92,36 @@ describe('zoomLabel', () => {
     expect(zoomLabel(1)).toBe('100 %')
     expect(zoomLabel(2.5)).toBe('250 %')
     expect(zoomLabel(1.52)).toBe('150 %')
+  })
+})
+
+describe('toContentPoint', () => {
+  test('annule le décalage et le zoom', () => {
+    expect(toContentPoint({ x: 150, y: -40 }, { scale: 2, x: 50, y: 20 })).toEqual({ x: 50, y: -30 })
+  })
+  test('image ajustée : identité', () => {
+    expect(toContentPoint({ x: 12, y: -7 }, FIT_STATE)).toEqual({ x: 12, y: -7 })
+  })
+})
+
+describe('edgeVelocity', () => {
+  test('au milieu : rien ne défile', () => {
+    expect(edgeVelocity({ x: 0, y: 0 }, view)).toEqual({ x: 0, y: 0 })
+  })
+  test('pile au bord gauche : vitesse max vers la droite', () => {
+    expect(edgeVelocity({ x: -200, y: 0 }, view)).toEqual({ x: EDGE_MAX_SPEED, y: 0 })
+  })
+  test('bord bas : l\'image monte', () => {
+    expect(edgeVelocity({ x: 0, y: 400 }, view).y).toBe(-EDGE_MAX_SPEED)
+  })
+  test('plus près du bord, plus vite ; doigt sorti de la zone : plafonné', () => {
+    const slow = edgeVelocity({ x: -200 + EDGE_ZONE * 0.75, y: 0 }, view).x
+    const fast = edgeVelocity({ x: -200 + EDGE_ZONE * 0.25, y: 0 }, view).x
+    expect(fast).toBeGreaterThan(slow)
+    expect(slow).toBeGreaterThan(0)
+    expect(edgeVelocity({ x: -900, y: 0 }, view).x).toBe(EDGE_MAX_SPEED)
+  })
+  test('coin : les deux axes', () => {
+    expect(edgeVelocity({ x: 200, y: -400 }, view)).toEqual({ x: -EDGE_MAX_SPEED, y: EDGE_MAX_SPEED })
   })
 })

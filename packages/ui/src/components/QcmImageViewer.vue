@@ -1,15 +1,19 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import {
+  EDGE_ZONE,
   FIT_STATE,
+  LONG_PRESS_MS,
   MAX_SCALE,
   MIN_SCALE,
   ZOOM_STEP,
   applyGesture,
   clampState,
   distance,
+  edgeVelocity,
   fitSize,
   midpoint,
+  toContentPoint,
   toggleZoom,
   zoomAt,
   zoomLabel,
@@ -24,6 +28,8 @@ import {
  *
  * Tactile : pincer pour zoomer, glisser pour déplacer, double-appui pour zoomer/ajuster.
  * Souris : molette pour zoomer, glisser pour déplacer, double-clic.
+ * Quand l'image est zoomée : glisser déplace ; rester appuyé passe en mode tracé (un point, ou une
+ * ligne si l'on bouge ensuite). Tracer près d'un bord fait défiler l'image pour continuer plus loin.
  * Clavier : + / − / 0, flèches pour déplacer.
  * Appuyer à côté de l'image, ou sur la croix, ferme.
  */
@@ -43,6 +49,10 @@ const natural = ref<Size>({ width: 0, height: 0 })
 const gesturing = ref(false)
 const hintVisible = ref(true)
 const failed = ref(false)
+/** Mode tracé actif (appui prolongé en cours). */
+const drawing = ref(false)
+/** Tracés, en coordonnées de l'image : ils suivent le zoom et le déplacement. */
+const strokes = ref<Point[][]>([])
 
 /** Taille de l'image une fois ajustée à la zone visible. */
 const content = computed(() => fitSize(natural.value, view.value))
@@ -69,6 +79,15 @@ function isOnImage(point: Point): boolean {
   const localX = (point.x - x) / scale
   const localY = (point.y - y) / scale
   return Math.abs(localX) <= content.value.width / 2 && Math.abs(localY) <= content.value.height / 2
+}
+
+/** Un tracé d'un seul point est dessiné comme un rond, les autres comme une ligne. */
+function strokePath(points: Point[]): string {
+  return points.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ')
+}
+
+function clearStrokes(): void {
+  strokes.value = []
 }
 
 function close(): void {
@@ -142,6 +161,57 @@ let start: { state: ZoomState; from: Point; spread: number } | null = null
 let downAt: Point | null = null
 let moved = false
 let lastTap: { at: number; point: Point } | null = null
+let pressTimer: ReturnType<typeof setTimeout> | undefined
+let edgeFrame = 0
+/** Dernière position du doigt pendant un tracé (repère centré), pour le défilement au bord. */
+let drawPoint: Point = { x: 0, y: 0 }
+
+function cancelPress(): void {
+  clearTimeout(pressTimer)
+  pressTimer = undefined
+}
+
+function addDrawPoint(): void {
+  const stroke = strokes.value[strokes.value.length - 1]
+  if (!stroke) return
+  const next = toContentPoint(drawPoint, state.value)
+  const last = stroke[stroke.length - 1]
+  // Évite d'empiler des points confondus (un doigt immobile au bord, par exemple).
+  if (last && Math.hypot(next.x - last.x, next.y - last.y) * state.value.scale < 1.5) return
+  stroke.push(next)
+}
+
+function startDrawing(): void {
+  pressTimer = undefined
+  if (pointers.size !== 1 || moved || !zoomed.value) return
+  drawing.value = true
+  moved = true // ni fermeture ni double-appui à la levée du doigt
+  hintVisible.value = false
+  strokes.value.push([toContentPoint(drawPoint, state.value)])
+  navigator.vibrate?.(12)
+  edgeFrame = requestAnimationFrame(edgeScroll)
+}
+
+/** Tant qu'on trace près d'un bord, l'image défile et le tracé continue de suivre le doigt. */
+function edgeScroll(): void {
+  if (!drawing.value) return
+  const speed = edgeVelocity(drawPoint, view.value, EDGE_ZONE)
+  if (speed.x !== 0 || speed.y !== 0) {
+    const before = state.value
+    const next = clampState({ ...before, x: before.x + speed.x, y: before.y + speed.y }, view.value, content.value)
+    if (next.x !== before.x || next.y !== before.y) {
+      state.value = next
+      addDrawPoint()
+    }
+  }
+  edgeFrame = requestAnimationFrame(edgeScroll)
+}
+
+function stopDrawing(): void {
+  cancelPress()
+  cancelAnimationFrame(edgeFrame)
+  drawing.value = false
+}
 
 function firstTwo(): [Point, Point] | null {
   const [a, b] = [...pointers.values()]
@@ -167,8 +237,13 @@ function onPointerDown(event: PointerEvent): void {
   if (pointers.size === 1) {
     downAt = point
     moved = false
+    drawPoint = point
+    // Image zoomée : rester appuyé sans bouger passe en mode tracé.
+    if (zoomed.value) pressTimer = setTimeout(startDrawing, LONG_PRESS_MS)
   } else {
     moved = true
+    cancelPress()
+    if (drawing.value) stopDrawing() // un 2e doigt : on pince, on ne trace plus
   }
   beginGesture()
 }
@@ -178,7 +253,15 @@ function onPointerMove(event: PointerEvent): void {
   const point = toLocal(event.clientX, event.clientY)
   pointers.set(event.pointerId, point)
 
-  if (!moved && downAt && Math.hypot(point.x - downAt.x, point.y - downAt.y) > TAP_SLOP) moved = true
+  if (drawing.value) {
+    drawPoint = point
+    addDrawPoint()
+    return
+  }
+  if (!moved && downAt && Math.hypot(point.x - downAt.x, point.y - downAt.y) > TAP_SLOP) {
+    moved = true
+    cancelPress() // le doigt a bougé avant la fin de l'appui : c'est un déplacement
+  }
   if (!moved) return
   gesturing.value = true
   hintVisible.value = false
@@ -196,6 +279,8 @@ function onPointerUp(event: PointerEvent): void {
   if (!pointers.has(event.pointerId)) return
   const point = pointers.get(event.pointerId) ?? { x: 0, y: 0 }
   pointers.delete(event.pointerId)
+  cancelPress()
+  if (drawing.value) stopDrawing()
   if (stage.value?.hasPointerCapture(event.pointerId)) stage.value.releasePointerCapture(event.pointerId)
 
   if (pointers.size > 0) {
@@ -254,6 +339,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   observer?.disconnect()
   clearTimeout(hintTimer)
+  stopDrawing()
 })
 </script>
 
@@ -267,11 +353,14 @@ onBeforeUnmount(() => {
   >
     <div class="qcm-viewer-bar">
       <p class="qcm-viewer-hint" :class="hintVisible ? '' : 'qcm-viewer-hint-off'" aria-hidden="true">
-        <span class="qcm-hint-touch">Pince ou double-touche pour zoomer</span>
-        <span class="qcm-hint-mouse">Molette ou double-clic pour zoomer, glisse pour déplacer</span>
+        <span class="qcm-hint-touch">Pince ou double-touche pour zoomer. Zoomé : glisse pour déplacer, reste appuyé pour tracer</span>
+        <span class="qcm-hint-mouse">Molette ou double-clic pour zoomer, glisse pour déplacer, reste appuyé pour tracer</span>
       </p>
 
       <div class="qcm-viewer-tools" role="group" aria-label="Zoom">
+        <button v-if="strokes.length" type="button" class="qcm-viewer-button" aria-label="Effacer les tracés" title="Effacer les tracés" @click="clearStrokes">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" /></svg>
+        </button>
         <button type="button" class="qcm-viewer-button" aria-label="Zoom arrière" title="Zoom arrière (−)" :disabled="state.scale <= MIN_SCALE + 0.01" @click="zoomBy(1 / ZOOM_STEP)">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14" /></svg>
         </button>
@@ -291,7 +380,7 @@ onBeforeUnmount(() => {
     <div
       ref="stage"
       class="qcm-viewer-stage"
-      :class="[zoomed ? 'qcm-viewer-grab' : '', gesturing ? 'qcm-viewer-dragging' : '']"
+      :class="[zoomed ? 'qcm-viewer-grab' : '', gesturing ? 'qcm-viewer-dragging' : '', drawing ? 'qcm-viewer-drawing' : '']"
       @pointerdown="onPointerDown"
       @pointermove="onPointerMove"
       @pointerup="onPointerUp"
@@ -300,6 +389,17 @@ onBeforeUnmount(() => {
     >
       <div class="qcm-viewer-content" :class="gesturing ? '' : 'qcm-viewer-animate'" :style="{ transform }">
         <img :src="src" :alt="alt" draggable="false" class="qcm-viewer-image" @load="onLoad" @error="failed = true" />
+        <svg
+          v-if="strokes.length"
+          class="qcm-viewer-ink"
+          :viewBox="`${-view.width / 2} ${-view.height / 2} ${view.width} ${view.height}`"
+          aria-hidden="true"
+        >
+          <template v-for="(stroke, index) in strokes" :key="index">
+            <circle v-if="stroke.length === 1" :cx="stroke[0]!.x" :cy="stroke[0]!.y" r="5" class="qcm-viewer-dot" />
+            <path v-else :d="strokePath(stroke)" class="qcm-viewer-line" vector-effect="non-scaling-stroke" />
+          </template>
+        </svg>
       </div>
       <p v-if="failed" class="qcm-viewer-error" role="alert">Impossible d'afficher l'image.</p>
     </div>
