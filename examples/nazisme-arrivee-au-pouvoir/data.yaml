@@ -103,10 +103,10 @@ questions:
       - text: "Maire de Munich"
       - text: "Chef du Parlement"
       - text: "Ministre de la Guerre"
-      - text: "Reichsführer"
+      - text: "Führer"
         correct: true
-    hint: "Hitler réunit alors tous les pouvoirs."
-    explanation: "En août 1934, Hitler se proclame Reichsführer. Il dirige seul le régime."
+    hint: "Ce mot allemand signifie « le guide »."
+    explanation: "En août 1934, Hitler réunit tous les pouvoirs et prend le titre de Führer, « celui qui guide le peuple ». Il dirige seul le régime."
   - id: q11
     prompt: "Qu'interdisent les lois de Nuremberg de 1935 entre Juifs et citoyens de sang allemand ?"
     choices:
