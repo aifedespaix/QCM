@@ -1,5 +1,5 @@
 import { invoke } from '@tauri-apps/api/core'
-import type { Level, Subject } from '@qcm/core'
+import type { Difficulty, Level, Subject } from '@qcm/core'
 
 /**
  * Bibliothèque en ligne (PocketBase), lue à travers le backend Rust : la webview ne parle
@@ -11,6 +11,8 @@ export interface LibraryRecord {
   description: string
   subject: Subject
   level: Level
+  /** Vide ou absente : pas de difficulté indiquée (ou serveur sans la migration 1760000005). */
+  difficulty?: Difficulty | ''
   chapter: string
   question_count: number
   has_images: boolean
@@ -38,6 +40,7 @@ export interface LibraryQuery {
   search: string
   subject: Subject | ''
   level: Level | ''
+  difficulty: Difficulty | ''
   sort: LibrarySort
   page: number
 }
@@ -52,7 +55,7 @@ export class LibraryError extends Error {
 }
 
 const RECORDS = '/api/collections/qcms/records'
-const FIELDS = 'id,title,description,subject,level,chapter,question_count,has_images,file,fingerprint,rating_avg,rating_count,comment_count,created'
+const FIELDS = 'id,title,description,subject,level,difficulty,chapter,question_count,has_images,file,fingerprint,rating_avg,rating_count,comment_count,created'
 const SORTS: Record<LibrarySort, string> = {
   recent: '-created',
   rating: '-rating_avg,-rating_count,-created',
@@ -121,6 +124,7 @@ export function listLibrary(query: LibraryQuery): Promise<LibraryPage> {
   }
   if (query.subject) parts.push(`subject = ${quote(query.subject)}`)
   if (query.level) parts.push(`level = ${quote(query.level)}`)
+  if (query.difficulty) parts.push(`difficulty = ${quote(query.difficulty)}`)
   const params = new URLSearchParams({
     page: String(query.page),
     perPage: '24',

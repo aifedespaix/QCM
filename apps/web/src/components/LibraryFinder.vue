@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { LEVELS, LEVEL_LABELS, SUBJECT_LABELS, type Level, type Subject } from '@qcm/core'
+import { DIFFICULTIES, DIFFICULTY_LABELS, LEVELS, LEVEL_LABELS, SUBJECT_LABELS, type Difficulty, type Level, type Subject } from '@qcm/core'
 import { SUBJECT_HUES } from '@qcm/ui'
 import { listFacetRows } from '../lib/pb.ts'
 import { buildFacets, needsChapterStep, type FacetRow, type SubjectFacet } from '../lib/libraryQuery.ts'
@@ -12,12 +12,13 @@ import UiIcon from './UiIcon.vue'
  * chapitre — seulement si le choix a un sens. Il ne cherche rien lui-même : il règle les filtres de la
  * bibliothèque (`apply`) et se ferme.
  */
-const props = defineProps<{ open: boolean; level: Level | ''; subject: Subject | ''; chapter: string }>()
-const emit = defineEmits<{ close: []; apply: [choice: { subject: Subject | ''; chapter: string; level: Level | '' }] }>()
+const props = defineProps<{ open: boolean; level: Level | ''; difficulty: Difficulty | ''; subject: Subject | ''; chapter: string }>()
+const emit = defineEmits<{ close: []; apply: [choice: { subject: Subject | ''; chapter: string; level: Level | ''; difficulty: Difficulty | '' }] }>()
 
 const rows = ref<FacetRow[] | null>(null)
 const loadState = ref<'idle' | 'loading' | 'error'>('idle')
 const level = ref<Level | ''>(props.level)
+const difficulty = ref<Difficulty | ''>(props.difficulty)
 const picked = ref<SubjectFacet | null>(null)
 const chapterSearch = ref('')
 
@@ -38,6 +39,7 @@ watch(
   (open) => {
     if (!open) return
     level.value = props.level
+    difficulty.value = props.difficulty
     picked.value = null
     chapterSearch.value = ''
     void loadRows()
@@ -45,7 +47,7 @@ watch(
   { immediate: true },
 )
 
-const facets = computed(() => buildFacets(rows.value ?? [], level.value))
+const facets = computed(() => buildFacets(rows.value ?? [], level.value, difficulty.value))
 const total = computed(() => facets.value.reduce((sum, facet) => sum + facet.count, 0))
 
 const SEARCH_FROM = 8
@@ -57,7 +59,7 @@ const chapters = computed(() => {
 const plural = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : one}`
 
 function apply(subject: Subject | '', chapter = ''): void {
-  emit('apply', { subject, chapter, level: level.value })
+  emit('apply', { subject, chapter, level: level.value, difficulty: difficulty.value })
 }
 
 function pickSubject(facet: SubjectFacet): void {
@@ -80,12 +82,21 @@ function pickSubject(facet: SubjectFacet): void {
 
     <!-- Étape 1 : matières, serrées pour en voir un maximum sans défiler. -->
     <template v-if="!picked">
-      <div class="mb-3">
-        <label class="qcm-label" for="finder-level">Niveau</label>
-        <select id="finder-level" v-model="level" class="qcm-field">
-          <option value="">Tous les niveaux</option>
-          <option v-for="item in LEVELS" :key="item" :value="item">{{ LEVEL_LABELS[item] }}</option>
-        </select>
+      <div class="mb-3 grid grid-cols-2 gap-2">
+        <div>
+          <label class="qcm-label" for="finder-level">Niveau</label>
+          <select id="finder-level" v-model="level" class="qcm-field">
+            <option value="">Tous les niveaux</option>
+            <option v-for="item in LEVELS" :key="item" :value="item">{{ LEVEL_LABELS[item] }}</option>
+          </select>
+        </div>
+        <div>
+          <label class="qcm-label" for="finder-difficulty">Difficulté</label>
+          <select id="finder-difficulty" v-model="difficulty" class="qcm-field">
+            <option value="">Toutes</option>
+            <option v-for="item in DIFFICULTIES" :key="item" :value="item">{{ DIFFICULTY_LABELS[item] }}</option>
+          </select>
+        </div>
       </div>
 
       <div v-if="loadState === 'loading' || (!rows && loadState === 'idle')" class="grid grid-cols-2 gap-2" role="status" aria-label="Chargement des matières">
@@ -146,7 +157,7 @@ function pickSubject(facet: SubjectFacet): void {
       <button v-if="picked" type="button" class="qcm-block qcm-block-quiet w-full justify-center" @click="picked = null">
         <UiIcon name="back" :size="18" /> Changer de matière
       </button>
-      <button v-else type="button" class="qcm-block qcm-block-quiet w-full justify-center" :disabled="total === 0 && !level" @click="apply('')">
+      <button v-else type="button" class="qcm-block qcm-block-quiet w-full justify-center" :disabled="total === 0 && !level && !difficulty" @click="apply('')">
         {{ level ? `Tous les QCM de ${LEVEL_LABELS[level]}` : 'Tous les QCM, sans choisir de matière' }}
       </button>
     </template>

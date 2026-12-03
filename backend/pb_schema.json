@@ -342,6 +342,22 @@
         ]
       },
       {
+        "help": "",
+        "hidden": false,
+        "id": "select3144380399",
+        "maxSelect": 1,
+        "name": "difficulty",
+        "presentable": false,
+        "required": false,
+        "system": false,
+        "type": "select",
+        "values": [
+          "decouverte",
+          "entrainement",
+          "approfondissement"
+        ]
+      },
+      {
         "autogeneratePattern": "",
         "help": "",
         "hidden": false,
@@ -509,7 +525,8 @@
     "indexes": [
       "CREATE INDEX idx_qcms_browse ON qcms (status, subject, level)",
       "CREATE INDEX idx_qcms_owner ON qcms (owner)",
-      "CREATE INDEX idx_qcms_created ON qcms (created)"
+      "CREATE INDEX idx_qcms_created ON qcms (created)",
+      "CREATE INDEX idx_qcms_difficulty ON qcms (status, difficulty)"
     ],
     "created": "2026-11-14 17:53:43.118Z",
     "updated": "2026-11-14 17:53:43.136Z",

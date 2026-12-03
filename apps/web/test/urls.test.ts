@@ -29,9 +29,9 @@ describe('adresses des fiches', () => {
 
 describe('adresse de la bibliothèque', () => {
   test('aller-retour', () => {
-    const state = { ...defaultLibraryState(), search: 'atome', subject: 'svt' as const, level: '3e' as const, sort: 'rating' as const, page: 2 }
+    const state = { ...defaultLibraryState(), search: 'atome', subject: 'svt' as const, level: '3e' as const, difficulty: 'entrainement' as const, sort: 'rating' as const, page: 2 }
     const href = libraryHref(state)
-    expect(href).toBe('/bibliotheque/?q=atome&matiere=svt&niveau=3e&tri=rating&page=2')
+    expect(href).toBe('/bibliotheque/?q=atome&matiere=svt&niveau=3e&difficulte=entrainement&tri=rating&page=2')
     expect(parseLibraryParams(new URL(href, 'http://x').searchParams)).toEqual(state)
   })
 

@@ -192,10 +192,11 @@ routerAdd("POST", "/api/qcm/agent-publish", (e) => {
     record.set("comment_count", 0)
     if (files.length === 0) throw new BadRequestError("Le fichier .qcm est obligatoire.")
   }
-  const fields = ["title", "description", "subject", "level", "chapter", "language", "question_count", "has_images", "fingerprint"]
+  const fields = ["title", "description", "subject", "level", "difficulty", "chapter", "language", "question_count", "has_images", "fingerprint"]
   for (const field of fields) {
     const value = e.request.formValue(field)
-    if (value !== "" || field === "description") record.set(field, value)
+    // Description et difficulté facultatives : une valeur vide efface l'ancienne.
+    if (value !== "" || field === "description" || field === "difficulty") record.set(field, value)
   }
   if (files.length > 0) record.set("file", files[0])
   if (thumbs.length > 0) record.set("thumbnail", thumbs[0])

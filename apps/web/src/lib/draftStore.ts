@@ -13,6 +13,8 @@ export interface StoredDraft {
     title: string
     subject: Draft['subject']
     level: Draft['level']
+    /** Absente des brouillons enregistrés avant son introduction. */
+    difficulty?: Draft['difficulty']
     chapter: string
     author: string
     description: string
@@ -56,6 +58,7 @@ export function serializeDraft(draft: Draft): StoredDraft['data'] {
     title: draft.title,
     subject: draft.subject,
     level: draft.level,
+    difficulty: draft.difficulty,
     chapter: draft.chapter,
     author: draft.author,
     description: draft.description,

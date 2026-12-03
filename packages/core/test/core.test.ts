@@ -108,6 +108,17 @@ describe('schema', () => {
     expect(codeOf(() => parseQcmYaml(MINIMAL.replace('media/q1_schema.webp', 'media/Q1.png')))).toBe('E_SCHEMA')
   })
 
+  test('difficulté facultative, limitée à la grille, hors empreinte', () => {
+    const withDifficulty = MINIMAL.replace('level: 6e,', 'level: 6e, difficulty: entrainement,')
+    const qcm = parseQcmYaml(withDifficulty)
+    expect(qcm.meta.difficulty).toBe('entrainement')
+    expect(parseQcmYaml(MINIMAL).meta.difficulty).toBeUndefined()
+    expect(stringifyQcmYaml(qcm)).toContain('difficulty: "entrainement"')
+    expect(stringifyQcmYaml(parseQcmYaml(MINIMAL))).not.toContain('difficulty')
+    expect(qcmFingerprint(qcm)).toBe(qcmFingerprint(parseQcmYaml(MINIMAL)))
+    expect(codeOf(() => parseQcmYaml(MINIMAL.replace('level: 6e,', 'level: 6e, difficulty: difficile,')))).toBe('E_SCHEMA')
+  })
+
   test('signale un YAML illisible', () => {
     expect(codeOf(() => parseQcmYaml('version: [1'))).toBe('E_YAML')
   })
