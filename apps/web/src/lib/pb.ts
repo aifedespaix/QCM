@@ -6,6 +6,7 @@ import {
   QCM_MIME,
   qcmFileName,
   qcmFingerprint,
+  qcmLevels,
   readQcmArchive,
   summarizeQcm,
   type Difficulty,
@@ -33,7 +34,10 @@ export interface QcmRecord extends RecordModel {
   title: string
   description: string
   subject: Subject
+  /** Niveau principal (le plus jeune). */
   level: Level
+  /** Tous les niveaux du QCM ; vide pour un QCM publié avant la migration 1760000006. */
+  levels?: Level[]
   /** Vide pour un QCM publié sans difficulté (avant la migration 1760000005, ou laissée vide). */
   difficulty?: Difficulty | ''
   chapter: string
@@ -124,7 +128,7 @@ export function listQcms(query: QcmQuery = {}) {
   const search = query.search?.trim()
   if (search) parts.push(pb.filter('(title ~ {:q} || chapter ~ {:q} || description ~ {:q})', { q: search }))
   if (query.subject) parts.push(pb.filter('subject = {:subject}', { subject: query.subject }))
-  if (query.level) parts.push(pb.filter('level = {:level}', { level: query.level }))
+  if (query.level) parts.push(pb.filter('(level = {:level} || levels:each ?= {:level})', { level: query.level }))
   if (query.difficulty) parts.push(pb.filter('difficulty = {:difficulty}', { difficulty: query.difficulty }))
   if (query.chapter) parts.push(pb.filter('chapter = {:chapter}', { chapter: query.chapter }))
   return withRetry(() =>
@@ -139,7 +143,7 @@ export function listQcms(query: QcmQuery = {}) {
 /** Matière, niveau, difficulté et chapitre de tous les QCM publiés : de quoi compter pour l'assistant de recherche. */
 export function listFacetRows(): Promise<FacetRow[]> {
   return withRetry(() =>
-    pb.collection('qcms').getFullList<FacetRow & RecordModel>({ filter: 'status = "published"', fields: 'subject,level,difficulty,chapter', batch: 500 }),
+    pb.collection('qcms').getFullList<FacetRow & RecordModel>({ filter: 'status = "published"', fields: 'subject,level,levels,difficulty,chapter', batch: 500 }),
   )
 }
 
@@ -251,6 +255,7 @@ function qcmForm(input: PublishInput): FormData {
   form.set('description', meta.description ?? '')
   form.set('subject', meta.subject)
   form.set('level', meta.level)
+  for (const level of qcmLevels(meta)) form.append('levels', level)
   form.set('difficulty', meta.difficulty ?? '')
   form.set('chapter', meta.chapter)
   form.set('language', meta.language)

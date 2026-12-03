@@ -14,7 +14,9 @@ import {
   SUBJECT_LABELS,
   aiCorrectionMessage,
   readQcmArchive,
+  type Level,
   type QcmData,
+  levelsLabel,
 } from '@qcm/core'
 import { QcmPlayer } from '@qcm/ui'
 import {
@@ -239,6 +241,12 @@ function shiftStep(direction: -1 | 1): void {
 }
 
 // ---------------------------------------------------------------- Questions
+
+function toggleAlsoLevel(level: Level): void {
+  draft.alsoLevels = draft.alsoLevels.includes(level)
+    ? draft.alsoLevels.filter((item) => item !== level)
+    : [...draft.alsoLevels, level]
+}
 
 function appendQuestion(keepScroll = false): void {
   const index = addQuestion(draft)
@@ -709,6 +717,23 @@ onBeforeUnmount(() => {
             </select>
           </div>
           <div class="sm:col-span-2">
+            <span id="meta-also-levels" class="qcm-label">Aussi pour <span class="qcm-label-aside">facultatif</span></span>
+            <div class="flex flex-wrap gap-2" role="group" aria-labelledby="meta-also-levels meta-also-levels-help">
+              <button
+                v-for="level in LEVELS.filter((item) => item !== draft.level && item !== 'autre')"
+                :key="level"
+                type="button"
+                class="min-h-11 rounded-full border-2 px-4 font-bold transition-colors"
+                :class="draft.alsoLevels.includes(level) ? 'border-line bg-ink text-bg' : 'border-line-soft bg-surface hover:border-line'"
+                :aria-pressed="draft.alsoLevels.includes(level)"
+                @click="toggleAlsoLevel(level)"
+              >
+                {{ LEVEL_LABELS[level] }}
+              </button>
+            </div>
+            <p id="meta-also-levels-help" class="mt-1 text-sm text-ink-soft">Un même chapitre vu sur plusieurs années, comme Pythagore en 4e et en 3e.</p>
+          </div>
+          <div class="sm:col-span-2">
             <label class="qcm-label" for="meta-difficulty">Difficulté <span class="qcm-label-aside">facultatif</span></label>
             <select id="meta-difficulty" v-model="draft.difficulty" class="qcm-field" aria-describedby="meta-difficulty-help">
               <option value="">Non indiquée</option>
@@ -964,7 +989,7 @@ onBeforeUnmount(() => {
           </p>
           <p class="flex flex-wrap gap-1.5">
             <span class="qcm-chip">{{ SUBJECT_LABELS[draft.subject] }}</span>
-            <span class="qcm-chip">{{ LEVEL_LABELS[draft.level] }}</span>
+            <span class="qcm-chip">{{ levelsLabel({ level: draft.level, levels: draft.alsoLevels }) }}</span>
             <span v-if="draft.difficulty" class="qcm-chip">{{ DIFFICULTY_LABELS[draft.difficulty] }}</span>
             <span v-if="draft.chapter.trim()" class="qcm-chip max-w-full truncate">{{ draft.chapter }}</span>
           </p>

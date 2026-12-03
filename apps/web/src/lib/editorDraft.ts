@@ -3,6 +3,7 @@ import {
   LIMITS,
   QCM_FORMAT_VERSION,
   correctIndexesOf,
+  normalizeLevels,
   extractQcmYaml,
   imageToWebp,
   mediaPathFor,
@@ -43,7 +44,10 @@ export interface DraftQuestion {
 export interface Draft {
   title: string
   subject: Subject
+  /** Niveau principal. */
   level: Level
+  /** Autres niveaux pour lesquels le QCM convient (Pythagore : 4e et 3e). Vide le plus souvent. */
+  alsoLevels: Level[]
   /** Vide : pas de difficulté indiquée. */
   difficulty: Difficulty | ''
   chapter: string
@@ -76,6 +80,7 @@ export function createDraft(): Draft {
     title: '',
     subject: 'maths',
     level: '6e',
+    alsoLevels: [],
     difficulty: '',
     chapter: '',
     author: '',
@@ -93,7 +98,7 @@ export function resetDraft(draft: Draft, keepAuthor = true): void {
     if (question.image) URL.revokeObjectURL(question.image.url)
   }
   const author = keepAuthor ? draft.author : ''
-  Object.assign(draft, { title: '', subject: 'maths', level: '6e', difficulty: '', chapter: '', author, description: '', questions: [emptyQuestion()] })
+  Object.assign(draft, { title: '', subject: 'maths', level: '6e', alsoLevels: [], difficulty: '', chapter: '', author, description: '', questions: [emptyQuestion()] })
 }
 
 /** Ajoute une question vide à la fin et renvoie son index (ou `-1` si la limite est atteinte). */
@@ -173,7 +178,7 @@ export function draftToData(draft: Draft): QcmData {
     meta: {
       title: draft.title,
       subject: draft.subject,
-      level: draft.level,
+      level: normalizeLevels(draft.level, draft.alsoLevels),
       ...(draft.difficulty ? { difficulty: draft.difficulty } : {}),
       chapter: draft.chapter,
       language: 'fr',
@@ -215,6 +220,7 @@ export function loadArchiveIntoDraft(draft: Draft, archive: QcmArchive): void {
   draft.title = meta.title
   draft.subject = meta.subject
   draft.level = meta.level
+  draft.alsoLevels = (meta.levels ?? []).filter((level) => level !== meta.level)
   draft.difficulty = meta.difficulty ?? ''
   draft.chapter = meta.chapter
   draft.author = meta.author ?? ''
@@ -246,7 +252,8 @@ export function restoreDraft(draft: Draft, stored: StoredDraftData): void {
   }
   const { questions, ...fields } = stored
   // Brouillons enregistrés avant la difficulté : pas de valeur, on repart de « non indiquée ».
-  Object.assign(draft, { difficulty: '' }, fields)
+  // Brouillons enregistrés avant les niveaux multiples : aucun autre niveau.
+  Object.assign(draft, { difficulty: '', alsoLevels: [] }, fields)
   draft.questions = questions.map((question) => ({
     key: nextKey++,
     prompt: question.prompt,

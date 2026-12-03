@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { SUBJECT_LABELS } from '@qcm/core'
+import { SUBJECT_LABELS, qcmLevels } from '@qcm/core'
 import { QcmSubjectBand, SUBJECT_HUES } from '@qcm/ui'
 import { listQcms, type QcmRecord } from '../lib/pb.ts'
 import { libraryHref } from '../lib/libraryQuery.ts'
@@ -20,7 +20,7 @@ onMounted(async () => {
   const current = props.record
   try {
     const { items: list } = await listQcms({ subject: current.subject })
-    const rank = (item: QcmRecord) => (item.chapter === current.chapter ? 0 : item.level === current.level ? 1 : 2)
+    const rank = (item: QcmRecord) => (item.chapter === current.chapter ? 0 : qcmLevels(item).some((level) => qcmLevels(current).includes(level)) ? 1 : 2)
     items.value = list
       .filter((item) => item.id !== current.id)
       .map((item, index) => ({ item, index }))
@@ -46,7 +46,7 @@ onMounted(async () => {
         class="qcm-panel group relative flex flex-col overflow-hidden hover:-translate-y-0.5 focus-within:-translate-y-0.5"
         :class="SUBJECT_HUES[item.subject]"
       >
-        <QcmSubjectBand :subject="item.subject" :level="item.level" />
+        <QcmSubjectBand :subject="item.subject" :level="item.level" :levels="item.levels" />
         <div class="flex flex-1 flex-col gap-1 p-3.5 pt-3">
           <h3 class="line-clamp-2 text-base leading-snug font-extrabold sm:text-lg">
             <a :href="qcmPath(item)" class="no-underline after:absolute after:inset-0 group-hover:underline">{{ item.title }}</a>

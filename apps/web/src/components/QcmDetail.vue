@@ -66,6 +66,7 @@ const suggestions = computed<QcmSuggestion[]>(() => {
       title: entry.title,
       subject: entry.subject,
       level: entry.level,
+      ...(entry.levels ? { levels: entry.levels } : {}),
       chapter: entry.chapter,
       reason: status === 'acquired' ? '' : REASONS[status],
     }),
@@ -84,6 +85,7 @@ async function loadUnplayed(): Promise<void> {
       title: item.title,
       subject: item.subject,
       level: item.level,
+      ...(item.levels?.length ? { levels: item.levels } : {}),
       chapter: item.chapter,
       reason: REASONS.unplayed,
     }))
@@ -396,7 +398,7 @@ onBeforeUnmount(() => {
 
       <!-- Présentation et actions : tout l'essentiel tient dans le premier écran -->
       <article class="qcm-panel overflow-hidden" :class="SUBJECT_HUES[record.subject]" aria-labelledby="qcm-title">
-        <QcmSubjectBand :subject="record.subject" :level="record.level" class="sm:px-4" />
+        <QcmSubjectBand :subject="record.subject" :level="record.level" :levels="record.levels" class="sm:px-4" />
         <div class="flex gap-6 p-5 sm:p-7">
           <div class="flex min-w-0 flex-1 flex-col gap-3">
             <div>

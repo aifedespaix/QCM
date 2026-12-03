@@ -259,6 +259,7 @@ const suggestions = computed<QcmSuggestion[]>(() =>
     title: entry.title,
     subject: entry.subject,
     level: entry.level,
+    ...(entry.levels ? { levels: entry.levels } : {}),
     chapter: entry.chapter,
     reason: status === 'acquired' ? '' : SUGGESTION_REASONS[status],
   })),

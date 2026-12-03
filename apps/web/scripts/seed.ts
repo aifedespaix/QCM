@@ -3,7 +3,7 @@
  * Usage : PB_URL=http://127.0.0.1:8090 PB_SUPERUSER_EMAIL=... PB_SUPERUSER_PASSWORD=... bun run --filter @qcm/web seed
  */
 import PocketBase from 'pocketbase'
-import { parseQcmYaml, qcmFileName, qcmFingerprint, summarizeQcm, writeQcmArchive } from '@qcm/core'
+import { parseQcmYaml, qcmFileName, qcmFingerprint, qcmLevels, summarizeQcm, writeQcmArchive } from '@qcm/core'
 
 const url = process.env.PB_URL ?? 'http://127.0.0.1:8090'
 const email = process.env.PB_SUPERUSER_EMAIL
@@ -43,6 +43,7 @@ form.set('title', data.meta.title)
 form.set('description', data.meta.description ?? '')
 form.set('subject', data.meta.subject)
 form.set('level', data.meta.level)
+for (const level of qcmLevels(data.meta)) form.append('levels', level)
 form.set('difficulty', data.meta.difficulty ?? '')
 form.set('chapter', data.meta.chapter)
 form.set('language', data.meta.language)

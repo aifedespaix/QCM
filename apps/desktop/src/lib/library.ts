@@ -11,6 +11,8 @@ export interface LibraryRecord {
   description: string
   subject: Subject
   level: Level
+  /** Tous les niveaux (vide ou absente avant la migration 1760000006). */
+  levels?: Level[]
   /** Vide ou absente : pas de difficulté indiquée (ou serveur sans la migration 1760000005). */
   difficulty?: Difficulty | ''
   chapter: string
@@ -55,7 +57,7 @@ export class LibraryError extends Error {
 }
 
 const RECORDS = '/api/collections/qcms/records'
-const FIELDS = 'id,title,description,subject,level,difficulty,chapter,question_count,has_images,file,fingerprint,rating_avg,rating_count,comment_count,created'
+const FIELDS = 'id,title,description,subject,level,levels,difficulty,chapter,question_count,has_images,file,fingerprint,rating_avg,rating_count,comment_count,created'
 const SORTS: Record<LibrarySort, string> = {
   recent: '-created',
   rating: '-rating_avg,-rating_count,-created',
@@ -123,7 +125,7 @@ export function listLibrary(query: LibraryQuery): Promise<LibraryPage> {
     parts.push(`(title ~ ${q} || chapter ~ ${q} || description ~ ${q})`)
   }
   if (query.subject) parts.push(`subject = ${quote(query.subject)}`)
-  if (query.level) parts.push(`level = ${quote(query.level)}`)
+  if (query.level) parts.push(`(level = ${quote(query.level)} || levels:each ?= ${quote(query.level)})`)
   if (query.difficulty) parts.push(`difficulty = ${quote(query.difficulty)}`)
   const params = new URLSearchParams({
     page: String(query.page),

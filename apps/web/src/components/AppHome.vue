@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { qcmPath } from '../lib/qcmUrl.ts'
 import { computed, onMounted, ref } from 'vue'
-import { LEVEL_LABELS, SUBJECT_LABELS, computeStats, formatRelativeDay, resumableAttempt } from '@qcm/core'
+import { SUBJECT_LABELS, computeStats, formatRelativeDay, levelsLabel, resumableAttempt } from '@qcm/core'
 import { useQcmHistory } from '@qcm/ui'
 import { loadStoredDraft } from '../lib/draftStore.ts'
 
@@ -71,7 +71,7 @@ function fiche(entry: { recordId?: string; title: string }, options: { play?: bo
           </span>
           <a :href="fiche(last.entry)" class="truncate text-lg font-extrabold no-underline hover:underline">{{ last.entry.title }}</a>
           <span class="text-sm font-semibold text-ink-soft">
-            {{ SUBJECT_LABELS[last.entry.subject] }} · {{ LEVEL_LABELS[last.entry.level] }}
+            {{ SUBJECT_LABELS[last.entry.subject] }} · {{ levelsLabel(last.entry) }}
           </span>
         </span>
         <span class="flex gap-2">

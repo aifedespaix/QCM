@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { DIFFICULTY_DESCRIPTIONS, DIFFICULTY_LABELS, LEVEL_LABELS, SUBJECT_LABELS, type QcmMeta } from '@qcm/core'
+import { DIFFICULTY_DESCRIPTIONS, DIFFICULTY_LABELS, LEVEL_LABELS, SUBJECT_LABELS, type QcmMeta, levelsLabel } from '@qcm/core'
 
 const props = defineProps<{
   meta: QcmMeta
@@ -23,7 +23,7 @@ interface Fact {
 const facts = computed<Fact[]>(() => [
   { label: 'Chapitre', value: props.meta.chapter, wide: true },
   { label: 'Matière', value: SUBJECT_LABELS[props.meta.subject] },
-  { label: 'Niveau', value: LEVEL_LABELS[props.meta.level] },
+  { label: 'Niveau', value: levelsLabel(props.meta) },
   { label: 'Questions', value: props.questionCount === 1 ? '1 question' : `${props.questionCount} questions` },
   { label: 'Images', value: props.hasImages ? 'Avec images' : 'Sans image' },
   // Le type de travail, décrit sans jugement : l'élève sait ce qui l'attend.

@@ -248,7 +248,7 @@ onBeforeUnmount(() => {
       </div>
       <ul v-else class="qcm-library-grid">
         <li v-for="entry in localItems" :key="entry.key" class="qcm-panel qcm-library-card flex flex-col overflow-hidden" :class="SUBJECT_HUES[entry.subject]">
-          <QcmSubjectBand :subject="entry.subject" :level="entry.level" />
+          <QcmSubjectBand :subject="entry.subject" :level="entry.level" :levels="entry.levels" />
           <div class="flex flex-1 flex-col gap-1.5 p-3.5 pt-3">
             <p v-if="remote.has(entry.key)" class="flex flex-wrap gap-1">
               <span v-if="remote.get(entry.key)?.state === 'outdated'" class="qcm-chip qcm-chip-sm bg-selected">Mise à jour disponible</span>
@@ -293,7 +293,7 @@ onBeforeUnmount(() => {
       <p class="text-base font-bold text-ink-soft" role="status">{{ totalItems === 1 ? '1 QCM' : `${totalItems} QCM` }}</p>
       <ul class="qcm-library-grid">
         <li v-for="item in items" :key="item.id" class="qcm-panel qcm-library-card flex flex-col overflow-hidden" :class="SUBJECT_HUES[item.subject]">
-          <QcmSubjectBand :subject="item.subject" :level="item.level" />
+          <QcmSubjectBand :subject="item.subject" :level="item.level" :levels="item.levels" />
           <div class="flex flex-1 flex-col gap-1.5 p-3.5 pt-3">
             <p v-if="copyState(item) !== 'none'" class="flex flex-wrap gap-1">
               <span v-if="copyState(item) === 'outdated'" class="qcm-chip qcm-chip-sm bg-selected">Mise à jour disponible</span>

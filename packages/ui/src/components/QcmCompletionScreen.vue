@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LEVEL_LABELS, SUBJECT_LABELS, type Level, type Subject } from '@qcm/core'
+import { LEVEL_LABELS, SUBJECT_LABELS, type Level, type Subject, levelsLabel } from '@qcm/core'
 import { SUBJECT_TONES } from '../subjects.ts'
 
 /** Un QCM proposé pour continuer à réviser. */
@@ -8,6 +8,7 @@ export interface QcmSuggestion {
   title: string
   subject: Subject
   level: Level
+  levels?: Level[]
   chapter: string
   /** Pourquoi on le propose : « À revoir », « Pas encore fait »… */
   reason: string
@@ -53,7 +54,7 @@ const emit = defineEmits<{
             <span class="min-w-0 flex-1">
               <span class="mb-1 flex flex-wrap gap-1.5">
                 <span class="qcm-chip" :class="SUBJECT_TONES[item.subject]">{{ SUBJECT_LABELS[item.subject] }}</span>
-                <span class="qcm-chip">{{ LEVEL_LABELS[item.level] }}</span>
+                <span class="qcm-chip">{{ levelsLabel(item) }}</span>
                 <span class="qcm-chip bg-retry text-retry-ink">{{ item.reason }}</span>
               </span>
               <span class="block text-base leading-snug font-extrabold break-words">{{ item.title }}</span>
