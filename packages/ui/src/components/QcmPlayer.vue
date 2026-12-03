@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, watch } from 'vue'
-import { summarizeQcm, type QcmData, type QcmSessionResult } from '@qcm/core'
+import { summarizeQcm, type QcmData, type QcmSessionResult, type QuestionResult } from '@qcm/core'
 import { useQcmPlayer } from '../composables/useQcmPlayer.ts'
 import { useQcmSound } from '../composables/useQcmSound.ts'
 import QcmAnswerDock from './QcmAnswerDock.vue'
@@ -23,8 +23,10 @@ const props = withDefaults(
     keyboard?: boolean
     /** QCM à proposer sur l'écran de fin (`undefined` : aucun ; tableau vide : « tu maîtrises tout »). */
     suggestions?: readonly QcmSuggestion[]
+    /** Questions déjà faites d'un passage interrompu : le lecteur repart à la suivante, sans l'accueil. */
+    resume?: readonly QuestionResult[]
   }>(),
-  { resolveMedia: undefined, closable: false, immersive: false, keyboard: true, suggestions: undefined },
+  { resolveMedia: undefined, closable: false, immersive: false, keyboard: true, suggestions: undefined, resume: undefined },
 )
 
 const emit = defineEmits<{
@@ -104,6 +106,7 @@ function onKeydown(event: KeyboardEvent): void {
 }
 
 onMounted(() => {
+  if (props.resume?.length) player.resume(props.resume)
   // En plein écran, la page derrière ne défile pas.
   if (props.immersive) document.documentElement.classList.add('qcm-locked')
   if (props.keyboard) window.addEventListener('keydown', onKeydown)

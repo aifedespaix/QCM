@@ -27,8 +27,9 @@ export function qcmSlug(record: { id: string; title?: string }): string {
 }
 
 /** Chemin de la fiche, avec la barre finale (forme canonique). `play` lance le lecteur à l'ouverture. */
-export function qcmPath(record: { id: string; title?: string }, options: { play?: boolean } = {}): string {
-  return `/qcm/${qcmSlug(record)}/${options.play ? '?jouer=1' : ''}`
+export function qcmPath(record: { id: string; title?: string }, options: { play?: boolean; resume?: boolean } = {}): string {
+  // `reprendre` : le lecteur repart là où le dernier passage s'est arrêté (s'il n'est pas fini).
+  return `/qcm/${qcmSlug(record)}/${options.resume ? '?jouer=1&reprendre=1' : options.play ? '?jouer=1' : ''}`
 }
 
 /** Retrouve l'identifiant à partir du segment d'adresse (`titre-id` ou `id` seul). */

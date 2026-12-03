@@ -145,4 +145,18 @@ describe('useQcmPlayer', () => {
     player.next()
     expect(player.results.value).toEqual([{ id: 'q1', wrong: 2, revealed: false }])
   })
+
+  test('reprend un passage interrompu à la question suivante', () => {
+    const player = useQcmPlayer(qcm)
+    expect(player.resume([{ id: 'autre', wrong: 0, revealed: false }])).toBe(false)
+    expect(player.phase.value).toBe('intro')
+    expect(player.resume([{ id: 'q1', wrong: 1, revealed: false }])).toBe(true)
+    expect(player.phase.value).toBe('answering')
+    expect(player.index.value).toBe(1)
+    player.select(0)
+    player.validate()
+    player.next()
+    expect(player.phase.value).toBe('done')
+    expect(player.results.value.map((item) => item.id)).toEqual(['q1', 'q2'])
+  })
 })

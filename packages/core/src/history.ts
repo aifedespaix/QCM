@@ -162,8 +162,10 @@ export function upsertEntry(history: QcmHistory, entry: QcmHistoryEntry): QcmHis
   return { ...history, entries, attempts: history.attempts.filter((attempt) => known.has(attempt.key)) }
 }
 
-export function addAttempt(history: QcmHistory, key: string, result: QcmSessionResult, now = Date.now()): QcmHistory {
+export function addAttempt(history: QcmHistory, key: string, result: QcmSessionResult, now = Date.now(), replaces?: string): QcmHistory {
   if (result.questions.length === 0 || !history.entries.some((entry) => entry.key === key)) return history
+  // Passage repris : il remplace le passage interrompu (ses questions ne comptent pas deux fois).
+  const kept = replaces ? history.attempts.filter((item) => item.id !== replaces) : history.attempts
   const attempt: QcmAttempt = {
     id: `${now.toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
     key,
@@ -172,7 +174,17 @@ export function addAttempt(history: QcmHistory, key: string, result: QcmSessionR
     completed: result.completed,
     questions: result.questions.map(({ id, wrong, revealed }) => ({ id, wrong, revealed })),
   }
-  return { ...history, attempts: [...history.attempts, attempt].slice(-HISTORY_LIMITS.maxAttempts) }
+  return { ...history, attempts: [...kept, attempt].slice(-HISTORY_LIMITS.maxAttempts) }
+}
+
+/**
+ * Dernier passage d'un QCM s'il a été quitté avant la fin, avec au moins une question faite :
+ * on peut le reprendre là où il s'est arrêté. `null` sinon (terminé, jamais fait, rien de fait).
+ */
+export function resumableAttempt(history: QcmHistory, key: string): QcmAttempt | null {
+  let last: QcmAttempt | null = null
+  for (const attempt of history.attempts) if (attempt.key === key && (!last || attempt.at >= last.at)) last = attempt
+  return last && !last.completed && last.questions.length > 0 && last.questions.length < last.total ? last : null
 }
 
 /** Oublie un QCM et tous ses passages. */

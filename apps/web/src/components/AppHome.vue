@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { qcmPath } from '../lib/qcmUrl.ts'
 import { computed, onMounted, ref } from 'vue'
-import { LEVEL_LABELS, SUBJECT_LABELS, computeStats, formatRelativeDay } from '@qcm/core'
+import { LEVEL_LABELS, SUBJECT_LABELS, computeStats, formatRelativeDay, resumableAttempt } from '@qcm/core'
 import { useQcmHistory } from '@qcm/ui'
 import { loadStoredDraft } from '../lib/draftStore.ts'
 
@@ -26,16 +26,22 @@ onMounted(async () => {
 })
 
 const stats = computed(() => computeStats(history.value))
-const last = computed(() => stats.value.qcms.find((item) => item.entry.recordId) ?? null)
+/** Dernier QCM fait (le plus récent, venu de la bibliothèque), et son passage s'il n'est pas fini. */
+const last = computed(() => {
+  const entries = new Map(history.value.entries.filter((entry) => entry.recordId).map((entry) => [entry.key, entry]))
+  const attempt = [...history.value.attempts].sort((a, b) => b.at - a.at).find((item) => entries.has(item.key))
+  if (!attempt) return null
+  return { entry: entries.get(attempt.key)!, at: attempt.at, unfinished: resumableAttempt(history.value, attempt.key) }
+})
 const toReview = computed(() =>
   stats.value.qcms
-    .filter((item) => item.status !== 'acquired' && item.entry.recordId && item !== last.value)
+    .filter((item) => item.status !== 'acquired' && item.entry.recordId && item.entry.key !== last.value?.entry.key)
     .slice(0, 3),
 )
 const empty = computed(() => !draft.value && !last.value)
 
-function fiche(entry: { recordId?: string; title: string }, play = false): string {
-  return qcmPath({ id: entry.recordId ?? '', title: entry.title }, { play })
+function fiche(entry: { recordId?: string; title: string }, options: { play?: boolean; resume?: boolean } = {}): string {
+  return qcmPath({ id: entry.recordId ?? '', title: entry.title }, options)
 }
 </script>
 
@@ -55,17 +61,25 @@ function fiche(entry: { recordId?: string; title: string }, play = false): strin
           <span class="qcm-chip flex-none bg-surface">Continuer</span>
         </a>
       </li>
-      <li v-if="last">
-        <a :href="fiche(last.entry, true)" class="qcm-card flex items-center gap-3 p-4 no-underline">
-          <span class="flex min-w-0 flex-1 flex-col">
-            <span class="text-sm font-bold text-ink-soft">Dernier QCM · {{ formatRelativeDay(last.reference.at) }}</span>
-            <span class="truncate text-lg font-extrabold">{{ last.entry.title }}</span>
-            <span class="text-sm font-semibold text-ink-soft">
-              {{ SUBJECT_LABELS[last.entry.subject] }} · {{ LEVEL_LABELS[last.entry.level] }}
-            </span>
+      <!-- Dernier QCM : « Reprendre » là où il s'est arrêté s'il n'est pas fini, sinon « Recommencer ». -->
+      <li v-if="last" class="qcm-card flex flex-col gap-3 p-4">
+        <span class="flex min-w-0 flex-col">
+          <span class="text-sm font-bold text-ink-soft">
+            <template v-if="last.unfinished">En cours · question {{ last.unfinished.questions.length + 1 }} sur {{ last.unfinished.total }}</template>
+            <template v-else>Dernier QCM</template>
+            · {{ formatRelativeDay(last.at) }}
           </span>
-          <span class="qcm-chip flex-none bg-primary">Relancer</span>
-        </a>
+          <a :href="fiche(last.entry)" class="truncate text-lg font-extrabold no-underline hover:underline">{{ last.entry.title }}</a>
+          <span class="text-sm font-semibold text-ink-soft">
+            {{ SUBJECT_LABELS[last.entry.subject] }} · {{ LEVEL_LABELS[last.entry.level] }}
+          </span>
+        </span>
+        <span class="flex gap-2">
+          <a v-if="last.unfinished" :href="fiche(last.entry, { resume: true })" class="qcm-block qcm-block-primary qcm-block-sm flex-1 justify-center no-underline">Reprendre</a>
+          <a :href="fiche(last.entry, { play: true })" class="qcm-block qcm-block-sm flex-1 justify-center no-underline" :class="last.unfinished ? 'qcm-block-quiet' : 'qcm-block-primary'">
+            {{ last.unfinished ? 'Recommencer' : 'Refaire ce QCM' }}
+          </a>
+        </span>
       </li>
     </ul>
 

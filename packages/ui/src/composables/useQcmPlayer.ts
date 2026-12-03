@@ -57,6 +57,21 @@ export function useQcmPlayer(source: MaybeRefOrGetter<QcmData>, sounds: QcmPlaye
     phase.value = 'answering'
   }
 
+  /**
+   * Reprend un passage interrompu : les questions déjà faites gardent leur résultat, on repart à la
+   * suivante. Refusé (retour `false`) si elles ne correspondent plus au début du QCM (fichier modifié).
+   */
+  function resume(previous: readonly QuestionResult[]): boolean {
+    const list = questions.value
+    if (previous.length === 0 || previous.length >= list.length) return false
+    if (previous.some((item, position) => list[position]?.id !== item.id)) return false
+    index.value = previous.length
+    results.value = previous.map(({ id, wrong, revealed }) => ({ id, wrong, revealed }))
+    resetQuestion()
+    phase.value = 'answering'
+    return true
+  }
+
   function select(choiceIndex: number): void {
     if (phase.value !== 'answering' && phase.value !== 'retry') return
     const choices = question.value?.choices ?? []
@@ -187,6 +202,7 @@ export function useQcmPlayer(source: MaybeRefOrGetter<QcmData>, sounds: QcmPlaye
     correctIndex,
     isLast,
     start,
+    resume,
     select,
     validate,
     retry,

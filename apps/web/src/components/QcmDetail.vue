@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
-import { DIFFICULTY_DESCRIPTIONS, DIFFICULTY_LABELS, SUBJECT_LABELS, computeStats, formatRelativeDay, suggestNext, type QcmArchive, type QcmStatus } from '@qcm/core'
+import { DIFFICULTY_DESCRIPTIONS, DIFFICULTY_LABELS, SUBJECT_LABELS, computeStats, formatRelativeDay, resumableAttempt, suggestNext, type QcmArchive, type QcmAttempt, type QcmStatus } from '@qcm/core'
 import { QcmPlayer, QcmSubjectBand, SUBJECT_HUES, useQcmHistory, type QcmSuggestion } from '@qcm/ui'
 import { deleteQcm, downloadQcm, fetchQcmArchive, getQcm, listQcms, qcmThumbnailUrl, setQcmStatus, useAuth, type QcmRecord } from '../lib/pb.ts'
 import { questionCountLabel } from '../lib/subjects.ts'
@@ -48,6 +48,15 @@ const myStat = computed(() => {
   if (!browserReady.value || !id) return null
   return computeStats(history.value).qcms.find((item) => item.entry.recordId === id) ?? null
 })
+/** Passage quitté avant la fin, à reprendre (version du QCM ouverte le plus récemment). */
+const pending = computed(() => {
+  const id = record.value?.id
+  if (!browserReady.value || !id) return null
+  const entry = history.value.entries.filter((item) => item.recordId === id).sort((a, b) => b.openedAt - a.openedAt)[0]
+  return entry ? resumableAttempt(history.value, entry.key) : null
+})
+/** Passage repris dans le lecteur ouvert (remplacé dans le suivi à la fin). */
+const resumed = shallowRef<QcmAttempt | null>(null)
 
 /** Fin de QCM : d'abord ce qui n'est pas maîtrisé sur cet appareil, puis du neuf dans la même matière. */
 const suggestions = computed<QcmSuggestion[]>(() => {
@@ -188,13 +197,15 @@ function resolveMedia(path: string): string | undefined {
   return url
 }
 
-async function play(): Promise<void> {
+/** `fresh` : repartir de la première question même si un passage est en cours. */
+async function play(options: { fresh?: boolean } = {}): Promise<void> {
   if (!record.value || starting.value) return
   playError.value = ''
   starting.value = true
   try {
     archive.value ??= await fetchQcmArchive(record.value)
     historyKey.value = recordOpen(archive.value.data, { recordId: record.value.id })
+    resumed.value = options.fresh ? null : resumableAttempt(history.value, historyKey.value)
     playing.value = true
     void loadUnplayed()
   } catch {
@@ -298,7 +309,8 @@ onMounted(async () => {
 /** Fiche affichée : lecture directe (`?jouer=1`) ou panneau d'avis demandé par l'adresse. */
 function afterReady(): void {
   // `…?jouer=1` (lien « Relancer » du suivi, propositions de fin) démarre le lecteur tout de suite.
-  if (new URLSearchParams(window.location.search).has('jouer')) void play()
+  const params = new URLSearchParams(window.location.search)
+  if (params.has('jouer')) void play({ fresh: !params.has('reprendre') })
   else {
     // Arrivée par `#noter` / `#commentaires` : l'adresse sans ancre devient l'entrée précédente,
     // pour que Retour ferme le panneau puis reste sur la fiche.
@@ -354,7 +366,7 @@ onBeforeUnmount(() => {
     <p class="text-lg text-ink-soft">{{ retrying ? 'Nouvel essai en cours…' : 'La connexion semble lente ou coupée. Un nouvel essai est fait tout seul, ou tu peux réessayer.' }}</p>
     <div class="flex flex-wrap justify-center gap-3">
       <button type="button" class="qcm-block qcm-block-primary" :disabled="retrying" @click="retryRecord">{{ retrying ? 'Chargement…' : 'Réessayer' }}</button>
-      <a href="/bibliotheque" class="qcm-block qcm-block-quiet no-underline">Bibliothèque</a>
+      <a href="/bibliotheque" class="qcm-block qcm-block-quiet no-underline">Matières</a>
     </div>
   </section>
 
@@ -370,13 +382,13 @@ onBeforeUnmount(() => {
 
   <template v-else>
     <!-- Plein écran : le site s'efface, il ne reste que la question. La fiche garde son état derrière. -->
-    <QcmPlayer v-if="playing && archive" :qcm="archive.data" :resolve-media="resolveMedia" closable immersive :suggestions="suggestions" @close="playing = false" @suggest="playSuggestion" @library="goLibrary" @result="recordResult(historyKey, $event)" />
+    <QcmPlayer v-if="playing && archive" :qcm="archive.data" :resolve-media="resolveMedia" closable immersive :suggestions="suggestions" @close="playing = false" @suggest="playSuggestion" @library="goLibrary" :resume="resumed?.questions" @result="recordResult(historyKey, $event, resumed?.id)" />
 
     <div v-show="!playing" class="mx-auto flex max-w-4xl flex-col gap-4">
       <nav aria-label="Fil d'Ariane" class="-ml-2 flex min-w-0 items-center gap-0.5 text-sm font-bold text-ink-soft">
         <a href="/bibliotheque" class="qcm-text-button min-h-10 px-2">
           <UiIcon name="back" :size="18" />
-          Bibliothèque
+          Matières
         </a>
         <span aria-hidden="true">/</span>
         <a :href="libraryHref({ subject: record.subject })" class="qcm-text-button min-h-10 truncate px-2">{{ SUBJECT_LABELS[record.subject] }}</a>
@@ -409,7 +421,7 @@ onBeforeUnmount(() => {
             </ul>
 
             <!-- Avis : la note et les commentaires s'ouvrent dans un panneau, sans quitter la fiche -->
-            <div class="flex flex-wrap gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 class="qcm-pill-button"
@@ -420,7 +432,7 @@ onBeforeUnmount(() => {
                 <UiIcon name="star" :size="18" :stroke="2" class="site-star" :class="record.rating_count > 0 ? 'site-star-on' : ''" />
                 <template v-if="record.rating_count > 0">
                   {{ average }}
-                  <span class="font-semibold text-ink-soft">({{ record.rating_count }})</span>
+                  <span class="hidden font-semibold text-ink-soft min-[26rem]:inline">({{ record.rating_count }})</span>
                 </template>
                 <span class="qcm-pill-button-action">Noter</span>
               </button>
@@ -435,12 +447,24 @@ onBeforeUnmount(() => {
                 {{ commentTotal }}
                 <span class="hidden font-semibold text-ink-soft min-[26rem]:inline">{{ commentTotal > 1 ? 'commentaires' : 'commentaire' }}</span>
               </button>
+              <!-- Téléphone : le lien avec la note et les commentaires (pas de ligne d'icônes à part). -->
+              <button v-if="record.status === 'published'" type="button" class="site-icon-action -mr-1 ml-auto size-10 sm:hidden" aria-label="Copier le lien du QCM" title="Copier le lien" @click="copyLink">
+                <UiIcon name="link" :size="20" />
+              </button>
             </div>
 
             <p v-if="record.description" class="max-w-prose text-base leading-relaxed whitespace-pre-line sm:text-lg">{{ record.description }}</p>
 
             <!-- Dernier passage sur cet appareil -->
-            <div v-if="myStat" class="site-my-progress">
+            <div v-if="pending" class="site-my-progress">
+              <span class="qcm-chip flex-none bg-primary">En cours</span>
+              <p class="min-w-0 flex-1 text-sm font-bold">
+                Arrêté à la question {{ pending.questions.length + 1 }} sur {{ pending.total }}
+                <span class="font-semibold text-ink-soft">· {{ formatRelativeDay(pending.at) }}</span>
+              </p>
+              <button type="button" class="qcm-text-button min-h-9 text-sm underline" :disabled="starting" @click="play({ fresh: true })">Recommencer du début</button>
+            </div>
+            <div v-else-if="myStat" class="site-my-progress">
               <span class="qcm-chip flex-none" :class="PROGRESS[myStat.status].tone">{{ PROGRESS[myStat.status].label }}</span>
               <p class="min-w-0 text-sm font-bold">
                 {{ myStat.counts.first }} sur {{ myStat.counts.seen }} du premier coup
@@ -451,9 +475,9 @@ onBeforeUnmount(() => {
             <div class="mt-1 flex flex-wrap items-center gap-2.5">
               <!-- Téléphone : « Commencer » et l'icône de téléchargement sur la même ligne. -->
               <div class="flex w-full items-center gap-2.5 sm:w-auto">
-                <button type="button" class="qcm-block qcm-block-primary min-h-14 flex-1 px-6 text-lg sm:flex-none" :disabled="starting" @click="play">
+                <button type="button" class="qcm-block qcm-block-primary min-h-14 flex-1 px-6 text-lg sm:flex-none" :disabled="starting" @click="play()">
                   <UiIcon name="play" :size="22" filled />
-                  {{ starting ? 'Préparation…' : myStat ? 'Recommencer' : 'Commencer' }}
+                  {{ starting ? 'Préparation…' : pending ? 'Reprendre' : myStat ? 'Recommencer' : 'Commencer' }}
                 </button>
                 <button
                   type="button"
@@ -466,7 +490,7 @@ onBeforeUnmount(() => {
                   <span class="hidden sm:inline" aria-hidden="true">Télécharger</span>
                 </button>
               </div>
-              <div class="flex items-center">
+              <div class="hidden items-center sm:flex">
                 <button v-if="record.status === 'published'" type="button" class="site-icon-action" aria-label="Copier le lien du QCM" title="Copier le lien" @click="copyLink">
                   <UiIcon name="link" :size="20" />
                 </button>
@@ -481,6 +505,9 @@ onBeforeUnmount(() => {
               <span class="site-avatar size-7 border-[1.5px] bg-selected text-xs" aria-hidden="true">{{ (ownerName.trim()[0] ?? '?').toLocaleUpperCase('fr') }}</span>
               <span class="min-w-0">
                 Proposé par <strong class="font-bold text-ink">{{ ownerName }}</strong> le {{ formatDate(record.created) }}<template v-if="updatedLater"> · mis à jour le {{ formatDate(record.updated) }}</template>
+                <span v-if="!isOwner" class="sm:hidden">
+                  · <a :href="`/editeur?id=${record.id}`" class="font-bold whitespace-nowrap text-ink underline" title="L'original ne change pas, ta version est publiée à ton nom">Modifier une copie</a>
+                </span>
               </span>
             </p>
           </div>

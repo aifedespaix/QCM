@@ -15,6 +15,7 @@ import {
   parseHistory,
   qcmFingerprint,
   removeEntry,
+  resumableAttempt,
   statusOfRate,
   suggestNext,
   upsertEntry,
@@ -243,6 +244,14 @@ describe('suivi des révisions', () => {
       completed: true,
       questions: ids.map((id, index) => ({ id, wrong: index === 4 ? 2 : 0, revealed: false })),
     }, now)
+    // Passage quitté en cours : on peut le reprendre ; repris et fini, il remplace l'ancien.
+    expect(resumableAttempt(history, entry.key)).toBeNull()
+    const partial = addAttempt(history, entry.key, { total: 5, completed: false, questions: [{ id: ids[0]!, wrong: 0, revealed: false }] }, now + 1)
+    const pending = resumableAttempt(partial, entry.key)
+    expect(pending?.questions).toHaveLength(1)
+    const finished = addAttempt(partial, entry.key, { total: 5, completed: true, questions: ids.map((id) => ({ id, wrong: 0, revealed: false })) }, now + 2, pending!.id)
+    expect(finished.attempts).toHaveLength(history.attempts.length + 1)
+    expect(resumableAttempt(finished, entry.key)).toBeNull()
     // Passage inconnu ou vide : ignoré.
     expect(addAttempt(history, 'inconnu', { total: 1, completed: true, questions: [{ id: 'q1', wrong: 0, revealed: false }] })).toBe(history)
     expect(addAttempt(history, entry.key, { total: 5, completed: false, questions: [] })).toBe(history)
