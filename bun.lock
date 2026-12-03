@@ -35,7 +35,7 @@
       "name": "@qcm/web",
       "version": "0.1.0",
       "dependencies": {
-        "@astrojs/node": "11.1.14",
+        "@astrojs/node": "^11.1.14",
         "@astrojs/vue": "7.1.6",
         "@qcm/core": "workspace:*",
         "@qcm/ui": "workspace:*",
