@@ -1,7 +1,7 @@
-import { LEVELS, LEVEL_LABELS, SUBJECTS, SUBJECT_LABELS, type Level, type Subject } from '@qcm/core'
+import { DIFFICULTIES, LEVELS, LEVEL_LABELS, SUBJECTS, SUBJECT_LABELS, type Difficulty, type Level, type Subject } from '@qcm/core'
 
 /**
- * État de la bibliothèque dans l'adresse (`/bibliotheque/?matiere=maths&niveau=3e&page=2`).
+ * État de la bibliothèque dans l'adresse (`/bibliotheque/?matiere=maths&niveau=3e&difficulte=decouverte&page=2`).
  * Lu par le serveur pour rendre la bonne page, et tenu à jour par le navigateur : une recherche
  * se partage, se met en favori et se recharge à l'identique.
  */
@@ -12,6 +12,7 @@ export interface LibraryState {
   search: string
   subject: Subject | ''
   level: Level | ''
+  difficulty: Difficulty | ''
   /** Titre exact d'un chapitre (vide : tous les chapitres). */
   chapter: string
   sort: QcmSort
@@ -42,18 +43,20 @@ export const SORT_EXPRESSIONS: Record<QcmSort, string> = {
 }
 
 export function defaultLibraryState(): LibraryState {
-  return { search: '', subject: '', level: '', chapter: '', sort: 'recent', page: 1, mine: false }
+  return { search: '', subject: '', level: '', difficulty: '', chapter: '', sort: 'recent', page: 1, mine: false }
 }
 
 export function parseLibraryParams(params: URLSearchParams): LibraryState {
   const subject = params.get('matiere') ?? ''
   const level = params.get('niveau') ?? ''
+  const difficulty = params.get('difficulte') ?? ''
   const sort = params.get('tri') ?? ''
   const page = Number.parseInt(params.get('page') ?? '', 10)
   return {
     search: (params.get('q') ?? '').trim().slice(0, 100),
     subject: (SUBJECTS as readonly string[]).includes(subject) ? (subject as Subject) : '',
     level: (LEVELS as readonly string[]).includes(level) ? (level as Level) : '',
+    difficulty: (DIFFICULTIES as readonly string[]).includes(difficulty) ? (difficulty as Difficulty) : '',
     chapter: (params.get('chapitre') ?? '').trim().slice(0, 80),
     sort: (SORT_VALUES as readonly string[]).includes(sort) ? (sort as QcmSort) : 'recent',
     page: Number.isFinite(page) && page > 1 ? Math.min(page, 1000) : 1,
@@ -67,6 +70,7 @@ export function libraryParams(state: Partial<LibraryState>): URLSearchParams {
   if (state.search?.trim()) params.set('q', state.search.trim())
   if (state.subject) params.set('matiere', state.subject)
   if (state.level) params.set('niveau', state.level)
+  if (state.difficulty) params.set('difficulte', state.difficulty)
   if (state.chapter?.trim()) params.set('chapitre', state.chapter.trim())
   if (state.sort && state.sort !== 'recent') params.set('tri', state.sort)
   if (state.page && state.page > 1) params.set('page', String(state.page))
@@ -97,6 +101,8 @@ export function libraryHeading(subject: Subject | '', level: Level | ''): string
 export interface FacetRow {
   subject: Subject
   level: Level
+  /** Vide ou absente pour un QCM sans difficulté. */
+  difficulty?: Difficulty | ''
   chapter: string
 }
 export interface ChapterFacet {
@@ -111,13 +117,14 @@ export interface SubjectFacet {
 }
 
 /**
- * Matières avec leur nombre de QCM et leurs chapitres, pour le niveau choisi (tous si vide).
+ * Matières avec leur nombre de QCM et leurs chapitres, pour le niveau et la difficulté choisis (tous si vide).
  * Les matières qui ont des QCM viennent d'abord, la plus fournie en tête ; les vides terminent la liste.
  */
-export function buildFacets(rows: readonly FacetRow[], level: Level | '' = ''): SubjectFacet[] {
+export function buildFacets(rows: readonly FacetRow[], level: Level | '' = '', difficulty: Difficulty | '' = ''): SubjectFacet[] {
   const bySubject = new Map<Subject, Map<string, number>>()
   for (const row of rows) {
     if (level && row.level !== level) continue
+    if (difficulty && row.difficulty !== difficulty) continue
     const chapters = bySubject.get(row.subject) ?? new Map<string, number>()
     const name = row.chapter.trim()
     chapters.set(name, (chapters.get(name) ?? 0) + 1)

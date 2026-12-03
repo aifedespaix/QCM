@@ -2,6 +2,9 @@
 import { qcmPath } from '../lib/qcmUrl.ts'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import {
+  DIFFICULTIES,
+  DIFFICULTY_DESCRIPTIONS,
+  DIFFICULTY_LABELS,
   LEVELS,
   LEVEL_LABELS,
   LIMITS,
@@ -706,6 +709,14 @@ onBeforeUnmount(() => {
             </select>
           </div>
           <div class="sm:col-span-2">
+            <label class="qcm-label" for="meta-difficulty">Difficulté <span class="qcm-label-aside">facultatif</span></label>
+            <select id="meta-difficulty" v-model="draft.difficulty" class="qcm-field" aria-describedby="meta-difficulty-help">
+              <option value="">Non indiquée</option>
+              <option v-for="difficulty in DIFFICULTIES" :key="difficulty" :value="difficulty">{{ DIFFICULTY_LABELS[difficulty] }} : {{ DIFFICULTY_DESCRIPTIONS[difficulty].charAt(0).toLocaleLowerCase('fr') + DIFFICULTY_DESCRIPTIONS[difficulty].slice(1) }}</option>
+            </select>
+            <p id="meta-difficulty-help" class="mt-1.5 text-sm text-ink-soft">Le type de travail demandé, par rapport au niveau de classe. Affichée à l'élève avant de commencer.</p>
+          </div>
+          <div class="sm:col-span-2">
             <label class="qcm-label" for="meta-chapter">Chapitre <span class="qcm-label-aside">{{ draft.chapter.length }} / {{ LIMITS.chapter }}</span></label>
             <input id="meta-chapter" v-model="draft.chapter" class="qcm-field" :maxlength="LIMITS.chapter" placeholder="Exemple : Chapitre 4 — Fractions" />
           </div>
@@ -954,6 +965,7 @@ onBeforeUnmount(() => {
           <p class="flex flex-wrap gap-1.5">
             <span class="qcm-chip">{{ SUBJECT_LABELS[draft.subject] }}</span>
             <span class="qcm-chip">{{ LEVEL_LABELS[draft.level] }}</span>
+            <span v-if="draft.difficulty" class="qcm-chip">{{ DIFFICULTY_LABELS[draft.difficulty] }}</span>
             <span v-if="draft.chapter.trim()" class="qcm-chip max-w-full truncate">{{ draft.chapter }}</span>
           </p>
           <div>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
-import { LEVELS, LEVEL_LABELS, SUBJECTS, SUBJECT_LABELS, type Level, type Subject } from '@qcm/core'
+import { DIFFICULTIES, DIFFICULTY_LABELS, DIFFICULTY_DESCRIPTIONS, LEVELS, LEVEL_LABELS, SUBJECTS, SUBJECT_LABELS, type Difficulty, type Level, type Subject } from '@qcm/core'
 import { downloadQcm, listQcms, useAuth, type QcmRecord, type QcmSort } from '../lib/pb.ts'
 import { defaultLibraryState, libraryHeading, libraryHref, SORT_LABELS, type LibraryState } from '../lib/libraryQuery.ts'
 import { qcmPath } from '../lib/qcmUrl.ts'
@@ -29,10 +29,11 @@ const STATUS_CHIPS: Record<QcmRecord['status'], { label: string; tone: string }>
 
 const start = props.query ?? defaultLibraryState()
 const { user } = useAuth()
-const filters = reactive<{ search: string; subject: Subject | ''; level: Level | ''; chapter: string; sort: QcmSort; mine: boolean }>({
+const filters = reactive<{ search: string; subject: Subject | ''; level: Level | ''; difficulty: Difficulty | ''; chapter: string; sort: QcmSort; mine: boolean }>({
   search: start.search,
   subject: start.subject,
   level: start.level,
+  difficulty: start.difficulty,
   chapter: start.chapter,
   sort: start.sort,
   // `/bibliotheque?mes=1` ouvre directement « Mes QCM ».
@@ -54,13 +55,13 @@ const retrying = ref(false)
 /** Chargement plus long que d'habitude : on le dit, au lieu de laisser le squelette muet. */
 const slow = useSlowFlag(computed(() => state.value === 'loading' || refreshing.value || retrying.value))
 const countLabel = computed(() => (totalItems.value === 1 ? '1 QCM' : `${totalItems.value} QCM`))
-const filtered = computed(() => !!(filters.search.trim() || filters.subject || filters.level || filters.chapter))
+const filtered = computed(() => !!(filters.search.trim() || filters.subject || filters.level || filters.difficulty || filters.chapter))
 let debounce: ReturnType<typeof setTimeout> | undefined
 
 /** Assistant de recherche (matière puis chapitre). */
 const finderOpen = ref(false)
 
-function applyFinder(choice: { subject: Subject | ''; chapter: string; level: Level | '' }): void {
+function applyFinder(choice: { subject: Subject | ''; chapter: string; level: Level | ''; difficulty: Difficulty | '' }): void {
   Object.assign(filters, choice)
   finderOpen.value = false
   window.scrollTo({ top: 0 })
@@ -76,6 +77,7 @@ const activeFilters = computed(() =>
     filters.subject ? SUBJECT_LABELS[filters.subject] : '',
     filters.chapter,
     filters.level ? LEVEL_LABELS[filters.level] : '',
+    filters.difficulty ? DIFFICULTY_LABELS[filters.difficulty] : '',
     filters.sort !== 'recent' ? SORT_LABELS[filters.sort] : '',
   ].filter(Boolean),
 )
@@ -155,11 +157,11 @@ function goTo(target: number): void {
 }
 
 function resetFilters(): void {
-  Object.assign(filters, { search: '', subject: '', level: '', chapter: '', sort: 'recent' })
+  Object.assign(filters, { search: '', subject: '', level: '', difficulty: '', chapter: '', sort: 'recent' })
 }
 
 watch(
-  () => [filters.search, filters.subject, filters.level, filters.chapter, filters.sort],
+  () => [filters.search, filters.subject, filters.level, filters.difficulty, filters.chapter, filters.sort],
   () => {
     clearTimeout(debounce)
     debounce = setTimeout(() => {
@@ -226,9 +228,9 @@ onBeforeUnmount(() => {
         <a href="/editeur" class="qcm-block qcm-block-quiet qcm-block-sm no-underline">+ Proposer un QCM</a>
       </div>
     </header>
-    <LibraryFinder :open="finderOpen" :level="filters.level" :subject="filters.subject" :chapter="filters.chapter" @close="finderOpen = false" @apply="applyFinder" />
-    <form class="qcm-panel sticky top-[calc(var(--site-header)+0.5rem)] z-20 hidden gap-3 p-3 sm:grid sm:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr]" role="search" @submit.prevent="submit">
-      <div class="sm:col-span-3 lg:col-span-1">
+    <LibraryFinder :open="finderOpen" :level="filters.level" :difficulty="filters.difficulty" :subject="filters.subject" :chapter="filters.chapter" @close="finderOpen = false" @apply="applyFinder" />
+    <form class="qcm-panel sticky top-[calc(var(--site-header)+0.5rem)] z-20 hidden gap-3 p-3 sm:grid sm:grid-cols-4 lg:grid-cols-[1.25fr_1fr_1fr_1fr_1fr]" role="search" @submit.prevent="submit">
+      <div class="sm:col-span-4 lg:col-span-1">
         <!-- Libellés lus par les lecteurs d'écran : chaque liste affiche déjà son choix (« Toutes les matières »…). -->
         <label class="sr-only" for="lib-search">Rechercher</label>
         <div class="relative">
@@ -248,6 +250,13 @@ onBeforeUnmount(() => {
         <select id="lib-level" v-model="filters.level" class="qcm-field">
           <option value="">Tous les niveaux</option>
           <option v-for="level in LEVELS" :key="level" :value="level">{{ LEVEL_LABELS[level] }}</option>
+        </select>
+      </div>
+      <div>
+        <label class="sr-only" for="lib-difficulty">Difficulté</label>
+        <select id="lib-difficulty" v-model="filters.difficulty" class="qcm-field">
+          <option value="">Toute difficulté</option>
+          <option v-for="difficulty in DIFFICULTIES" :key="difficulty" :value="difficulty">{{ DIFFICULTY_LABELS[difficulty] }}</option>
         </select>
       </div>
       <div>
@@ -274,7 +283,7 @@ onBeforeUnmount(() => {
         <!-- Filtres actifs, lisibles sans ouvrir l'assistant. -->
         <p v-if="activeFilters.length > 0" class="flex items-center gap-2 text-sm font-bold text-ink-soft">
           <span class="min-w-0 flex-1 truncate">{{ activeFilters.join(' · ') }}</span>
-          <button type="button" class="qcm-text-button min-h-9" @click="Object.assign(filters, { subject: '', level: '', chapter: '', sort: 'recent' })">Effacer</button>
+          <button type="button" class="qcm-text-button min-h-9" @click="Object.assign(filters, { subject: '', level: '', difficulty: '', chapter: '', sort: 'recent' })">Effacer</button>
         </p>
 
         <div class="flex items-center gap-2">
@@ -402,6 +411,7 @@ onBeforeUnmount(() => {
                 {{ questionCountLabel(item.question_count) }} ·
                 <time :datetime="item.created.replace(' ', 'T')" :title="`Publié le ${longDate(item.created)}`">{{ shortDate(item.created) }}</time>
               </span>
+              <span v-if="item.difficulty" class="qcm-chip qcm-chip-sm flex-none bg-selected" :title="DIFFICULTY_DESCRIPTIONS[item.difficulty]">{{ DIFFICULTY_LABELS[item.difficulty] }}</span>
               <span v-if="!mineActive && isRecent(item.created)" class="qcm-chip qcm-chip-sm flex-none bg-primary text-ink">Nouveau</span>
             </p>
             <!-- Note et commentaires : ouvrent directement le panneau « Noter » ou « Commentaires » de la fiche. -->

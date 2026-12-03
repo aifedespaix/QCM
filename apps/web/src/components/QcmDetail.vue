@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
-import { SUBJECT_LABELS, suggestNext, type QcmArchive } from '@qcm/core'
+import { DIFFICULTY_DESCRIPTIONS, DIFFICULTY_LABELS, SUBJECT_LABELS, suggestNext, type QcmArchive } from '@qcm/core'
 import { QcmPlayer, QcmSubjectBand, SUBJECT_HUES, useQcmHistory, type QcmSuggestion } from '@qcm/ui'
 import { deleteQcm, downloadQcm, fetchQcmArchive, getQcm, listQcms, qcmThumbnailUrl, setQcmStatus, useAuth, type QcmRecord } from '../lib/pb.ts'
 import { questionCountLabel } from '../lib/subjects.ts'
@@ -380,6 +380,11 @@ onBeforeUnmount(() => {
               <li v-if="record.has_images" class="qcm-stat">
                 <UiIcon name="image" :size="16" :stroke="2" class="text-ink-soft" />
                 Avec images
+              </li>
+              <li v-if="record.difficulty" class="qcm-stat">
+                <UiIcon name="sliders" :size="16" :stroke="2" class="text-ink-soft" />
+                <span><span class="sr-only">Difficulté : </span>{{ DIFFICULTY_LABELS[record.difficulty] }}</span>
+                <span class="hidden font-semibold text-ink-soft sm:inline">· {{ DIFFICULTY_DESCRIPTIONS[record.difficulty] }}</span>
               </li>
             </ul>
 

@@ -7,6 +7,7 @@ export const DEMO_QCM = validateQcm({
     title: 'Les fractions : comparer et simplifier',
     subject: 'maths',
     level: '6e',
+    difficulty: 'decouverte',
     chapter: 'Chapitre 4 — Fractions',
     language: 'fr',
     description: 'Trois questions pour découvrir comment fonctionne un QCM.',

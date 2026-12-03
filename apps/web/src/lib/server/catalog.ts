@@ -55,6 +55,7 @@ export async function fetchLibraryPage(state: LibraryState): Promise<LibraryPage
   if (state.search) parts.push(pb.filter('(title ~ {:q} || chapter ~ {:q} || description ~ {:q})', { q: state.search }))
   if (state.subject) parts.push(pb.filter('subject = {:subject}', { subject: state.subject }))
   if (state.level) parts.push(pb.filter('level = {:level}', { level: state.level }))
+  if (state.difficulty) parts.push(pb.filter('difficulty = {:difficulty}', { difficulty: state.difficulty }))
   if (state.chapter) parts.push(pb.filter('chapter = {:chapter}', { chapter: state.chapter }))
   try {
     const result = await attempt((signal) =>

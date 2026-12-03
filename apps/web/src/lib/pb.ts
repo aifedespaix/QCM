@@ -8,6 +8,7 @@ import {
   qcmFingerprint,
   readQcmArchive,
   summarizeQcm,
+  type Difficulty,
   type Level,
   type QcmArchive,
   type QcmData,
@@ -33,6 +34,8 @@ export interface QcmRecord extends RecordModel {
   description: string
   subject: Subject
   level: Level
+  /** Vide pour un QCM publié sans difficulté (avant la migration 1760000005, ou laissée vide). */
+  difficulty?: Difficulty | ''
   chapter: string
   language: string
   question_count: number
@@ -106,6 +109,7 @@ export interface QcmQuery {
   search?: string
   subject?: Subject | ''
   level?: Level | ''
+  difficulty?: Difficulty | ''
   chapter?: string
   sort?: QcmSort
   page?: number
@@ -121,6 +125,7 @@ export function listQcms(query: QcmQuery = {}) {
   if (search) parts.push(pb.filter('(title ~ {:q} || chapter ~ {:q} || description ~ {:q})', { q: search }))
   if (query.subject) parts.push(pb.filter('subject = {:subject}', { subject: query.subject }))
   if (query.level) parts.push(pb.filter('level = {:level}', { level: query.level }))
+  if (query.difficulty) parts.push(pb.filter('difficulty = {:difficulty}', { difficulty: query.difficulty }))
   if (query.chapter) parts.push(pb.filter('chapter = {:chapter}', { chapter: query.chapter }))
   return withRetry(() =>
     pb.collection('qcms').getList<QcmRecord>(query.page ?? 1, PAGE_SIZE, {
@@ -131,10 +136,10 @@ export function listQcms(query: QcmQuery = {}) {
   )
 }
 
-/** Matière, niveau et chapitre de tous les QCM publiés : de quoi compter pour l'assistant de recherche. */
+/** Matière, niveau, difficulté et chapitre de tous les QCM publiés : de quoi compter pour l'assistant de recherche. */
 export function listFacetRows(): Promise<FacetRow[]> {
   return withRetry(() =>
-    pb.collection('qcms').getFullList<FacetRow & RecordModel>({ filter: 'status = "published"', fields: 'subject,level,chapter', batch: 500 }),
+    pb.collection('qcms').getFullList<FacetRow & RecordModel>({ filter: 'status = "published"', fields: 'subject,level,difficulty,chapter', batch: 500 }),
   )
 }
 
@@ -246,6 +251,7 @@ function qcmForm(input: PublishInput): FormData {
   form.set('description', meta.description ?? '')
   form.set('subject', meta.subject)
   form.set('level', meta.level)
+  form.set('difficulty', meta.difficulty ?? '')
   form.set('chapter', meta.chapter)
   form.set('language', meta.language)
   form.set('question_count', String(summary.questionCount))

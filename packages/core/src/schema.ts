@@ -21,8 +21,16 @@ export const SUBJECTS = [
 
 export const LEVELS = ['primaire', '6e', '5e', '4e', '3e', 'lycee', 'autre'] as const
 
+/**
+ * Difficulté d'un QCM, du plus guidé au plus exigeant. Les noms décrivent le type de travail
+ * demandé, jamais un jugement (« facile », « difficile ») : un élève ne doit pas être découragé
+ * avant de commencer. Champ facultatif.
+ */
+export const DIFFICULTIES = ['decouverte', 'entrainement', 'approfondissement'] as const
+
 export type Subject = (typeof SUBJECTS)[number]
 export type Level = (typeof LEVELS)[number]
+export type Difficulty = (typeof DIFFICULTIES)[number]
 
 export const SUBJECT_LABELS: Record<Subject, string> = {
   maths: 'Mathématiques',
@@ -48,6 +56,19 @@ export const LEVEL_LABELS: Record<Level, string> = {
   '3e': '3e',
   lycee: 'Lycée',
   autre: 'Autre',
+}
+
+export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
+  decouverte: 'Découverte',
+  entrainement: 'Entraînement',
+  approfondissement: 'Approfondissement',
+}
+
+/** Phrase courte qui dit à l'élève ce qui l'attend, sans jugement. */
+export const DIFFICULTY_DESCRIPTIONS: Record<Difficulty, string> = {
+  decouverte: 'Retrouver les mots et les idées du cours.',
+  entrainement: 'Appliquer une règle ou lire un schéma.',
+  approfondissement: 'Raisonner en plusieurs étapes et relier les notions.',
 }
 
 /** Limites du format. Partagées par l'éditeur, le lecteur et le skill IA. */
@@ -132,6 +153,7 @@ export const MetaSchema = z.strictObject({
   title: text(LIMITS.title),
   subject: z.enum(SUBJECTS),
   level: z.enum(LEVELS),
+  difficulty: z.enum(DIFFICULTIES).optional(),
   chapter: text(LIMITS.chapter),
   language: z.string().regex(/^[a-z]{2}$/, 'Code langue sur 2 lettres, exemple : fr').default('fr'),
   author: text(LIMITS.author).optional(),

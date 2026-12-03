@@ -20,6 +20,7 @@ Règles :
 | Écran de fin | (libre) | Aucun score, aucun pourcentage, aucune étoile. | Zéro culpabilité. |
 | Suivi | (demandé ensuite) | Les résultats de chaque passage sont enregistrés **sur l'appareil** (`localStorage`, clé `qcm:history`) et montrés sur un écran séparé « Suivi des révisions », destiné aux parents. Le lecteur et l'accueil de l'élève n'affichent toujours aucun score. | Les parents voient quoi retravailler sans que l'élève soit noté pendant qu'il révise. Rien n'est envoyé sur Internet. |
 | Composants `@qcm/ui` | 5 composants | 5 composants + `QcmPlayer` (orchestrateur) + `useQcmPlayer` (machine à états) + 2 boutons (son, thème). | Le desktop et le web partagent exactement le même lecteur : aucune logique dupliquée. |
+| Difficulté | (demandée ensuite) | Champ facultatif `meta.difficulty` : `decouverte` (retrouver les mots et idées du cours), `entrainement` (appliquer une règle, lire un schéma), `approfondissement` (raisonner en plusieurs étapes). Une valeur pour tout le QCM, choisie avec la grille du prompt IA. Affichée sur l'écran d'introduction du lecteur et dans les bibliothèques (badge lavande et filtre `?difficulte=`). Hors de `qcmFingerprint`. | Aider à choisir un QCM à niveau de classe égal, sans jamais écrire « facile » ou « difficile » devant l'élève. Les questions restent ordonnées de la plus simple à la plus exigeante (règle 18 du prompt). |
 | Commentaires | collection `comments` | Conservée, avec un champ `hidden` réservé aux administrateurs, et `status` sur `qcms`. | Public mineur : il faut pouvoir masquer un contenu sans le supprimer. |
 | Moyenne des notes | (libre) | Champs `rating_avg` / `rating_count` sur `qcms`, recalculés par un hook serveur. | Permet le tri « mieux notés » sans exposer les notes individuelles. |
 | Installateur | `.msi` / `.exe` | NSIS `.exe` **par utilisateur** (sans droits administrateur) + `.msi`, construits par GitHub Actions sur `windows-latest`. | Un élève installe sans mot de passe administrateur. Tauri ne compile pas d'installateur Windows depuis Linux. |
@@ -180,6 +181,7 @@ meta:
   title: "Texte"                # obligatoire, 1 à 80 caractères
   subject: maths                # obligatoire : maths | francais | histoire-geo | svt | physique-chimie | technologie | anglais | espagnol | allemand | emc | arts | musique | autre
   level: 6e                     # obligatoire : primaire | 6e | 5e | 4e | 3e | lycee | autre
+  difficulty: decouverte        # facultatif : decouverte | entrainement | approfondissement
   chapter: "Texte"              # obligatoire, 1 à 80 caractères
   language: fr                  # facultatif, 2 lettres, défaut : fr
   author: "Texte"               # facultatif, 60 caractères au plus
@@ -203,7 +205,7 @@ Les clés inconnues sont refusées (`z.strictObject`).
 | Export | Rôle |
 |---|---|
 | `QcmSchema`, `QcmData`, `QcmQuestion`, `QcmMeta`, `QcmChoice` | Schéma Zod et types déduits |
-| `SUBJECTS`, `LEVELS`, `SUBJECT_LABELS`, `LEVEL_LABELS`, `LIMITS` | Énumérations, libellés français, limites |
+| `SUBJECTS`, `LEVELS`, `DIFFICULTIES`, `SUBJECT_LABELS`, `LEVEL_LABELS`, `DIFFICULTY_LABELS`, `DIFFICULTY_DESCRIPTIONS`, `LIMITS` | Énumérations, libellés français, limites |
 | `validateQcm(input)` | Objet quelconque → `QcmData`, ou lance `QcmFormatError('E_SCHEMA')` |
 | `parseQcmYaml(text)` / `stringifyQcmYaml(data)` | Texte YAML ↔ données validées |
 | `readQcmArchive(bytes)` / `writeQcmArchive({ data, media })` | Octets `.qcm` ↔ `{ data, media: Map<chemin, Uint8Array> }` |
@@ -336,7 +338,7 @@ Trois écrans, plus le lecteur qui les recouvre. Le bandeau porte le logo (retou
 | Écran | Fichier | Contenu |
 |---|---|---|
 | Accueil | `src/views/HomeView.vue` | Au centre : « Ouvrir un fichier », « Bibliothèque », carte de mise à jour. À droite : colonne « Derniers QCM » avec son propre défilement ; un clic relance le QCM. Aucun score |
-| Bibliothèque | `src/views/LibraryView.vue` | Onglets « En ligne » et « Sur cet ordinateur », recherche, matière, niveau, tri. Voir §4.6 |
+| Bibliothèque | `src/views/LibraryView.vue` | Onglets « En ligne » et « Sur cet ordinateur », recherche, matière, niveau, difficulté, tri. Voir §4.6 |
 | Suivi | `QcmStatsDashboard` de `@qcm/ui` | Tableau pour les parents ; « Relancer » rouvre la copie locale, sinon retélécharge |
 
 Fichiers : `apps/desktop/package.json`, `apps/desktop/tsconfig.json`, `apps/desktop/vite.config.ts`, `apps/desktop/index.html`, `apps/desktop/app-icon.svg`, `apps/desktop/src/main.ts`, `apps/desktop/src/style.css`, `apps/desktop/src/lib/qcmFile.ts`, `apps/desktop/src/lib/library.ts`, `apps/desktop/src/lib/updater.ts`, `apps/desktop/src/App.vue`, `apps/desktop/src/views/HomeView.vue`, `apps/desktop/src/views/LibraryView.vue`
@@ -473,7 +475,7 @@ Sans ligne de commande : l'éditeur du site (étape « Départ », choix « Coll
 | Route | Fichier | Contenu |
 |---|---|---|
 | `/` | `pages/index.astro` | Vitrine, bouton « Télécharger pour Windows » (vers `PUBLIC_RELEASES_URL`), étapes, QCM de démonstration jouable (`DemoPlayer.vue`, `client:visible`), engagements |
-| `/bibliotheque/` | `pages/bibliotheque.astro` (SSR) + `LibraryBrowser.vue` | Recherche, filtres matière et niveau, tri, pagination, téléchargement direct. Filtres dans l'adresse (`?q=`, `?matiere=`, `?niveau=`, `?tri=`, `?page=`), rendus par le serveur ; la pagination est faite de vrais liens. Connecté : bascule « Mes QCM » (`?mes=1`, chargée dans le navigateur), avec le statut de chaque QCM et un bouton « Modifier ». Recherche libre, tri et « Mes QCM » : `noindex` |
+| `/bibliotheque/` | `pages/bibliotheque.astro` (SSR) + `LibraryBrowser.vue` | Recherche, filtres matière, niveau et difficulté, tri, pagination, téléchargement direct. Filtres dans l'adresse (`?q=`, `?matiere=`, `?niveau=`, `?difficulte=`, `?tri=`, `?page=`), rendus par le serveur ; la pagination est faite de vrais liens. Connecté : bascule « Mes QCM » (`?mes=1`, chargée dans le navigateur), avec le statut de chaque QCM et un bouton « Modifier ». Recherche libre, difficulté, tri et « Mes QCM » : `noindex` |
 | `/qcm/<titre>-<id>/` | `pages/qcm/[slug].astro` (SSR) + `QcmDetail.vue` | Adresse construite par `qcmPath()` (`lib/qcmUrl.ts`) ; titre modifié ou ancienne forme `/qcm?id=<id>` (`pages/qcm/index.astro`) : redirection 301. QCM non publié : réponse 404 `noindex`, la fiche est chargée dans le navigateur pour son auteur et la modération. Fiche, téléchargement, « Essayer en ligne » (`QcmPlayer`, résultat enregistré dans le suivi local ; `&jouer=1` démarre tout de suite), « Modifier une copie », lien à copier ; cadre « Gérer mon QCM » / « Modération » (modifier, valider, masquer, supprimer avec confirmation) ; section « Avis » (`QcmReviews.vue`) : moyenne, note 1 à 5 modifiable ou retirable, commentaires (publier, modifier, supprimer les siens) |
 | `/statistiques` | `pages/statistiques.astro` + `StatsPage.vue` | Suivi des révisions pour les parents (`QcmStatsDashboard`), à partir des QCM faits sur le site avec cet appareil |
 | `/editeur` | `pages/editeur.astro` + `QcmEditor.vue` | Éditeur guidé en 4 étapes (Départ, Informations, Questions, Finaliser) avec sommaire fixé à l'écran (à droite, ou en bas sur mobile). Départ : page vide, texte collé (sortie d'une IA, prompt fourni) ou fichier `.qcm`. Une question à la fois, images converties en WebP, aperçu, export local, copie au format texte, publication. `/editeur?id=<id>` charge un QCM de la bibliothèque : celui du membre connecté est **mis à jour** (puis revalidé), celui d'un autre membre est ouvert comme **copie**, publiée au nom de celui qui la modifie (l'original ne change pas). Un clic dans le sommaire ne fait pas défiler la page |

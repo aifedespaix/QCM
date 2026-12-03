@@ -1,4 +1,4 @@
-import type { Level, QcmData, Subject } from './schema.ts'
+import type { Difficulty, Level, QcmData, Subject } from './schema.ts'
 
 /**
  * Suivi des révisions : QCM déjà ouverts et résultats de chaque passage.
@@ -32,6 +32,8 @@ export interface QcmHistoryEntry {
   title: string
   subject: Subject
   level: Level
+  /** Difficulté indiquée par l'auteur (absente des QCM qui n'en ont pas et des entrées plus anciennes). */
+  difficulty?: Difficulty
   chapter: string
   questionCount: number
   /** Énoncé de chaque question, pour dire aux parents quoi retravailler. */
@@ -131,12 +133,13 @@ export function entryFromQcm(
   extra: { recordId?: string; fileName?: string } = {},
   now = Date.now(),
 ): QcmHistoryEntry {
-  const { title, subject, level, chapter } = data.meta
+  const { title, subject, level, difficulty, chapter } = data.meta
   return {
     key: qcmFingerprint(data),
     title,
     subject,
     level,
+    ...(difficulty ? { difficulty } : {}),
     chapter,
     questionCount: data.questions.length,
     prompts: Object.fromEntries(data.questions.map((question) => [question.id, question.prompt])),

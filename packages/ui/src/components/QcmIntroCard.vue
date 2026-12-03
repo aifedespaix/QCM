@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { LEVEL_LABELS, SUBJECT_LABELS, type QcmMeta } from '@qcm/core'
+import { DIFFICULTY_DESCRIPTIONS, DIFFICULTY_LABELS, LEVEL_LABELS, SUBJECT_LABELS, type QcmMeta } from '@qcm/core'
 
 const props = defineProps<{
   meta: QcmMeta
@@ -12,12 +12,24 @@ const props = defineProps<{
 
 const emit = defineEmits<{ start: [] }>()
 
-const facts = computed(() => [
+interface Fact {
+  label: string
+  value: string
+  /** Précision affichée sous la valeur. */
+  detail?: string
+  wide?: boolean
+}
+
+const facts = computed<Fact[]>(() => [
   { label: 'Chapitre', value: props.meta.chapter, wide: true },
   { label: 'Matière', value: SUBJECT_LABELS[props.meta.subject] },
   { label: 'Niveau', value: LEVEL_LABELS[props.meta.level] },
   { label: 'Questions', value: props.questionCount === 1 ? '1 question' : `${props.questionCount} questions` },
   { label: 'Images', value: props.hasImages ? 'Avec images' : 'Sans image' },
+  // Le type de travail, décrit sans jugement : l'élève sait ce qui l'attend.
+  ...(props.meta.difficulty
+    ? [{ label: 'Difficulté', value: DIFFICULTY_LABELS[props.meta.difficulty], detail: DIFFICULTY_DESCRIPTIONS[props.meta.difficulty], wide: true }]
+    : []),
 ])
 </script>
 
@@ -34,7 +46,10 @@ const facts = computed(() => [
         :class="fact.wide ? 'col-span-2' : ''"
       >
         <dt class="text-sm font-semibold text-ink-soft">{{ fact.label }}</dt>
-        <dd class="font-bold text-ink sm:text-lg">{{ fact.value }}</dd>
+        <dd class="font-bold text-ink sm:text-lg">
+          {{ fact.value }}
+          <span v-if="fact.detail" class="block text-sm font-semibold text-ink-soft sm:text-base">{{ fact.detail }}</span>
+        </dd>
       </div>
     </dl>
 

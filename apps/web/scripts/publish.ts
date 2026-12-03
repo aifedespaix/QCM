@@ -33,6 +33,7 @@ try {
   form.set('description', data.meta.description ?? '')
   form.set('subject', data.meta.subject)
   form.set('level', data.meta.level)
+  form.set('difficulty', data.meta.difficulty ?? '')
   form.set('chapter', data.meta.chapter)
   form.set('language', data.meta.language)
   form.set('question_count', String(summary.questionCount))

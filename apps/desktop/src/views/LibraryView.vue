@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
-import { LEVELS, LEVEL_LABELS, SUBJECTS, SUBJECT_LABELS, formatRelativeDay, type LibraryMatch, type Level, type QcmHistoryEntry, type Subject } from '@qcm/core'
+import { DIFFICULTIES, DIFFICULTY_DESCRIPTIONS, DIFFICULTY_LABELS, LEVELS, LEVEL_LABELS, SUBJECTS, SUBJECT_LABELS, formatRelativeDay, type Difficulty, type LibraryMatch, type Level, type QcmHistoryEntry, type Subject } from '@qcm/core'
 import { QcmSubjectBand, SUBJECT_HUES } from '@qcm/ui'
 import { LibraryError, listLibrary, type LibraryRecord, type LibrarySort } from '../lib/library.ts'
 
@@ -50,10 +50,11 @@ watch(tab, (value) => {
     // Stockage indisponible : l'onglet ne sera simplement pas mémorisé.
   }
 })
-const filters = reactive<{ search: string; subject: Subject | ''; level: Level | ''; sort: LibrarySort }>({
+const filters = reactive<{ search: string; subject: Subject | ''; level: Level | ''; difficulty: Difficulty | ''; sort: LibrarySort }>({
   search: '',
   subject: '',
   level: '',
+  difficulty: '',
   sort: 'recent',
 })
 const online = ref<OnlineState>('loading')
@@ -65,7 +66,7 @@ const loadingMore = ref(false)
 let debounce: ReturnType<typeof setTimeout> | undefined
 let requestToken = 0
 
-const filtered = computed(() => !!(filters.search.trim() || filters.subject || filters.level))
+const filtered = computed(() => !!(filters.search.trim() || filters.subject || filters.level || filters.difficulty))
 /** Sans réponse de la bibliothèque en ligne, l'onglet « En ligne » montre les QCM de l'ordinateur. */
 const showLocal = computed(() => tab.value === 'local' || online.value === 'offline' || online.value === 'unconfigured')
 /**
@@ -86,6 +87,7 @@ const localItems = computed(() => {
     (entry) =>
       (!filters.subject || entry.subject === filters.subject) &&
       (!filters.level || entry.level === filters.level) &&
+      (!filters.difficulty || entry.difficulty === filters.difficulty) &&
       (!search || `${entry.title} ${entry.chapter}`.toLocaleLowerCase('fr').includes(search)),
   )
   return filters.sort === 'title' ? [...list].sort((a, b) => a.title.localeCompare(b.title, 'fr')) : list
@@ -112,7 +114,7 @@ async function load(more = false): Promise<void> {
 }
 
 function resetFilters(): void {
-  Object.assign(filters, { search: '', subject: '', level: '', sort: 'recent' })
+  Object.assign(filters, { search: '', subject: '', level: '', difficulty: '', sort: 'recent' })
 }
 
 /** « publié hier », « publié le 12 mars »… (vide si la date manque). */
@@ -183,7 +185,7 @@ onBeforeUnmount(() => {
       </div>
     </header>
 
-    <form class="qcm-panel sticky top-2 z-20 grid grid-cols-2 gap-4 p-4 lg:grid-cols-[2fr_1fr_1fr_1fr]" role="search" @submit.prevent>
+    <form class="qcm-panel sticky top-2 z-20 grid grid-cols-2 gap-4 p-4 lg:grid-cols-[1.25fr_1fr_1fr_1fr_1fr]" role="search" @submit.prevent>
       <div class="col-span-2 lg:col-span-1">
         <label class="qcm-label" for="lib-search">Rechercher</label>
         <input id="lib-search" v-model="filters.search" class="qcm-field" type="search" placeholder="Un titre, un chapitre, un mot…" />
@@ -202,7 +204,14 @@ onBeforeUnmount(() => {
           <option v-for="level in LEVELS" :key="level" :value="level">{{ LEVEL_LABELS[level] }}</option>
         </select>
       </div>
-      <div class="col-span-2 lg:col-span-1">
+      <div>
+        <label class="qcm-label" for="lib-difficulty">Difficulté</label>
+        <select id="lib-difficulty" v-model="filters.difficulty" class="qcm-field">
+          <option value="">Toute difficulté</option>
+          <option v-for="difficulty in DIFFICULTIES" :key="difficulty" :value="difficulty">{{ DIFFICULTY_LABELS[difficulty] }}</option>
+        </select>
+      </div>
+      <div>
         <label class="qcm-label" for="lib-sort">Trier par</label>
         <select id="lib-sort" v-model="filters.sort" class="qcm-field">
           <option value="recent">{{ showLocal ? 'Ouverts récemment' : 'Les plus récents' }}</option>
@@ -248,7 +257,10 @@ onBeforeUnmount(() => {
             </p>
             <h2 class="line-clamp-2 text-lg leading-snug font-extrabold break-words" :title="entry.title">{{ entry.title }}</h2>
             <p class="truncate text-sm font-medium text-ink-soft" :title="entry.chapter">{{ entry.chapter }}</p>
-            <p class="mt-auto pt-1 text-sm font-bold text-ink-soft">{{ countLabel(entry.questionCount) }} · ouvert {{ formatRelativeDay(entry.openedAt) }}</p>
+            <p class="mt-auto flex flex-wrap items-center gap-x-1.5 gap-y-1 pt-1 text-sm font-bold text-ink-soft">
+              <span>{{ countLabel(entry.questionCount) }} · ouvert {{ formatRelativeDay(entry.openedAt) }}</span>
+              <span v-if="entry.difficulty" class="qcm-chip qcm-chip-sm bg-selected" :title="DIFFICULTY_DESCRIPTIONS[entry.difficulty]">{{ DIFFICULTY_LABELS[entry.difficulty] }}</span>
+            </p>
             <div class="mt-1 flex items-center gap-1.5">
               <button type="button" class="qcm-block qcm-block-primary qcm-block-sm qcm-block-xs flex-1" :aria-label="`Ouvrir ${entry.title}`" @click="emit('openLocal', entry.key)">Ouvrir</button>
               <button v-if="remote.get(entry.key)?.state === 'outdated'" type="button" class="qcm-block qcm-block-quiet qcm-block-sm qcm-block-xs" :disabled="downloadingId !== ''" :aria-label="`Mettre à jour ${entry.title}`" @click="emit('updateLocal', entry)">Mettre à jour</button>
@@ -293,6 +305,7 @@ onBeforeUnmount(() => {
             <p class="mt-auto flex flex-wrap gap-x-2.5 pt-1 text-sm font-bold text-ink-soft">
               <span>{{ countLabel(item.question_count) }}</span>
               <span v-if="publishedLabel(item)">{{ publishedLabel(item) }}</span>
+              <span v-if="item.difficulty" class="qcm-chip qcm-chip-sm bg-selected" :title="DIFFICULTY_DESCRIPTIONS[item.difficulty]">{{ DIFFICULTY_LABELS[item.difficulty] }}</span>
             </p>
             <p class="flex flex-wrap gap-x-3 text-sm font-extrabold">
               <span v-if="item.rating_count > 0" :aria-label="`Note ${item.rating_avg.toFixed(1)} sur 5, ${item.rating_count} ${item.rating_count > 1 ? 'notes' : 'note'}`">
