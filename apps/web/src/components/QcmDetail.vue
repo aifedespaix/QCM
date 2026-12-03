@@ -136,9 +136,12 @@ let sheetEntry = false
 
 function openReviews(view: ReviewsView): void {
   reviewsView.value = view
-  if (sheetEntry) window.history.replaceState({ qcmSheet: view }, '', HASHES[view])
+  // L'état du routeur d'Astro est gardé (index + 1 pour l'entrée ajoutée) : Retour et Suivant
+  // restent un simple changement d'ancre sur la même page, sans la recharger.
+  const astro = window.history.state ?? {}
+  if (sheetEntry) window.history.replaceState({ ...astro, qcmSheet: view }, '', HASHES[view])
   else {
-    window.history.pushState({ qcmSheet: view }, '', HASHES[view])
+    window.history.pushState({ ...astro, index: (astro.index ?? 0) + 1, scrollX: window.scrollX, scrollY: window.scrollY, qcmSheet: view }, '', HASHES[view])
     sheetEntry = true
   }
 }

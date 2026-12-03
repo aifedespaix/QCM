@@ -10,15 +10,24 @@ import MoiSections from './MoiSections.vue'
  * Dans le bandeau (ordinateur) : un bouton qui ouvre le même contenu dans un menu déroulant.
  */
 defineProps<{ placement: 'tabbar' | 'header' }>()
+// L'îlot reste en place d'une page à l'autre (`transition:persist`) : l'attribut posé par Astro ne doit
+// pas être recopié sur l'élément du composant, sinon le routeur le trouve deux fois.
+defineOptions({ inheritAttrs: false })
 
 const { user } = useAuth()
 const { level } = useStudentLevel()
 
 const open = ref(false)
 const pendingCount = ref(0)
-const path = window.location.pathname
+/** Adresse en cours : l'îlot reste en place d'une page à l'autre, elle est relue à chaque changement. */
+const path = ref(window.location.pathname)
 /** Pages rangées sous « Moi » : l'onglet s'allume quand on y est. */
-const inMoi = ['/moi', '/admin', '/agent', '/editeur'].some((prefix) => path.startsWith(prefix))
+const inMoi = computed(() => ['/moi', '/admin', '/agent', '/editeur'].some((prefix) => path.value.startsWith(prefix)))
+
+function onSwap(): void {
+  path.value = window.location.pathname
+  open.value = false
+}
 
 const initial = computed(() => (user.value?.name?.trim()[0] ?? '?').toLocaleUpperCase('fr'))
 const firstName = computed(() => user.value?.name?.trim().split(/\s+/)[0] || 'Moi')
@@ -51,10 +60,12 @@ watch(
 onMounted(() => {
   window.addEventListener('keydown', onKeydown)
   document.addEventListener('pointerdown', onPointerDown)
+  document.addEventListener('astro:after-swap', onSwap)
 })
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown)
   document.removeEventListener('pointerdown', onPointerDown)
+  document.removeEventListener('astro:after-swap', onSwap)
 })
 </script>
 

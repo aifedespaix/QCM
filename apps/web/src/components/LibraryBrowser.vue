@@ -114,7 +114,7 @@ let autoRetries = 0
 /** L'adresse suit la recherche affichée (partage, favori, retour arrière, rechargement). */
 function syncUrl(): void {
   const target = pageHref(page.value)
-  if (window.location.pathname + window.location.search !== target) window.history.replaceState(null, '', target)
+  if (window.location.pathname + window.location.search !== target) window.history.replaceState(window.history.state, '', target)
 }
 
 let loadId = 0

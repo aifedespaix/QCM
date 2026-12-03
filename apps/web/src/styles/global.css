@@ -953,18 +953,8 @@ html[data-auth] .site-auth-slot {
  *
  * Entre deux pages, le navigateur fait un fondu (View Transitions entre documents) : le bandeau et la
  * barre du bas restent en place, le contenu monte légèrement, et la pastille de l'onglet actif glisse
- * vers le nouvel onglet. Les navigateurs qui ne le gèrent pas changent de page comme avant.
+ * vers le nouvel onglet. Pilotées par le ClientRouter d'Astro (changement de page sans rechargement).
  */
-@view-transition {
-  navigation: auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  @view-transition {
-    navigation: none;
-  }
-}
-
 .site-header {
   view-transition-name: site-header;
 }
@@ -1121,4 +1111,15 @@ html[data-auth] .site-auth-slot {
     background-color: var(--qcm-bg);
     border: 1.5px solid var(--qcm-line-soft);
   }
+}
+
+/* Pendant le glissement, la pastille passe au-dessus des libellés : elle s'y mélange au lieu de les cacher. */
+::view-transition-group(site-tab-active),
+::view-transition-group(site-nav-active) {
+  mix-blend-mode: multiply;
+}
+
+:root[data-theme="dark"]::view-transition-group(site-tab-active),
+:root[data-theme="dark"]::view-transition-group(site-nav-active) {
+  mix-blend-mode: screen;
 }

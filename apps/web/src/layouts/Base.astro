@@ -1,5 +1,6 @@
 ---
 import { QcmLogo } from '@qcm/ui'
+import { ClientRouter } from 'astro:transitions'
 import AccountMenu from '../components/AccountMenu.vue'
 import '../styles/global.css'
 
@@ -135,26 +136,38 @@ const links = [
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script type="application/ld+json" set:html={JSON.stringify(structured).replace(/</g, '\\u003c')} />
     <script is:inline>
-      // Applique le thème enregistré avant le premier affichage (pas de flash).
-      try {
-        const stored = localStorage.getItem('qcm:theme')
-        const dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-      } catch {}
-      // Compte enregistré sur cet appareil : les pages réservent d'avance la place des éléments du
-      // compte (affichés après le chargement du code), pour que rien ne saute sous les yeux.
-      try {
-        if (localStorage.getItem('pocketbase_auth')) document.documentElement.dataset.auth = ''
-      } catch {}
-    </script>
-    <script is:inline>
-      // App installée (écran d'accueil / fenêtre autonome) : l'accueil devient un tableau de bord.
-      try {
-        if (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: minimal-ui)').matches || navigator.standalone) {
-          document.documentElement.dataset.standalone = ''
+      // Attributs de <html> posés avant le premier affichage (pas de flash), puis reposés après chaque
+      // changement de page sans rechargement : la nouvelle page arrive avec ceux du serveur.
+      ;(function () {
+        function apply() {
+          var root = document.documentElement
+          // Thème enregistré.
+          try {
+            var stored = localStorage.getItem('qcm:theme')
+            var dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+            root.dataset.theme = dark ? 'dark' : 'light'
+          } catch (e) {}
+          // Compte enregistré sur cet appareil : les pages réservent d'avance la place des éléments du
+          // compte (affichés après le chargement du code), pour que rien ne saute sous les yeux.
+          try {
+            if (localStorage.getItem('pocketbase_auth')) root.dataset.auth = ''
+          } catch (e) {}
+          // App installée (écran d'accueil / fenêtre autonome) : l'accueil devient un tableau de bord.
+          try {
+            if (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: minimal-ui)').matches || navigator.standalone) {
+              root.dataset.standalone = ''
+            }
+          } catch (e) {}
         }
-      } catch {}
+        apply()
+        document.addEventListener('astro:after-swap', apply)
+      })()
     </script>
+    <!--
+      Changement de page sans rechargement : seul le contenu change, l'en-tête et la barre du bas restent
+      en place (et « Moi » garde son état). Fondu là où les transitions de vue ne sont pas prises en charge.
+    -->
+    <ClientRouter />
     <script is:inline>
       // Reprise après une coupure : si le code d'une page ne se charge pas (réseau instable), on recharge
       // une fois automatiquement, puis on propose un bouton si l'îlot reste vide.
@@ -231,7 +244,7 @@ const links = [
           </nav>
         </div>
         <div class="hidden lg:block">
-          <AccountMenu client:only="vue" placement="header">
+          <AccountMenu client:only="vue" placement="header" transition:persist="account-header">
             <!-- Même encombrement que le bouton, le temps que le code arrive : le bandeau ne bouge pas. -->
             <span slot="fallback" class="qcm-skeleton block h-11 w-28 rounded-full" aria-hidden="true"></span>
           </AccountMenu>
@@ -287,7 +300,7 @@ const links = [
           </span>
           Révisions
         </a>
-        <AccountMenu client:only="vue" placement="tabbar">
+        <AccountMenu client:only="vue" placement="tabbar" transition:persist="account-tabbar">
           <a slot="fallback" href="/moi" class="site-tab" aria-current={current(inMoi)}>
             <span class="site-pill" aria-hidden="true"></span>
             <span class="site-tab-icon">

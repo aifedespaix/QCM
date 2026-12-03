@@ -450,7 +450,7 @@ function startNew(force = false): void {
   startMode.value = 'blank'
   current.value = 0
   // L'adresse `?id=…` ne doit plus ramener à l'ancien QCM si la page est rechargée.
-  if (window.location.search) window.history.replaceState(null, '', window.location.pathname)
+  if (window.location.search) window.history.replaceState(window.history.state, '', window.location.pathname)
   goStep('start')
   void nextTick(() => (saved.value = true))
 }
