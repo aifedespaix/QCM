@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
-import { DIFFICULTY_DESCRIPTIONS, DIFFICULTY_LABELS, SUBJECT_LABELS, suggestNext, type QcmArchive } from '@qcm/core'
+import { DIFFICULTY_DESCRIPTIONS, DIFFICULTY_LABELS, SUBJECT_LABELS, computeStats, formatRelativeDay, suggestNext, type QcmArchive, type QcmStatus } from '@qcm/core'
 import { QcmPlayer, QcmSubjectBand, SUBJECT_HUES, useQcmHistory, type QcmSuggestion } from '@qcm/ui'
 import { deleteQcm, downloadQcm, fetchQcmArchive, getQcm, listQcms, qcmThumbnailUrl, setQcmStatus, useAuth, type QcmRecord } from '../lib/pb.ts'
 import { questionCountLabel } from '../lib/subjects.ts'
@@ -9,6 +9,7 @@ import { qcmPath } from '../lib/qcmUrl.ts'
 import { useSlowFlag } from '../lib/loading.ts'
 import ConfirmDialog from './ConfirmDialog.vue'
 import QcmReviews from './QcmReviews.vue'
+import QcmRelated from './QcmRelated.vue'
 import UiIcon, { type IconName } from './UiIcon.vue'
 
 /**
@@ -31,6 +32,22 @@ const SUGGESTION_COUNT = 4
 /** QCM de la bibliothèque jamais faits, même matière : complètent les propositions de fin. */
 const unplayed = shallowRef<QcmSuggestion[]>([])
 const REASONS = { review: 'À revoir', progress: 'En progrès', started: 'À terminer', unplayed: 'Pas encore fait' } as const
+
+const PROGRESS: Record<QcmStatus, { label: string; tone: string }> = {
+  review: { label: 'À revoir', tone: 'bg-retry text-retry-ink' },
+  progress: { label: 'En progrès', tone: 'bg-primary' },
+  started: { label: 'Commencé', tone: 'bg-sunken' },
+  acquired: { label: 'Acquis', tone: 'bg-correct text-correct-ink' },
+}
+/** Le suivi vit dans le navigateur : rien avant le montage (même rendu que le serveur). */
+const browserReady = ref(false)
+onMounted(() => (browserReady.value = true))
+/** Ce que l'élève a déjà fait de ce QCM sur cet appareil. */
+const myStat = computed(() => {
+  const id = record.value?.id
+  if (!browserReady.value || !id) return null
+  return computeStats(history.value).qcms.find((item) => item.entry.recordId === id) ?? null
+})
 
 /** Fin de QCM : d'abord ce qui n'est pas maîtrisé sur cet appareil, puis du neuf dans la même matière. */
 const suggestions = computed<QcmSuggestion[]>(() => {
@@ -419,16 +436,29 @@ onBeforeUnmount(() => {
 
             <p v-if="record.description" class="max-w-prose text-base leading-relaxed whitespace-pre-line sm:text-lg">{{ record.description }}</p>
 
+            <!-- Dernier passage sur cet appareil -->
+            <div v-if="myStat" class="site-my-progress">
+              <span class="qcm-chip flex-none" :class="PROGRESS[myStat.status].tone">{{ PROGRESS[myStat.status].label }}</span>
+              <p class="min-w-0 text-sm font-bold">
+                {{ myStat.counts.first }} sur {{ myStat.counts.seen }} du premier coup
+                <span class="font-semibold text-ink-soft">· {{ formatRelativeDay(myStat.reference.at) }}<template v-if="myStat.weak.length > 0"> · {{ myStat.weak.length === 1 ? '1 question à revoir' : `${myStat.weak.length} questions à revoir` }}</template></span>
+              </p>
+            </div>
+
             <div class="mt-1 flex flex-wrap items-center gap-2.5">
               <button type="button" class="qcm-block qcm-block-primary min-h-14 flex-1 px-6 text-lg sm:flex-none" :disabled="starting" @click="play">
                 <UiIcon name="play" :size="22" filled />
-                {{ starting ? 'Préparation…' : 'Essayer en ligne' }}
+                {{ starting ? 'Préparation…' : myStat ? 'Recommencer' : 'Commencer' }}
               </button>
-              <button type="button" class="qcm-block qcm-block-quiet qcm-block-sm min-h-14 px-5" title="Le fichier .qcm s'ouvre dans le lecteur QCM, même sans connexion." @click="downloadQcm(record)">
+              <!-- Le fichier sert surtout au lecteur Windows : bouton discret sur téléphone. -->
+              <button type="button" class="qcm-block qcm-block-quiet qcm-block-sm hidden min-h-14 px-5 sm:inline-flex" title="Le fichier .qcm s'ouvre dans le lecteur QCM, même sans connexion." @click="downloadQcm(record)">
                 <UiIcon name="download" :size="20" />
                 <span>Télécharger</span>
               </button>
               <div class="flex items-center">
+                <button type="button" class="site-icon-action sm:hidden" aria-label="Télécharger le fichier du QCM" title="Télécharger" @click="downloadQcm(record)">
+                  <UiIcon name="download" :size="20" />
+                </button>
                 <button v-if="record.status === 'published'" type="button" class="site-icon-action" aria-label="Copier le lien du QCM" title="Copier le lien" @click="copyLink">
                   <UiIcon name="link" :size="20" />
                 </button>
@@ -498,6 +528,8 @@ onBeforeUnmount(() => {
         <p v-if="manageError" role="alert" class="qcm-note qcm-note-retry basis-full">{{ manageError }}</p>
       </section>
     </div>
+
+    <QcmRelated v-show="!playing" :key="record.id" :record="record" class="mx-auto w-full max-w-4xl" />
 
     <QcmReviews :record="record" :view="reviewsView" @close="closeReviews" @rated="record = $event" @notice="showToast" @count="commentCount = $event" />
 

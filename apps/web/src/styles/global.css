@@ -1108,3 +1108,17 @@ html[data-auth] .site-auth-slot {
     color: var(--qcm-ink);
   }
 }
+
+/* ───── Fiche d'un QCM : dernier passage sur cet appareil ───── */
+@layer components {
+  .site-my-progress {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.75rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 1rem;
+    background-color: var(--qcm-bg);
+    border: 1.5px solid var(--qcm-line-soft);
+  }
+}
