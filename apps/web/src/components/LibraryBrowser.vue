@@ -9,6 +9,7 @@ import UiIcon from './UiIcon.vue'
 import LibraryFinder from './LibraryFinder.vue'
 import { QcmSubjectBand, SUBJECT_HUES } from '@qcm/ui'
 import { isRecent, longDate, questionCountLabel, shortDate } from '../lib/subjects.ts'
+import { useStudentLevel } from '../lib/studentLevel.ts'
 
 /**
  * Bibliothèque. La première page arrive rendue par le serveur (`initial`) : rien à attendre à
@@ -67,19 +68,28 @@ function applyFinder(choice: { subject: Subject | ''; chapter: string; level: Le
   window.scrollTo({ top: 0 })
 }
 
-/** Changer de matière à la main efface le chapitre, qui n'existe plus dans la nouvelle. */
-function onSubjectChange(): void {
+/** Puce de matière : changer de matière efface le chapitre, qui n'existe plus dans la nouvelle. */
+function pickSubject(subject: Subject | ''): void {
+  filters.subject = subject
   filters.chapter = ''
 }
-/** Filtres choisis (la recherche est toujours visible, elle ne compte pas). */
-const activeFilters = computed(() =>
+
+/** Classe retenue sur cet appareil (« Moi ») : proposée en un geste, jamais imposée. */
+const { level: storedLevel } = useStudentLevel()
+const studentLevel = ref<Level | ''>('')
+onMounted(() => (studentLevel.value = storedLevel.value))
+
+/** Filtres réglés par l'assistant (la matière a ses puces, toujours visibles). */
+const finderCount = computed(() => [filters.chapter, filters.level, filters.difficulty].filter(Boolean).length)
+
+/** Filtres actifs, retirables d'un geste sous la recherche. */
+const removableFilters = computed(() =>
   [
-    filters.subject ? SUBJECT_LABELS[filters.subject] : '',
-    filters.chapter,
-    filters.level ? LEVEL_LABELS[filters.level] : '',
-    filters.difficulty ? DIFFICULTY_LABELS[filters.difficulty] : '',
-    filters.sort !== 'recent' ? SORT_LABELS[filters.sort] : '',
-  ].filter(Boolean),
+    filters.chapter && { key: 'chapter', label: `Chapitre : ${filters.chapter}`, clear: () => (filters.chapter = '') },
+    filters.level && { key: 'level', label: LEVEL_LABELS[filters.level], clear: () => (filters.level = '') },
+    filters.difficulty && { key: 'difficulty', label: DIFFICULTY_LABELS[filters.difficulty], clear: () => (filters.difficulty = '') },
+    filters.sort !== 'recent' && { key: 'sort', label: SORT_LABELS[filters.sort], clear: () => (filters.sort = 'recent') },
+  ].filter((chip): chip is { key: string; label: string; clear: () => string } => !!chip),
 )
 /** Titre de la page : suit la matière et le niveau choisis (même texte que celui rendu par le serveur). */
 const heading = computed(() => libraryHeading(filters.subject, filters.level))
@@ -219,91 +229,64 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="flex flex-col gap-5">
-    <header class="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <h1 class="text-3xl font-extrabold sm:text-4xl">{{ heading }}</h1>
-        <p class="mt-1 text-lg text-ink-soft">Des QCM relus avant publication, à essayer en ligne ou à télécharger.</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <a href="/editeur" class="qcm-block qcm-block-quiet qcm-block-sm no-underline">+ Proposer un QCM</a>
-      </div>
+    <header>
+      <h1 class="text-3xl font-extrabold sm:text-4xl">{{ heading }}</h1>
+      <p class="mt-1 text-lg text-ink-soft">Des QCM relus avant publication, à faire en ligne ou à télécharger.</p>
     </header>
     <LibraryFinder :open="finderOpen" :level="filters.level" :difficulty="filters.difficulty" :subject="filters.subject" :chapter="filters.chapter" @close="finderOpen = false" @apply="applyFinder" />
-    <form class="qcm-panel sticky top-[calc(var(--site-header)+0.5rem)] z-20 hidden gap-3 p-3 sm:grid sm:grid-cols-4 lg:grid-cols-[1.25fr_1fr_1fr_1fr_1fr]" role="search" @submit.prevent="submit">
-      <div class="sm:col-span-4 lg:col-span-1">
-        <!-- Libellés lus par les lecteurs d'écran : chaque liste affiche déjà son choix (« Toutes les matières »…). -->
-        <label class="sr-only" for="lib-search">Rechercher</label>
-        <div class="relative">
-          <UiIcon name="search" class="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-ink-soft" />
-          <input id="lib-search" v-model="filters.search" class="qcm-field pl-11" type="search" placeholder="Rechercher un titre, un chapitre, un mot…" />
-        </div>
-      </div>
-      <div>
-        <label class="sr-only" for="lib-subject">Matière</label>
-        <select id="lib-subject" v-model="filters.subject" class="qcm-field" @change="onSubjectChange">
-          <option value="">Toutes les matières</option>
-          <option v-for="subject in SUBJECTS" :key="subject" :value="subject">{{ SUBJECT_LABELS[subject] }}</option>
-        </select>
-      </div>
-      <div>
-        <label class="sr-only" for="lib-level">Niveau</label>
-        <select id="lib-level" v-model="filters.level" class="qcm-field">
-          <option value="">Tous les niveaux</option>
-          <option v-for="level in LEVELS" :key="level" :value="level">{{ LEVEL_LABELS[level] }}</option>
-        </select>
-      </div>
-      <div>
-        <label class="sr-only" for="lib-difficulty">Difficulté</label>
-        <select id="lib-difficulty" v-model="filters.difficulty" class="qcm-field">
-          <option value="">Toute difficulté</option>
-          <option v-for="difficulty in DIFFICULTIES" :key="difficulty" :value="difficulty">{{ DIFFICULTY_LABELS[difficulty] }}</option>
-        </select>
-      </div>
-      <div>
-        <label class="sr-only" for="lib-sort">Trier par</label>
-        <select id="lib-sort" v-model="filters.sort" class="qcm-field">
-          <option v-for="(label, value) in SORT_LABELS" :key="value" :value="value">Trier : {{ label.charAt(0).toLocaleLowerCase('fr') + label.slice(1) }}</option>
-        </select>
-      </div>
-    </form>
-
 
     <!--
-      Téléphone : barre fixée en bas, juste au-dessus des onglets du site : le champ de recherche et une loupe
-      qui ouvre l'assistant (matière puis chapitre). Pastille = nombre de filtres actifs.
+      Recherche, collée sous l'en-tête pendant le défilement. Grand écran : niveau, difficulté et tri à
+      côté. Ailleurs : un bouton « Filtres » ouvre l'assistant (niveau, difficulté, chapitre).
     -->
-    <div class="sm:hidden" data-search-dock>
-      <form
-        class="fixed inset-x-0 z-40 flex flex-col gap-3 rounded-t-3xl border-t-2 border-line bg-surface px-4 py-3 shadow-soft"
-        style="bottom: var(--site-tabbar)"
-        role="search"
-        aria-label="Rechercher dans la bibliothèque"
-        @submit.prevent="submit"
+    <form class="site-library-bar" role="search" aria-label="Rechercher dans la bibliothèque" data-search-dock @submit.prevent="submit">
+      <div class="site-library-search">
+        <UiIcon name="search" class="text-ink-soft" />
+        <label class="sr-only" for="lib-search">Rechercher</label>
+        <input id="lib-search" v-model="filters.search" class="site-search-input" type="search" enterkeyhint="search" placeholder="Titre, chapitre, mot…" />
+      </div>
+      <label class="sr-only" for="lib-level">Niveau</label>
+      <select id="lib-level" v-model="filters.level" class="qcm-field hidden w-auto flex-none lg:block">
+        <option value="">Tous les niveaux</option>
+        <option v-for="level in LEVELS" :key="level" :value="level">{{ LEVEL_LABELS[level] }}</option>
+      </select>
+      <label class="sr-only" for="lib-difficulty">Difficulté</label>
+      <select id="lib-difficulty" v-model="filters.difficulty" class="qcm-field hidden w-auto flex-none lg:block">
+        <option value="">Toute difficulté</option>
+        <option v-for="difficulty in DIFFICULTIES" :key="difficulty" :value="difficulty">{{ DIFFICULTY_LABELS[difficulty] }}</option>
+      </select>
+      <label class="sr-only" for="lib-sort">Trier par</label>
+      <select id="lib-sort" v-model="filters.sort" class="qcm-field hidden w-auto flex-none lg:block">
+        <option v-for="(label, value) in SORT_LABELS" :key="value" :value="value">Trier : {{ label.charAt(0).toLocaleLowerCase('fr') + label.slice(1) }}</option>
+      </select>
+      <button
+        type="button"
+        class="site-filter-button"
+        aria-haspopup="dialog"
+        :aria-label="finderCount > 0 ? `Filtres, ${finderCount} actif${finderCount > 1 ? 's' : ''}` : 'Filtres'"
+        @click="finderOpen = true"
       >
-        <!-- Filtres actifs, lisibles sans ouvrir l'assistant. -->
-        <p v-if="activeFilters.length > 0" class="flex items-center gap-2 text-sm font-bold text-ink-soft">
-          <span class="min-w-0 flex-1 truncate">{{ activeFilters.join(' · ') }}</span>
-          <button type="button" class="qcm-text-button min-h-9" @click="Object.assign(filters, { subject: '', level: '', difficulty: '', chapter: '', sort: 'recent' })">Effacer</button>
-        </p>
+        <UiIcon name="sliders" :size="20" />
+        <span class="hidden sm:inline lg:hidden">Filtres</span>
+        <span class="hidden lg:inline">Chapitres</span>
+        <span v-if="finderCount > 0" class="site-filter-count" aria-hidden="true">{{ finderCount }}</span>
+      </button>
+    </form>
 
-        <div class="flex items-center gap-2">
-          <div class="relative min-w-0 flex-1">
-            <UiIcon name="search" class="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-ink-soft" />
-            <label class="sr-only" for="lib-m-search">Rechercher</label>
-            <input id="lib-m-search" v-model="filters.search" class="qcm-field pl-11" type="search" enterkeyhint="search" placeholder="Titre, chapitre, mot…" />
-          </div>
-          <button
-            type="button"
-            class="qcm-icon-button relative flex-none"
-            aria-haspopup="dialog"
-            :aria-label="activeFilters.length > 0 ? `Trouver un QCM, ${activeFilters.length} filtre${activeFilters.length > 1 ? 's' : ''} actif${activeFilters.length > 1 ? 's' : ''}` : 'Trouver un QCM'"
-            @click="finderOpen = true"
-          >
-            <UiIcon name="search" />
-            <span v-if="activeFilters.length > 0" class="absolute -top-1.5 -right-1.5 flex size-6 items-center justify-center rounded-full border-2 border-line bg-primary text-xs font-extrabold" aria-hidden="true">{{ activeFilters.length }}</span>
-          </button>
-        </div>
-      </form>
+    <!-- Matières : une rangée de puces qui défile au doigt (téléphone) ou passe à la ligne (grand écran). -->
+    <div class="site-subject-chips" role="group" aria-label="Matière">
+      <button type="button" class="site-subject-chip" :aria-pressed="!filters.subject" @click="pickSubject('')">Toutes</button>
+      <button
+        v-for="subject in SUBJECTS"
+        :key="subject"
+        type="button"
+        class="site-subject-chip"
+        :class="SUBJECT_HUES[subject]"
+        :aria-pressed="filters.subject === subject"
+        @click="pickSubject(subject)"
+      >
+        <span class="site-subject-dot" aria-hidden="true" />{{ SUBJECT_LABELS[subject] }}
+      </button>
     </div>
 
     <!-- Place réservée dès le HTML quand un compte est enregistré sur l'appareil : la liste ne saute pas à l'arrivée du bouton. -->
@@ -340,9 +323,14 @@ onBeforeUnmount(() => {
         <template v-else-if="refreshing">{{ slow ? 'Recherche… ça prend plus de temps que d\'habitude.' : 'Recherche…' }}</template>
         <template v-else>{{ countLabel }}</template>
       </p>
-      <button v-if="state === 'ready' && filters.chapter" type="button" class="qcm-chip max-w-full cursor-pointer" :title="`Retirer le chapitre « ${filters.chapter} »`" @click="filters.chapter = ''">
-        <span class="truncate">Chapitre : {{ filters.chapter }}</span> <span aria-hidden="true">×</span><span class="sr-only">Retirer ce filtre</span>
-      </button>
+      <template v-if="state === 'ready'">
+        <button v-for="chip in removableFilters" :key="chip.key" type="button" class="qcm-chip max-w-full cursor-pointer" :title="`Retirer « ${chip.label} »`" @click="chip.clear()">
+          <span class="truncate">{{ chip.label }}</span> <span aria-hidden="true">×</span><span class="sr-only">Retirer ce filtre</span>
+        </button>
+        <button v-if="studentLevel && !filters.level && !mineActive" type="button" class="site-level-chip" @click="filters.level = studentLevel">
+          + Ma classe ({{ LEVEL_LABELS[studentLevel] }})
+        </button>
+      </template>
     </div>
 
     <!-- Squelette : mêmes dimensions qu'une carte, la liste prend sa place sans décaler la page. -->
@@ -458,7 +446,5 @@ onBeforeUnmount(() => {
         <span v-else class="qcm-block qcm-block-quiet qcm-block-sm opacity-50" aria-disabled="true">Suivante →</span>
       </nav>
     </template>
-    <!-- Place pour la barre de recherche fixée en bas (téléphone). -->
-    <div class="h-24 sm:hidden" aria-hidden="true" />
   </div>
 </template>

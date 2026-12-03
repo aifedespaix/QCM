@@ -24,8 +24,10 @@ const props = withDefaults(
     canOpen?: (entry: QcmHistoryEntry) => boolean
     /** Adresse de la fiche du QCM (bibliothèque) ; sans elle, les titres restent du texte simple. */
     linkFor?: (entry: QcmHistoryEntry) => string | null
+    /** `false` quand l'hôte montre déjà la semaine ailleurs (le site l'affiche en tête de page). */
+    showWeek?: boolean
   }>(),
-  { canOpen: () => true, linkFor: () => null },
+  { canOpen: () => true, linkFor: () => null, showWeek: true },
 )
 
 const emit = defineEmits<{
@@ -128,11 +130,11 @@ function dayLabel(day: number): string {
 
     <template v-else>
       <!-- ───────────── Vue d'ensemble ───────────── -->
-      <section class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" aria-label="Vue d'ensemble">
+      <section class="grid grid-cols-2 gap-3 sm:gap-4" :class="showWeek ? 'lg:grid-cols-4' : 'lg:grid-cols-3'" aria-label="Vue d'ensemble">
         <div class="qcm-panel flex min-w-0 flex-col gap-1 p-4 sm:p-5">
           <p class="text-sm font-bold text-ink-soft">QCM faits</p>
           <p class="text-3xl leading-none font-extrabold tabular-nums sm:text-4xl">{{ stats.sessions }}</p>
-          <p class="text-sm font-semibold text-ink-soft">{{ stats.completedSessions }} terminés jusqu'au bout</p>
+          <p class="text-sm font-semibold text-ink-soft">{{ stats.completedSessions === 1 ? '1 terminé' : `${stats.completedSessions} terminés` }} jusqu'au bout</p>
         </div>
         <div class="qcm-panel flex min-w-0 flex-col gap-1 p-4 sm:p-5">
           <p class="text-sm font-bold text-ink-soft">Questions vues</p>
@@ -144,7 +146,7 @@ function dayLabel(day: number): string {
           <p class="text-3xl leading-none font-extrabold tabular-nums sm:text-4xl">{{ percent(stats.rate) }}</p>
           <p class="text-sm font-semibold text-ink-soft">{{ stats.counts.first }} questions sur {{ stats.counts.seen }}</p>
         </div>
-        <div class="qcm-panel col-span-2 flex min-w-0 flex-col gap-2 p-4 sm:p-5 lg:col-span-1">
+        <div v-if="showWeek" class="qcm-panel col-span-2 flex min-w-0 flex-col gap-2 p-4 sm:p-5 lg:col-span-1">
           <p class="text-sm font-bold text-ink-soft">Cette semaine</p>
           <ol class="flex h-12 items-end gap-1.5" :aria-label="`${stats.activeDays} jours avec révision sur les 7 derniers`">
             <li v-for="day in stats.week" :key="day.day" class="flex h-full flex-1 flex-col justify-end gap-1" :title="`${dayLabel(day.day)} : ${day.questions} questions`">

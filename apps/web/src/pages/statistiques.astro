@@ -4,9 +4,9 @@ import Base from '../layouts/Base.astro'
 import PageSkeleton from '../components/PageSkeleton.astro'
 ---
 
-<Base title="Suivi des révisions" description="Pour les parents : les QCM acquis et ceux à retravailler, d'un coup d'œil.">
+<Base title="Mes révisions" description="Ce qui est acquis et ce qui reste à revoir, d'un coup d'œil. Le suivi reste sur l'appareil.">
   <header class="mb-6">
-    <h1 class="text-3xl font-extrabold sm:text-4xl">Suivi des révisions</h1>
+    <h1 class="text-3xl font-extrabold sm:text-4xl">Mes révisions</h1>
   </header>
   <StatsPage client:only="vue">
     <PageSkeleton slot="fallback" label="Chargement du suivi…" />
