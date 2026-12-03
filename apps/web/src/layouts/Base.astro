@@ -1,7 +1,6 @@
 ---
 import { QcmLogo } from '@qcm/ui'
-import HeaderControls from '../components/HeaderControls.vue'
-import MobileMenus from '../components/MobileMenus.vue'
+import AccountMenu from '../components/AccountMenu.vue'
 import '../styles/global.css'
 
 interface Props {
@@ -76,14 +75,15 @@ const pbOrigin = (() => {
     return null
   }
 })()
-const links = [
-  { href: '/bibliotheque', label: 'Bibliothèque' },
-  { href: '/editeur', label: 'Créer un QCM' },
-  { href: '/statistiques', label: 'Suivi' },
-]
 const current = (active: boolean) => (active ? 'page' : undefined)
-// Une fiche de QCM fait partie de la bibliothèque.
+// Une fiche de QCM fait partie de la bibliothèque (onglet « Matières »).
 const inLibrary = path.startsWith('/bibliotheque') || path.startsWith('/qcm')
+const inReviews = path.startsWith('/statistiques')
+// Navigation des élèves : trouver un QCM, puis suivre ses révisions. Créer un QCM est rangé dans « Moi ».
+const links = [
+  { href: '/bibliotheque', label: 'Matières', active: inLibrary },
+  { href: '/statistiques', label: 'Révisions', active: inReviews },
+]
 ---
 
 <!doctype html>
@@ -220,7 +220,7 @@ const inLibrary = path.startsWith('/bibliotheque') || path.startsWith('/qcm')
           <nav aria-label="Navigation principale" class="hidden items-center gap-1 lg:flex">
             {
               links.map((link) => (
-                <a href={link.href} class="site-nav-link whitespace-nowrap lg:max-xl:px-2" aria-current={current(link.href === '/bibliotheque' ? inLibrary : path.startsWith(link.href))}>
+                <a href={link.href} class="site-nav-link whitespace-nowrap" aria-current={current(link.active)}>
                   {link.label}
                 </a>
               ))
@@ -228,14 +228,10 @@ const inLibrary = path.startsWith('/bibliotheque') || path.startsWith('/qcm')
           </nav>
         </div>
         <div class="hidden lg:block">
-          <HeaderControls client:only="vue">
-            <!-- Même encombrement que les boutons, le temps que le code arrive : le bandeau ne bouge pas. -->
-            <div slot="fallback" class="flex items-center gap-2" aria-hidden="true">
-              <span class="qcm-skeleton h-12 w-36 rounded-xl"></span>
-              <span class="qcm-skeleton size-12 rounded-full"></span>
-              <span class="qcm-skeleton size-12 rounded-full"></span>
-            </div>
-          </HeaderControls>
+          <AccountMenu client:only="vue" placement="header">
+            <!-- Même encombrement que le bouton, le temps que le code arrive : le bandeau ne bouge pas. -->
+            <span slot="fallback" class="qcm-skeleton block h-11 w-28 rounded-full" aria-hidden="true"></span>
+          </AccountMenu>
         </div>
       </div>
     </header>
@@ -263,33 +259,31 @@ const inLibrary = path.startsWith('/bibliotheque') || path.startsWith('/qcm')
       </div>
     </footer>
 
-    <!-- Barre du bas (téléphone, tablette) : sous le pouce, avec la bibliothèque au centre. -->
+    <!-- Barre du bas (téléphone, tablette) : une pilule sombre qui flotte sous le pouce, quatre onglets égaux.
+         Pendant un QCM, le lecteur plein écran passe par-dessus. -->
     <nav aria-label="Navigation principale" class="site-tabbar lg:hidden">
       <div class="site-tabbar-inner">
         <a href="/" class="site-tab" aria-current={current(path === '/')}>
           <span class="site-tab-icon">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h4.2v-5.5h3.6V20H18V9.5" /></svg>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h4.2v-5.5h3.6V20H18V9.5" /></svg>
           </span>
           Accueil
         </a>
-        <a href="/editeur" class="site-tab" aria-current={current(path.startsWith('/editeur'))}>
+        <a href="/bibliotheque" class="site-tab" aria-current={current(inLibrary)}>
           <span class="site-tab-icon">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19 4 20zM14 6.5l3.5 3.5" /></svg>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2" /><rect x="13" y="4" width="7" height="7" rx="2" /><rect x="4" y="13" width="7" height="7" rx="2" /><rect x="13" y="13" width="7" height="7" rx="2" /></svg>
           </span>
-          Créer
+          Matières
         </a>
-        <a href="/bibliotheque" class="site-tab site-tab-main" aria-current={current(inLibrary)}>
-          <span class="site-tab-disc">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13" /></svg>
+        <a href="/statistiques" class="site-tab" aria-current={current(inReviews)}>
+          <span class="site-tab-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" /><path d="M12 8v4l3 2" /></svg>
           </span>
-          Bibliothèque
+          Révisions
         </a>
-        <MobileMenus client:only="vue">
-          <Fragment slot="fallback">
-            <span class="site-tab" aria-hidden="true"><span class="site-tab-icon"></span>Réglages</span>
-            <span class="site-tab" aria-hidden="true"><span class="site-tab-icon"></span>Compte</span>
-          </Fragment>
-        </MobileMenus>
+        <AccountMenu client:only="vue" placement="tabbar">
+          <span slot="fallback" class="site-tab" aria-hidden="true"><span class="site-tab-icon"></span>Moi</span>
+        </AccountMenu>
       </div>
     </nav>
     {
