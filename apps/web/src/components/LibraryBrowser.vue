@@ -373,7 +373,7 @@ onBeforeUnmount(() => {
         {{ filtered ? 'Aucun QCM ne correspond à cette recherche.' : mineActive ? 'Tu n\'as pas encore proposé de QCM.' : 'La bibliothèque est encore vide.' }}
       </p>
       <button v-if="filtered" type="button" class="qcm-block qcm-block-quiet qcm-block-sm" @click="resetFilters">Effacer les filtres</button>
-      <a v-else href="/editeur" class="qcm-block qcm-block-primary qcm-block-sm no-underline">{{ mineActive ? 'Créer un QCM' : 'Créer le premier QCM' }}</a>
+      <a v-else href="/editeur/" class="qcm-block qcm-block-primary qcm-block-sm no-underline">{{ mineActive ? 'Créer un QCM' : 'Créer le premier QCM' }}</a>
     </div>
 
     <template v-else>
@@ -435,7 +435,7 @@ onBeforeUnmount(() => {
                 <span :class="(item.comment_count ?? 0) === 0 ? 'font-semibold text-ink-soft' : ''">{{ item.comment_count ?? 0 }}</span>
               </a>
               <span class="flex-1" />
-              <a v-if="mineActive" :href="`/editeur?id=${item.id}`" class="qcm-icon-button qcm-icon-button-sm relative z-10 flex-none no-underline" :aria-label="`Modifier ${item.title}`" title="Modifier">
+              <a v-if="mineActive" :href="`/editeur/?id=${item.id}`" class="qcm-icon-button qcm-icon-button-sm relative z-10 flex-none no-underline" :aria-label="`Modifier ${item.title}`" title="Modifier">
                 <UiIcon name="pencil" :size="18" />
               </a>
               <button type="button" class="qcm-icon-button qcm-icon-button-sm relative z-10 flex-none" :aria-label="`Télécharger ${item.title}`" title="Télécharger" @click="downloadQcm(item)">

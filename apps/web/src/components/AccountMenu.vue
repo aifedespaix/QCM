@@ -71,7 +71,7 @@ onBeforeUnmount(() => {
 
 <template>
   <!-- Onglet de la barre du bas -->
-  <a v-if="placement === 'tabbar'" href="/moi" class="site-tab" :aria-current="inMoi ? 'page' : undefined">
+  <a v-if="placement === 'tabbar'" href="/moi/" class="site-tab" :aria-current="inMoi ? 'page' : undefined">
     <span class="site-pill" aria-hidden="true" />
     <span class="site-tab-icon relative">
       <span v-if="user" class="flex size-6 items-center justify-center rounded-full border-2 border-current text-xs leading-none font-extrabold" aria-hidden="true">{{ initial }}</span>
@@ -109,7 +109,7 @@ onBeforeUnmount(() => {
 
     <Transition name="site-menu">
       <div v-if="open" id="moi-menu" class="qcm-card absolute top-full right-0 z-50 mt-2 flex w-80 origin-top-right flex-col gap-4 p-4" role="dialog" aria-label="Moi">
-        <a href="/moi" class="site-menu-link rounded-2xl border-2 border-line bg-surface px-3">
+        <a href="/moi/" class="site-menu-link rounded-2xl border-2 border-line bg-surface px-3">
           <span class="flex items-center gap-3">
             <span class="flex h-9 min-w-9 items-center justify-center rounded-xl border-2 border-line bg-primary px-1.5 text-sm font-extrabold" aria-hidden="true">{{ level ? LEVEL_LABELS[level] : '?' }}</span>
             {{ level ? 'Mon niveau' : 'Choisir mon niveau' }}

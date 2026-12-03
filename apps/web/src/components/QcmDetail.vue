@@ -216,7 +216,7 @@ async function play(options: { fresh?: boolean } = {}): Promise<void> {
 }
 
 function goLibrary(): void {
-  window.location.href = '/bibliotheque'
+  window.location.href = '/bibliotheque/'
 }
 
 async function copyLink(): Promise<void> {
@@ -250,7 +250,7 @@ async function removeQcm(): Promise<void> {
   deleteError.value = ''
   try {
     await deleteQcm(record.value.id)
-    window.location.href = isOwner.value ? '/bibliotheque?mes=1' : '/bibliotheque'
+    window.location.href = isOwner.value ? '/bibliotheque/?mes=1' : '/bibliotheque/'
   } catch {
     deleteError.value = 'La suppression n\'a pas abouti. Tu peux réessayer.'
     deleting.value = false
@@ -366,7 +366,7 @@ onBeforeUnmount(() => {
     <p class="text-lg text-ink-soft">{{ retrying ? 'Nouvel essai en cours…' : 'La connexion semble lente ou coupée. Un nouvel essai est fait tout seul, ou tu peux réessayer.' }}</p>
     <div class="flex flex-wrap justify-center gap-3">
       <button type="button" class="qcm-block qcm-block-primary" :disabled="retrying" @click="retryRecord">{{ retrying ? 'Chargement…' : 'Réessayer' }}</button>
-      <a href="/bibliotheque" class="qcm-block qcm-block-quiet no-underline">Matières</a>
+      <a href="/bibliotheque/" class="qcm-block qcm-block-quiet no-underline">Matières</a>
     </div>
   </section>
 
@@ -374,7 +374,7 @@ onBeforeUnmount(() => {
     <span class="qcm-tile bg-retry text-retry-ink"><UiIcon name="info" :size="26" /></span>
     <h1 class="text-3xl font-extrabold">Ce QCM est introuvable.</h1>
     <p class="text-lg text-ink-soft">Il a peut-être été retiré, ou le lien est incomplet.</p>
-    <a href="/bibliotheque" class="qcm-block qcm-block-primary no-underline">
+    <a href="/bibliotheque/" class="qcm-block qcm-block-primary no-underline">
       <UiIcon name="back" />
       Retour à la bibliothèque
     </a>
@@ -386,7 +386,7 @@ onBeforeUnmount(() => {
 
     <div v-show="!playing" class="mx-auto flex max-w-4xl flex-col gap-4">
       <nav aria-label="Fil d'Ariane" class="-ml-2 flex min-w-0 items-center gap-0.5 text-sm font-bold text-ink-soft">
-        <a href="/bibliotheque" class="qcm-text-button min-h-10 px-2">
+        <a href="/bibliotheque/" class="qcm-text-button min-h-10 px-2">
           <UiIcon name="back" :size="18" />
           Matières
         </a>
@@ -494,7 +494,7 @@ onBeforeUnmount(() => {
                 <button v-if="record.status === 'published'" type="button" class="site-icon-action" aria-label="Copier le lien du QCM" title="Copier le lien" @click="copyLink">
                   <UiIcon name="link" :size="20" />
                 </button>
-                <a v-if="!isOwner" :href="`/editeur?id=${record.id}`" class="site-icon-action" aria-label="Modifier une copie de ce QCM" title="Modifier une copie (l'original ne change pas, ta version est publiée à ton nom)">
+                <a v-if="!isOwner" :href="`/editeur/?id=${record.id}`" class="site-icon-action" aria-label="Modifier une copie de ce QCM" title="Modifier une copie (l'original ne change pas, ta version est publiée à ton nom)">
                   <UiIcon name="copy" :size="20" />
                 </a>
               </div>
@@ -506,7 +506,7 @@ onBeforeUnmount(() => {
               <span class="min-w-0">
                 Proposé par <strong class="font-bold text-ink">{{ ownerName }}</strong> le {{ formatDate(record.created) }}<template v-if="updatedLater"> · mis à jour le {{ formatDate(record.updated) }}</template>
                 <span v-if="!isOwner" class="sm:hidden">
-                  · <a :href="`/editeur?id=${record.id}`" class="font-bold whitespace-nowrap text-ink underline" title="L'original ne change pas, ta version est publiée à ton nom">Modifier une copie</a>
+                  · <a :href="`/editeur/?id=${record.id}`" class="font-bold whitespace-nowrap text-ink underline" title="L'original ne change pas, ta version est publiée à ton nom">Modifier une copie</a>
                 </span>
               </span>
             </p>
@@ -539,10 +539,10 @@ onBeforeUnmount(() => {
           <template v-if="record.status === 'pending'">Pas encore visible dans la bibliothèque.</template>
           <template v-else-if="record.status === 'hidden'">Masqué de la bibliothèque.</template>
           <template v-else-if="isOwner && !isAdmin">Après une modification, il est relu avant de redevenir public.</template>
-          <a v-else-if="isAdmin" href="/admin" class="font-bold text-ink underline">File de modération</a>
+          <a v-else-if="isAdmin" href="/admin/" class="font-bold text-ink underline">File de modération</a>
         </p>
         <div class="flex flex-wrap items-center gap-2">
-          <a v-if="isOwner" :href="`/editeur?id=${record.id}`" class="qcm-block qcm-block-primary qcm-block-sm qcm-block-xs no-underline">
+          <a v-if="isOwner" :href="`/editeur/?id=${record.id}`" class="qcm-block qcm-block-primary qcm-block-sm qcm-block-xs no-underline">
             <UiIcon name="pencil" :size="18" />
             Modifier
           </a>

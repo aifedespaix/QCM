@@ -84,8 +84,8 @@ const inReviews = path.startsWith('/statistiques')
 const inMoi = ['/moi', '/admin', '/agent', '/editeur'].some((prefix) => path.startsWith(prefix))
 // Navigation des élèves : trouver un QCM, puis suivre ses révisions. Créer un QCM est rangé dans « Moi ».
 const links = [
-  { href: '/bibliotheque', label: 'Matières', active: inLibrary },
-  { href: '/statistiques', label: 'Révisions', active: inReviews },
+  { href: '/bibliotheque/', label: 'Matières', active: inLibrary },
+  { href: '/statistiques/', label: 'Révisions', active: inReviews },
 ]
 ---
 
@@ -163,11 +163,41 @@ const links = [
         document.addEventListener('astro:after-swap', apply)
       })()
     </script>
+    <script is:inline>
+      // Changement de page : la nouvelle page n'apparaît qu'une fois ses îlots « client:only » montés
+      // (suivi, « Moi »…), au plus 400 ms. Sinon la transition montre un squelette puis le contenu
+      // surgit, comme un rechargement.
+      ;(function () {
+        var start = document.startViewTransition && document.startViewTransition.bind(document)
+        if (!start) return
+        function islandsReady() {
+          return new Promise(function (resolve) {
+            var limit = performance.now() + 400
+            ;(function check() {
+              if (!document.querySelector('astro-island[client="only"][ssr]') || performance.now() > limit) resolve()
+              // Pas requestAnimationFrame : il est suspendu pendant la mise à jour d'une transition.
+              else setTimeout(check, 16)
+            })()
+          })
+        }
+        function wrap(update) {
+          return function () {
+            return Promise.resolve(update && update()).then(islandsReady)
+          }
+        }
+        document.startViewTransition = function (arg) {
+          if (typeof arg === 'function') return start(wrap(arg))
+          if (arg && typeof arg.update === 'function') return start(Object.assign({}, arg, { update: wrap(arg.update) }))
+          return start(arg)
+        }
+      })()
+    </script>
     <!--
       Changement de page sans rechargement : seul le contenu change, l'en-tête et la barre du bas restent
-      en place (et « Moi » garde son état). Fondu là où les transitions de vue ne sont pas prises en charge.
+      en place (et « Moi » garde son état). Sans transitions de vue : échange direct, sans fondu de toute
+      la page (l'en-tête ne clignote pas).
     -->
-    <ClientRouter />
+    <ClientRouter fallback="swap" />
     <script is:inline>
       // Reprise après une coupure : si le code d'une page ne se charge pas (réseau instable), on recharge
       // une fois automatiquement, puis on propose un bouton si l'îlot reste vide.
@@ -266,10 +296,10 @@ const links = [
           <p class="mt-2 text-sm text-ink-soft">Des questionnaires calmes pour réviser à son rythme. Logiciel libre, sans publicité et sans pistage.</p>
         </div>
         <nav aria-label="Liens de pied de page" class="flex flex-col gap-1 text-sm font-bold">
-          <a href="/bibliotheque" class="hover:underline">Matières</a>
-          <a href="/editeur" class="hover:underline">Créer un QCM</a>
-          <a href="/agent" class="hover:underline">Publier avec un agent IA</a>
-          <a href="/statistiques" class="hover:underline">Mes révisions</a>
+          <a href="/bibliotheque/" class="hover:underline">Matières</a>
+          <a href="/editeur/" class="hover:underline">Créer un QCM</a>
+          <a href="/agent/" class="hover:underline">Publier avec un agent IA</a>
+          <a href="/statistiques/" class="hover:underline">Mes révisions</a>
           <a href="/#telecharger" class="hover:underline">Télécharger le lecteur Windows</a>
         </nav>
       </div>
@@ -286,14 +316,14 @@ const links = [
           </span>
           Accueil
         </a>
-        <a href="/bibliotheque" class="site-tab" aria-current={current(inLibrary)}>
+        <a href="/bibliotheque/" class="site-tab" aria-current={current(inLibrary)}>
             <span class="site-pill" aria-hidden="true"></span>
           <span class="site-tab-icon">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2" /><rect x="13" y="4" width="7" height="7" rx="2" /><rect x="4" y="13" width="7" height="7" rx="2" /><rect x="13" y="13" width="7" height="7" rx="2" /></svg>
           </span>
           Matières
         </a>
-        <a href="/statistiques" class="site-tab" aria-current={current(inReviews)}>
+        <a href="/statistiques/" class="site-tab" aria-current={current(inReviews)}>
             <span class="site-pill" aria-hidden="true"></span>
           <span class="site-tab-icon">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" /><path d="M12 8v4l3 2" /></svg>
@@ -301,7 +331,7 @@ const links = [
           Révisions
         </a>
         <AccountMenu client:only="vue" placement="tabbar" transition:persist="account-tabbar">
-          <a slot="fallback" href="/moi" class="site-tab" aria-current={current(inMoi)}>
+          <a slot="fallback" href="/moi/" class="site-tab" aria-current={current(inMoi)}>
             <span class="site-pill" aria-hidden="true"></span>
             <span class="site-tab-icon">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6" /><path d="M5 20c.8-3.6 3.5-5.4 7-5.4s6.2 1.8 7 5.4" /></svg>

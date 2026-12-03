@@ -87,16 +87,16 @@ watch(
   <!-- Profs, parents, modération : présents mais discrets. -->
   <nav class="flex flex-col" aria-label="Pour les profs et les parents">
     <p class="site-menu-label mb-1">Pour les profs et les parents</p>
-    <a v-if="user?.admin" href="/admin" class="site-menu-link" :aria-current="onAdminPage ? 'page' : undefined">
+    <a v-if="user?.admin" href="/admin/" class="site-menu-link" :aria-current="onAdminPage ? 'page' : undefined">
       Modération
       <span v-if="pendingCount > 0" class="qcm-chip bg-retry text-retry-ink">{{ pendingCount }} à valider</span>
       <span v-else aria-hidden="true">→</span>
     </a>
-    <a href="/editeur" class="site-menu-link" :aria-current="onEditorPage ? 'page' : undefined">
+    <a href="/editeur/" class="site-menu-link" :aria-current="onEditorPage ? 'page' : undefined">
       Créer un QCM
       <span aria-hidden="true">→</span>
     </a>
-    <a href="/agent" class="site-menu-link" :aria-current="onAgentPage ? 'page' : undefined">
+    <a href="/agent/" class="site-menu-link" :aria-current="onAgentPage ? 'page' : undefined">
       Agent IA
       <span v-if="!user" class="text-sm font-semibold whitespace-nowrap text-ink-soft">compte requis</span>
       <span v-else aria-hidden="true">→</span>

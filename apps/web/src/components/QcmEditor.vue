@@ -892,7 +892,7 @@ onBeforeUnmount(() => {
             <div class="flex flex-wrap items-center gap-3">
               <button type="button" class="qcm-block qcm-block-primary" @click="startNew">+ Créer un nouveau QCM</button>
               <a v-if="publishedId" :href="qcmPath({ id: publishedId, title: draft.title })" class="qcm-block qcm-block-quiet qcm-block-sm">Voir la fiche</a>
-              <a href="/bibliotheque" class="qcm-text-button underline">Aller à la bibliothèque</a>
+              <a href="/bibliotheque/" class="qcm-text-button underline">Aller à la bibliothèque</a>
             </div>
           </div>
           <p v-else-if="notice" role="status" class="qcm-note qcm-note-correct text-lg">{{ notice }}</p>

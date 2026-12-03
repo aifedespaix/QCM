@@ -229,7 +229,7 @@ onBeforeUnmount(clearMedia)
     </template>
     <template v-else>
       <p class="text-lg text-ink-soft">Ton compte n'a pas accès à la modération.</p>
-      <a href="/bibliotheque" class="qcm-block qcm-block-quiet no-underline">Retour à la bibliothèque</a>
+      <a href="/bibliotheque/" class="qcm-block qcm-block-quiet no-underline">Retour à la bibliothèque</a>
     </template>
   </section>
 

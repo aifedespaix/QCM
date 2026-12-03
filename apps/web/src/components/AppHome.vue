@@ -50,7 +50,7 @@ function fiche(entry: { recordId?: string; title: string }, options: { play?: bo
     <h2 id="reprendre-titre" class="text-xl font-extrabold">Reprendre</h2>
     <ul class="flex flex-col gap-3">
       <li v-if="draft">
-        <a href="/editeur" class="qcm-card flex items-center gap-3 bg-selected p-4 no-underline">
+        <a href="/editeur/" class="qcm-card flex items-center gap-3 bg-selected p-4 no-underline">
           <span class="flex min-w-0 flex-1 flex-col">
             <span class="text-sm font-bold text-ink-soft">Brouillon en cours</span>
             <span class="truncate text-lg font-extrabold">{{ draft.title }}</span>
