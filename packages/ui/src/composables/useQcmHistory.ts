@@ -68,8 +68,8 @@ export function useQcmHistory() {
       write(replaceEntry(history.value, oldKey, entry))
       return entry.key
     },
-    recordResult(key: string, result: QcmSessionResult): void {
-      write(addAttempt(history.value, key, result))
+    recordResult(key: string, result: QcmSessionResult, replaces?: string): void {
+      write(addAttempt(history.value, key, result, Date.now(), replaces))
     },
     /** Oublie un QCM et ses passages. */
     forget(key: string): void {

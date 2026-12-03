@@ -68,6 +68,11 @@ function applyFinder(choice: { subject: Subject | ''; chapter: string; level: Le
   window.scrollTo({ top: 0 })
 }
 
+/** Grand écran : les matières principales d'abord (comme sur l'accueil), les autres derrière « Plus ». */
+const MAIN_SUBJECTS: readonly Subject[] = ['maths', 'francais', 'histoire-geo', 'svt', 'physique-chimie', 'anglais', 'technologie']
+const subjectOrder = [...MAIN_SUBJECTS, ...SUBJECTS.filter((subject) => !MAIN_SUBJECTS.includes(subject))]
+const moreSubjects = ref(!!start.subject && !MAIN_SUBJECTS.includes(start.subject))
+
 /** Puce de matière : changer de matière efface le chapitre, qui n'existe plus dans la nouvelle. */
 function pickSubject(subject: Subject | ''): void {
   filters.subject = subject
@@ -114,7 +119,7 @@ let autoRetries = 0
 /** L'adresse suit la recherche affichée (partage, favori, retour arrière, rechargement). */
 function syncUrl(): void {
   const target = pageHref(page.value)
-  if (window.location.pathname + window.location.search !== target) window.history.replaceState(null, '', target)
+  if (window.location.pathname + window.location.search !== target) window.history.replaceState(window.history.state, '', target)
 }
 
 let loadId = 0
@@ -277,15 +282,18 @@ onBeforeUnmount(() => {
     <div class="site-subject-chips" role="group" aria-label="Matière">
       <button type="button" class="site-subject-chip" :aria-pressed="!filters.subject" @click="pickSubject('')">Toutes</button>
       <button
-        v-for="subject in SUBJECTS"
+        v-for="subject in subjectOrder"
         :key="subject"
         type="button"
         class="site-subject-chip"
-        :class="SUBJECT_HUES[subject]"
+        :class="[SUBJECT_HUES[subject], { 'lg:hidden': !moreSubjects && !MAIN_SUBJECTS.includes(subject) && filters.subject !== subject }]"
         :aria-pressed="filters.subject === subject"
         @click="pickSubject(subject)"
       >
         <span class="site-subject-dot" aria-hidden="true" />{{ SUBJECT_LABELS[subject] }}
+      </button>
+      <button type="button" class="site-subject-chip hidden lg:inline-flex" :aria-expanded="moreSubjects" @click="moreSubjects = !moreSubjects">
+        {{ moreSubjects ? 'Moins' : `Plus (${subjectOrder.length - MAIN_SUBJECTS.length})` }}
       </button>
     </div>
 

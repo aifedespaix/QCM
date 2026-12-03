@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { qcmPath } from '../lib/qcmUrl.ts'
-import { SUBJECT_LABELS, computeStats, formatRelativeDay, type QcmHistoryEntry } from '@qcm/core'
+import { SUBJECT_LABELS, computeStats, formatRelativeDay, resumableAttempt, type QcmHistoryEntry } from '@qcm/core'
 import { QcmStatsDashboard, SUBJECT_HUES, useQcmHistory } from '@qcm/ui'
 
 const { history, clearAttempts } = useQcmHistory()
@@ -16,8 +16,8 @@ function ficheUrl(entry: QcmHistoryEntry): string | null {
   return entry.recordId ? qcmPath({ id: entry.recordId, title: entry.title }) : null
 }
 
-function playUrl(entry: QcmHistoryEntry): string {
-  return qcmPath({ id: entry.recordId ?? '', title: entry.title }, { play: true })
+function playUrl(entry: QcmHistoryEntry, resume = false): string {
+  return qcmPath({ id: entry.recordId ?? '', title: entry.title }, { play: true, resume })
 }
 
 function open(key: string): void {
@@ -35,6 +35,8 @@ function clear(): void {
  */
 const stats = computed(() => computeStats(history.value))
 const next = computed(() => stats.value.qcms.find((item) => item.status !== 'acquired' && item.entry.recordId) ?? null)
+/** Le QCM à reprendre a un passage pas fini : on repart de là. */
+const nextPending = computed(() => (next.value ? resumableAttempt(history.value, next.value.entry.key) : null))
 const others = computed(() => stats.value.qcms.filter((item) => item.status !== 'acquired' && item.entry.recordId && item !== next.value).length)
 const allAcquired = computed(() => stats.value.qcms.length > 0 && stats.value.qcms.every((item) => item.status === 'acquired'))
 
@@ -56,7 +58,7 @@ const today = new Date().setHours(0, 0, 0, 0)
           fait {{ formatRelativeDay(next.reference.at) }}
         </p>
         <div class="mt-1 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <a :href="playUrl(next.entry)" class="qcm-block qcm-block-primary no-underline">Relancer ce QCM</a>
+          <a :href="playUrl(next.entry, !!nextPending)" class="qcm-block qcm-block-primary no-underline">{{ nextPending ? `Reprendre à la question ${nextPending.questions.length + 1}` : 'Relancer ce QCM' }}</a>
           <a v-if="others > 0" href="#stats-work" class="font-bold">{{ others === 1 ? '+ 1 autre à revoir' : `+ ${others} autres à revoir` }}</a>
         </div>
       </section>

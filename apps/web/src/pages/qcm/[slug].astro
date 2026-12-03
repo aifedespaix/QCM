@@ -74,7 +74,7 @@ const jsonLd = record
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Accueil', item: new URL('/', site).href },
-          { '@type': 'ListItem', position: 2, name: 'Bibliothèque', item: new URL('/bibliotheque/', site).href },
+          { '@type': 'ListItem', position: 2, name: 'Matières', item: new URL('/bibliotheque/', site).href },
           { '@type': 'ListItem', position: 3, name: subject, item: new URL(libraryHref({ subject: record.subject }), site).href },
           { '@type': 'ListItem', position: 4, name: record.title, item: url },
         ],

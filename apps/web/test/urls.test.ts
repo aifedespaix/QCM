@@ -41,7 +41,7 @@ describe('adresse de la bibliothèque', () => {
   })
 
   test('titre selon les filtres', () => {
-    expect(libraryHeading('', '')).toBe('Bibliothèque')
+    expect(libraryHeading('', '')).toBe('Matières')
     expect(libraryHeading('maths', '3e')).toBe('QCM de mathématiques, niveau 3e')
     expect(libraryHeading('svt', '')).toBe('QCM de SVT')
   })
