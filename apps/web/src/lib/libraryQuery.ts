@@ -1,4 +1,4 @@
-import { DIFFICULTIES, LEVELS, LEVEL_LABELS, SUBJECTS, SUBJECT_LABELS, type Difficulty, type Level, type Subject } from '@qcm/core'
+import { DIFFICULTIES, LEVELS, LEVEL_LABELS, SUBJECTS, matchesLevel, SUBJECT_LABELS, type Difficulty, type Level, type Subject } from '@qcm/core'
 
 /**
  * État de la bibliothèque dans l'adresse (`/bibliotheque/?matiere=maths&niveau=3e&difficulte=decouverte&page=2`).
@@ -101,6 +101,8 @@ export function libraryHeading(subject: Subject | '', level: Level | ''): string
 export interface FacetRow {
   subject: Subject
   level: Level
+  /** Tous les niveaux (vide ou absente pour un QCM publié avant les niveaux multiples). */
+  levels?: Level[]
   /** Vide ou absente pour un QCM sans difficulté. */
   difficulty?: Difficulty | ''
   chapter: string
@@ -123,7 +125,7 @@ export interface SubjectFacet {
 export function buildFacets(rows: readonly FacetRow[], level: Level | '' = '', difficulty: Difficulty | '' = ''): SubjectFacet[] {
   const bySubject = new Map<Subject, Map<string, number>>()
   for (const row of rows) {
-    if (level && row.level !== level) continue
+    if (!matchesLevel(row, level)) continue
     if (difficulty && row.difficulty !== difficulty) continue
     const chapters = bySubject.get(row.subject) ?? new Map<string, number>()
     const name = row.chapter.trim()

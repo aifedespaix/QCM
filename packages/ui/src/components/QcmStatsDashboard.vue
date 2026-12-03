@@ -10,6 +10,7 @@ import {
   type QcmHistoryEntry,
   type QcmStat,
   type QcmStatus,
+  levelsLabel,
 } from '@qcm/core'
 import { SUBJECT_TONES } from '../subjects.ts'
 
@@ -192,7 +193,7 @@ function dayLabel(day: number): string {
                     <template v-else>{{ item.entry.title }}</template>
                   </h3>
                   <p class="text-sm font-semibold text-ink-soft">
-                    {{ SUBJECT_LABELS[item.entry.subject] }} · {{ LEVEL_LABELS[item.entry.level] }} · {{ item.entry.chapter }}
+                    {{ SUBJECT_LABELS[item.entry.subject] }} · {{ levelsLabel(item.entry) }} · {{ item.entry.chapter }}
                   </p>
                 </div>
                 <span class="qcm-chip flex-none" :class="STATUS[item.status].tone">{{ STATUS[item.status].label }}</span>

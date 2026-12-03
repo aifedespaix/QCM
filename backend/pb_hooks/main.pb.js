@@ -198,6 +198,9 @@ routerAdd("POST", "/api/qcm/agent-publish", (e) => {
     // Description et difficulté facultatives : une valeur vide efface l'ancienne.
     if (value !== "" || field === "description" || field === "difficulty") record.set(field, value)
   }
+  // Niveaux : « 4e,3e » (liste séparée par des virgules). Absent (ancien script) : le seul niveau principal.
+  const levels = String(e.request.formValue("levels") || "").split(",").map((level) => level.trim()).filter((level) => level !== "")
+  record.set("levels", levels.length > 0 ? levels : [record.get("level")])
   if (files.length > 0) record.set("file", files[0])
   if (thumbs.length > 0) record.set("thumbnail", thumbs[0])
   if (created || !isAdmin) record.set("status", isAdmin ? "published" : "pending")

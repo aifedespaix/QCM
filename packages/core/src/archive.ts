@@ -50,7 +50,7 @@ export function stringifyQcmYaml(input: QcmData): string {
     meta: {
       title: meta.title,
       subject: meta.subject,
-      level: meta.level,
+      level: meta.levels ?? meta.level,
       ...(meta.difficulty ? { difficulty: meta.difficulty } : {}),
       chapter: meta.chapter,
       language: meta.language,

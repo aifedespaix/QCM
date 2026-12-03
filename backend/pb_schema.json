@@ -358,6 +358,25 @@
         ]
       },
       {
+        "hidden": false,
+        "id": "select1471512432",
+        "maxSelect": 7,
+        "name": "levels",
+        "presentable": false,
+        "required": false,
+        "system": false,
+        "type": "select",
+        "values": [
+          "primaire",
+          "6e",
+          "5e",
+          "4e",
+          "3e",
+          "lycee",
+          "autre"
+        ]
+      },
+      {
         "autogeneratePattern": "",
         "help": "",
         "hidden": false,

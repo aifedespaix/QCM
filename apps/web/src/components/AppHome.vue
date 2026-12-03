@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { qcmPath } from '../lib/qcmUrl.ts'
 import { computed, onMounted, ref } from 'vue'
-import { LEVEL_LABELS, SUBJECT_LABELS, computeStats, formatRelativeDay } from '@qcm/core'
+import { LEVEL_LABELS, SUBJECT_LABELS, computeStats, formatRelativeDay, levelsLabel } from '@qcm/core'
 import { useQcmHistory } from '@qcm/ui'
 import { loadStoredDraft } from '../lib/draftStore.ts'
 
@@ -61,7 +61,7 @@ function fiche(entry: { recordId?: string; title: string }, play = false): strin
             <span class="text-sm font-bold text-ink-soft">Dernier QCM · {{ formatRelativeDay(last.reference.at) }}</span>
             <span class="truncate text-lg font-extrabold">{{ last.entry.title }}</span>
             <span class="text-sm font-semibold text-ink-soft">
-              {{ SUBJECT_LABELS[last.entry.subject] }} · {{ LEVEL_LABELS[last.entry.level] }}
+              {{ SUBJECT_LABELS[last.entry.subject] }} · {{ levelsLabel(last.entry) }}
             </span>
           </span>
           <span class="qcm-chip flex-none bg-primary">Relancer</span>

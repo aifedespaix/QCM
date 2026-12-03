@@ -385,7 +385,7 @@ onBeforeUnmount(() => {
           class="qcm-panel qcm-library-card group relative flex flex-col overflow-hidden hover:-translate-y-0.5 focus-within:-translate-y-0.5"
           :class="SUBJECT_HUES[item.subject]"
         >
-          <QcmSubjectBand :subject="item.subject" :level="item.level" />
+          <QcmSubjectBand :subject="item.subject" :level="item.level" :levels="item.levels" />
           <div class="flex min-w-0 flex-1 flex-col gap-1 p-3.5 pt-3">
             <p v-if="mineActive" class="flex">
               <span class="qcm-chip qcm-chip-sm" :class="STATUS_CHIPS[item.status].tone">{{ STATUS_CHIPS[item.status].label }}</span>

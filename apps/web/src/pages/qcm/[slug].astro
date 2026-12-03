@@ -1,5 +1,5 @@
 ---
-import { LEVEL_LABELS, SUBJECT_LABELS } from '@qcm/core'
+import { LEVEL_LABELS, SUBJECT_LABELS, levelsLabel } from '@qcm/core'
 import QcmDetail from '../../components/QcmDetail.vue'
 import Base from '../../layouts/Base.astro'
 import { libraryHref } from '../../lib/libraryQuery.ts'
@@ -33,7 +33,7 @@ Astro.response.headers.set('Cache-Control', 'no-cache')
 
 const site = Astro.site ?? Astro.url
 const subject = record ? SUBJECT_LABELS[record.subject] : ''
-const level = record ? LEVEL_LABELS[record.level] : ''
+const level = record ? levelsLabel(record) : ''
 const title = record ? `${record.title} · QCM ${subject} ${level}` : 'QCM'
 const summary = record
   ? `QCM de ${subject} (${level}) sur « ${record.chapter} » : ${questionCountLabel(record.question_count)}, à faire en ligne gratuitement, sans publicité ni chronomètre, ou à télécharger.`

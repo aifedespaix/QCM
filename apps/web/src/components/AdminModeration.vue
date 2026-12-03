@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { qcmPath } from '../lib/qcmUrl.ts'
 import { computed, onBeforeUnmount, reactive, ref, shallowRef, watch } from 'vue'
-import { LEVEL_LABELS, SUBJECT_LABELS, type QcmArchive } from '@qcm/core'
+import { LEVEL_LABELS, SUBJECT_LABELS, type QcmArchive, levelsLabel } from '@qcm/core'
 import { QcmPlayer } from '@qcm/ui'
 import {
   countQcmsByStatus,
@@ -289,7 +289,7 @@ onBeforeUnmount(clearMedia)
             >
               <span class="leading-snug font-extrabold">{{ item.title }}</span>
               <span class="text-sm font-semibold text-ink-soft">
-                {{ SUBJECT_LABELS[item.subject] }} · {{ LEVEL_LABELS[item.level] }} · {{ questionCountLabel(item.question_count) }}
+                {{ SUBJECT_LABELS[item.subject] }} · {{ levelsLabel(item) }} · {{ questionCountLabel(item.question_count) }}
               </span>
               <span class="text-sm text-ink-soft">{{ item.expand?.owner?.name || 'Membre' }} · {{ formatDate(item.created) }}</span>
             </button>
@@ -313,7 +313,7 @@ onBeforeUnmount(clearMedia)
             <p class="flex flex-wrap gap-1.5">
               <span class="qcm-chip" :class="selected.status === 'published' ? 'bg-correct text-correct-ink' : 'bg-retry text-retry-ink'">{{ STATUS_LABELS[selected.status] }}</span>
               <span class="qcm-chip" :class="SUBJECT_TONES[selected.subject]">{{ SUBJECT_LABELS[selected.subject] }}</span>
-              <span class="qcm-chip">{{ LEVEL_LABELS[selected.level] }}</span>
+              <span class="qcm-chip">{{ levelsLabel(selected) }}</span>
               <span class="qcm-chip">{{ questionCountLabel(selected.question_count) }}</span>
               <span class="qcm-chip">{{ selected.has_images ? 'Avec images' : 'Sans image' }}</span>
             </p>

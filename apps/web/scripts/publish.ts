@@ -8,7 +8,7 @@
 import { readdir } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { QcmFormatError, parseQcmYaml, qcmFileName, qcmFingerprint, summarizeQcm, writeQcmArchive } from '@qcm/core'
+import { QcmFormatError, parseQcmYaml, qcmFileName, qcmFingerprint, qcmLevels, summarizeQcm, writeQcmArchive } from '@qcm/core'
 
 const folder = process.argv[2]
 const base = (process.env.QCM_PB_URL ?? process.env.QCM_SITE_URL ?? '').replace(/\/+$/, '')
@@ -33,6 +33,8 @@ try {
   form.set('description', data.meta.description ?? '')
   form.set('subject', data.meta.subject)
   form.set('level', data.meta.level)
+  // Liste séparée par des virgules : le point d'entrée agent ne lit qu'une valeur par champ.
+  form.set('levels', qcmLevels(data.meta).join(','))
   form.set('difficulty', data.meta.difficulty ?? '')
   form.set('chapter', data.meta.chapter)
   form.set('language', data.meta.language)

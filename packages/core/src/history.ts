@@ -32,6 +32,8 @@ export interface QcmHistoryEntry {
   title: string
   subject: Subject
   level: Level
+  /** Tous les niveaux, quand le QCM en a plusieurs (absent sinon et dans les entrées plus anciennes). */
+  levels?: Level[]
   /** Difficulté indiquée par l'auteur (absente des QCM qui n'en ont pas et des entrées plus anciennes). */
   difficulty?: Difficulty
   chapter: string
@@ -88,11 +90,12 @@ function cyrb53(text: string, seed: number): number {
  * Deux fichiers au même contenu ont la même empreinte, où qu'ils soient rangés.
  */
 export function qcmFingerprint(data: QcmData): string {
-  const { title, subject, level, chapter } = data.meta
+  const { title, subject, level, levels, chapter } = data.meta
   const text = JSON.stringify([
     title,
     subject,
-    level,
+    // Un seul niveau : même empreinte qu'avant l'arrivée des niveaux multiples.
+    levels ?? level,
     chapter,
     data.questions.map((question) => [
       question.id,
@@ -133,12 +136,13 @@ export function entryFromQcm(
   extra: { recordId?: string; fileName?: string } = {},
   now = Date.now(),
 ): QcmHistoryEntry {
-  const { title, subject, level, difficulty, chapter } = data.meta
+  const { title, subject, level, levels, difficulty, chapter } = data.meta
   return {
     key: qcmFingerprint(data),
     title,
     subject,
     level,
+    ...(levels ? { levels } : {}),
     ...(difficulty ? { difficulty } : {}),
     chapter,
     questionCount: data.questions.length,

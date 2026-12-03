@@ -59,7 +59,7 @@ watch(level, load)
         class="qcm-panel group relative flex flex-col overflow-hidden hover:-translate-y-0.5 focus-within:-translate-y-0.5"
         :class="SUBJECT_HUES[item.subject]"
       >
-        <QcmSubjectBand :subject="item.subject" :level="item.level" />
+        <QcmSubjectBand :subject="item.subject" :level="item.level" :levels="item.levels" />
         <div class="flex flex-1 flex-col gap-1 p-3.5 pt-3">
           <h3 class="line-clamp-2 text-base leading-snug font-extrabold sm:text-lg">
             <a :href="qcmPath(item)" class="no-underline after:absolute after:inset-0 group-hover:underline">{{ item.title }}</a>

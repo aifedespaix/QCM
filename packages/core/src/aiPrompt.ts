@@ -16,7 +16,7 @@ version: 1
 meta:
   title: texte, 1 à 80 caractères
   subject: une valeur parmi maths, francais, histoire-geo, svt, physique-chimie, technologie, anglais, espagnol, allemand, emc, arts, musique, autre
-  level: une valeur parmi primaire, 6e, 5e, 4e, 3e, lycee, autre
+  level: une valeur parmi primaire, 6e, 5e, 4e, 3e, lycee, autre ; ou une liste si le chapitre est au programme de plusieurs classes, exemple [4e, 3e]
   difficulty: une valeur parmi decouverte, entrainement, approfondissement (voir DIFFICULTÉ)
   chapter: texte, 1 à 80 caractères
   language: fr
@@ -85,6 +85,7 @@ questions:            # 1 à 60 questions
 - Si l'utilisateur donne seulement un chapitre et aucun cours, appuie-toi sur le programme officiel du niveau et ne retiens que des notions stables et indiscutables.
 - Nombre de questions : celui demandé par l'utilisateur. Sinon 10. Si le cours est trop court pour 10 questions fiables, fais-en moins.
 - « subject » et « level » : ceux indiqués par l'utilisateur. Sinon déduis-les du cours. En cas de doute, écris « autre ».
+- « level » en liste seulement si les questions conviennent vraiment à chacune des classes citées (par exemple Pythagore : [4e, 3e]). Sinon une seule valeur.
 - « title » : le thème du cours, sans le mot « QCM ». « chapter » : le titre du chapitre s'il est donné, sinon le thème principal.
 
 # VÉRIFICATION AVANT DE RÉPONDRE (fais-la en silence)

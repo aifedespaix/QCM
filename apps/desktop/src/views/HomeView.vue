@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LEVEL_LABELS, SUBJECT_LABELS, formatRelativeDay, type QcmHistoryEntry } from '@qcm/core'
+import { LEVEL_LABELS, SUBJECT_LABELS, formatRelativeDay, type QcmHistoryEntry, levelsLabel } from '@qcm/core'
 import { QcmLogo, SUBJECT_TONES } from '@qcm/ui'
 import type { AvailableUpdate } from '../lib/updater.ts'
 
@@ -98,7 +98,7 @@ const TIPS = [
             </span>
             <span class="flex min-w-0 flex-1 flex-col">
               <span class="line-clamp-2 leading-snug font-extrabold">{{ entry.title }}</span>
-              <span class="truncate text-sm font-semibold text-ink-soft">{{ SUBJECT_LABELS[entry.subject] }} · {{ LEVEL_LABELS[entry.level] }}</span>
+              <span class="truncate text-sm font-semibold text-ink-soft">{{ SUBJECT_LABELS[entry.subject] }} · {{ levelsLabel(entry) }}</span>
               <span class="text-xs font-semibold text-ink-soft">
                 {{ entry.questionCount === 1 ? '1 question' : `${entry.questionCount} questions` }} · ouvert {{ formatRelativeDay(entry.openedAt) }}
               </span>

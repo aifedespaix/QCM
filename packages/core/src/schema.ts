@@ -149,16 +149,52 @@ export const QuestionSchema = z
     })
   })
 
-export const MetaSchema = z.strictObject({
+const LevelList = z.array(z.enum(LEVELS)).min(1, 'Indique au moins un niveau.')
+
+/**
+ * Niveaux d'un QCM, sans doublon, dans l'ordre de `LEVELS` (6e avant 5e…).
+ * `level` est le premier (le plus jeune) ; `levels` liste tous les niveaux quand il y en a plusieurs.
+ */
+export function normalizeLevels(...sources: ReadonlyArray<Level | readonly Level[] | null | undefined>): Level[] {
+  const wanted = new Set<Level>(sources.flatMap((source) => (source == null ? [] : typeof source === 'string' ? [source] : source)))
+  return LEVELS.filter((level) => wanted.has(level))
+}
+
+/** Tous les niveaux d'un QCM (au moins un). Accepte une méta, un enregistrement PocketBase ou une entrée du suivi. */
+export function qcmLevels(item: { level: Level; levels?: readonly Level[] | null }): Level[] {
+  const levels = normalizeLevels(item.level, item.levels)
+  return levels.length > 0 ? levels : [item.level]
+}
+
+/** Niveaux lisibles : « 3e », « 4e et 3e », « 5e, 4e et 3e ». */
+export function levelsLabel(item: { level: Level; levels?: readonly Level[] | null }): string {
+  const labels = qcmLevels(item).map((level) => LEVEL_LABELS[level])
+  return labels.length === 1 ? labels[0]! : `${labels.slice(0, -1).join(', ')} et ${labels.at(-1)}`
+}
+
+/** Vrai si le QCM convient au niveau demandé (vide : tous). */
+export function matchesLevel(item: { level: Level; levels?: readonly Level[] | null }, level: Level | ''): boolean {
+  return !level || qcmLevels(item).includes(level)
+}
+
+export const MetaSchema = z
+  .strictObject({
   title: text(LIMITS.title),
   subject: z.enum(SUBJECTS),
-  level: z.enum(LEVELS),
+  /** Un niveau (`level: 3e`) ou plusieurs (`level: [4e, 3e]`). */
+  level: z.union([z.enum(LEVELS), LevelList]),
+  /** Forme normalisée produite par la validation ; acceptée en entrée pour pouvoir revalider. */
+  levels: LevelList.optional(),
   difficulty: z.enum(DIFFICULTIES).optional(),
   chapter: text(LIMITS.chapter),
   language: z.string().regex(/^[a-z]{2}$/, 'Code langue sur 2 lettres, exemple : fr').default('fr'),
   author: text(LIMITS.author).optional(),
   description: text(LIMITS.description).optional(),
 })
+  .transform(({ level, levels, ...rest }) => {
+    const all = normalizeLevels(level, levels)
+    return { ...rest, level: all[0]!, ...(all.length > 1 ? { levels: all } : {}) }
+  })
 
 export const QcmSchema = z
   .strictObject({

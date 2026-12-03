@@ -24,6 +24,8 @@ import {
   isMultipleAnswer,
   fitWithin,
   isWebp,
+  levelsLabel,
+  matchesLevel,
   mediaPathFor,
   parseQcmYaml,
   qcmFileName,
@@ -117,6 +119,26 @@ describe('schema', () => {
     expect(stringifyQcmYaml(parseQcmYaml(MINIMAL))).not.toContain('difficulty')
     expect(qcmFingerprint(qcm)).toBe(qcmFingerprint(parseQcmYaml(MINIMAL)))
     expect(codeOf(() => parseQcmYaml(MINIMAL.replace('level: 6e,', 'level: 6e, difficulty: difficile,')))).toBe('E_SCHEMA')
+  })
+
+  test('plusieurs niveaux : liste triée, niveau principal, aller-retour et empreinte', () => {
+    const single = parseQcmYaml(EXAMPLE)
+    const multi = parseQcmYaml(EXAMPLE.replace(/level: .*/, 'level: [3e, 4e, 3e]'))
+    expect(multi.meta.level).toBe('4e')
+    expect(multi.meta.levels).toEqual(['4e', '3e'])
+    expect(levelsLabel(multi.meta)).toBe('4e et 3e')
+    expect(matchesLevel(multi.meta, '3e')).toBe(true)
+    expect(matchesLevel(multi.meta, '5e')).toBe(false)
+    const text = stringifyQcmYaml(multi)
+    expect(text).toContain('level:\n    - "4e"\n    - "3e"')
+    expect(parseQcmYaml(text)).toEqual(multi)
+    // Un niveau unique écrit en liste revient à la forme simple, avec la même empreinte qu'avant.
+    const one = parseQcmYaml(EXAMPLE.replace(/level: (.*)/, 'level: [$1]'))
+    expect(one.meta.levels).toBeUndefined()
+    expect(qcmFingerprint(one)).toBe(qcmFingerprint(single))
+    expect(qcmFingerprint(multi)).not.toBe(qcmFingerprint(single))
+    expect(() => parseQcmYaml(EXAMPLE.replace(/level: .*/, 'level: []'))).toThrow(QcmFormatError)
+    expect(() => parseQcmYaml(EXAMPLE.replace(/level: .*/, 'level: [4e, 2nde]'))).toThrow(QcmFormatError)
   })
 
   test('signale un YAML illisible', () => {
