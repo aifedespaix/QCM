@@ -1,0 +1,131 @@
+version: 1
+meta:
+  title: "Le gérondif en espagnol"
+  subject: espagnol
+  level: 3e
+  difficulty: entrainement
+  chapter: "El gerundio : formation et emplois"
+  language: fr
+  description: "Former le gérondif (régulier et irrégulier), utiliser estar + gérondif et placer les pronoms."
+questions:
+  - id: q1
+    prompt: "Quel est le gérondif du verbe « hablar » ?"
+    choices:
+      - text: "Hablando"
+        correct: true
+      - text: "Habliendo"
+      - text: "Hablado"
+      - text: "Hablante"
+    hint: "Les verbes en -ar prennent une terminaison en -ando."
+    explanation: "On remplace -ar par -ando : hablar donne hablando."
+  - id: q2
+    prompt: "Quel est le gérondif du verbe « comer » ?"
+    choices:
+      - text: "Comando"
+      - text: "Comido"
+      - text: "Comiendo"
+        correct: true
+      - text: "Comendo"
+    hint: "Les verbes en -er prennent une terminaison en -iendo."
+    explanation: "On remplace -er par -iendo : comer donne comiendo."
+  - id: q3
+    prompt: "Quel est le gérondif du verbe « vivir » ?"
+    choices:
+      - text: "Vivando"
+      - text: "Viviendo"
+        correct: true
+      - text: "Vivido"
+      - text: "Vivendo"
+    hint: "Les verbes en -ir prennent la même terminaison que les verbes en -er."
+    explanation: "On remplace -ir par -iendo : vivir donne viviendo."
+  - id: q4
+    prompt: "Quelle phrase veut dire « Je suis en train de manger » ?"
+    choices:
+      - text: "Estoy comiendo"
+        correct: true
+      - text: "Estoy comido"
+      - text: "Soy comiendo"
+      - text: "Tengo comiendo"
+    hint: "Le gérondif s'utilise avec le verbe estar."
+    explanation: "Pour une action en cours, on emploie estar conjugué suivi du gérondif : estoy comiendo."
+  - id: q5
+    prompt: "Quel est le gérondif du verbe « leer » ?"
+    choices:
+      - text: "Leiendo"
+      - text: "Leído"
+      - text: "Leyendo"
+        correct: true
+      - text: "Leendo"
+    hint: "Un i placé entre deux voyelles devient y."
+    explanation: "Après une voyelle, la terminaison -iendo s'écrit -yendo : leer donne leyendo. Il en va de même pour oír (oyendo) et ir (yendo)."
+  - id: q6
+    prompt: "Quel est le gérondif du verbe « dormir » ?"
+    choices:
+      - text: "Dormiendo"
+      - text: "Durmiendo"
+        correct: true
+      - text: "Dormendo"
+      - text: "Durmindo"
+    hint: "La voyelle du radical change : o devient u."
+    explanation: "Les verbes en -ir qui changent de voyelle au radical la changent aussi au gérondif : dormir donne durmiendo."
+  - id: q7
+    prompt: "Quel est le gérondif du verbe « pedir » ?"
+    choices:
+      - text: "Pediendo"
+      - text: "Pidendo"
+      - text: "Pedindo"
+      - text: "Pidiendo"
+        correct: true
+    hint: "La voyelle e du radical devient i."
+    explanation: "Pedir est un verbe en -ir qui change e en i au radical : pedir donne pidiendo. Decir suit la même règle : diciendo."
+  - id: q8
+    prompt: "Quelle phrase veut dire « Nous sommes en train d'étudier » ?"
+    choices:
+      - text: "Estamos estudiado"
+      - text: "Somos estudiando"
+      - text: "Estamos estudiando"
+        correct: true
+      - text: "Estudiamos estudiando"
+    hint: "Conjugue estar à la première personne du pluriel, puis ajoute le gérondif."
+    explanation: "Estar se conjugue estamos pour « nous », puis on ajoute estudiando : estamos estudiando."
+  - id: q9
+    prompt: "Quelles deux phrases sont correctes pour « Je suis en train de le lire » ?"
+    choices:
+      - text: "Lo estoy leyendo"
+        correct: true
+      - text: "Estoy leyendo lo"
+      - text: "Estoy leyéndolo"
+        correct: true
+      - text: "Estoy lo leyendo"
+    hint: "Le pronom se place avant le verbe conjugué, ou bien collé au gérondif."
+    explanation: "« Lo estoy leyendo » place le pronom avant estar. « Estoy leyéndolo » le colle au gérondif, avec un accent écrit sur la voyelle accentuée."
+  - id: q10
+    prompt: "Que signifie « Sigue lloviendo » ?"
+    choices:
+      - text: "Il va pleuvoir"
+      - text: "Il pleut encore"
+        correct: true
+      - text: "Il a plu"
+      - text: "Il pleuvait hier"
+    hint: "Seguir + gérondif exprime une action qui continue."
+    explanation: "Seguir suivi du gérondif indique qu'une action continue : sigue lloviendo veut dire « il continue de pleuvoir »."
+  - id: q11
+    prompt: "Quel est le gérondif du verbe « venir » ?"
+    choices:
+      - text: "Viniendo"
+        correct: true
+      - text: "Veniendo"
+      - text: "Venendo"
+      - text: "Vinendo"
+    hint: "C'est un verbe en -ir dont la voyelle e du radical devient i."
+    explanation: "Venir change e en i au radical et prend -iendo : viniendo."
+  - id: q12
+    prompt: "Quelle phrase veut dire « Il y a deux heures que j'attends » avec un gérondif ?"
+    choices:
+      - text: "Estoy esperado dos horas"
+      - text: "Llevo dos horas esperando"
+        correct: true
+      - text: "Tengo dos horas esperando"
+      - text: "Soy dos horas esperando"
+    hint: "Le verbe llevar + durée + gérondif exprime depuis combien de temps une action dure."
+    explanation: "Llevar suivi d'une durée et d'un gérondif indique depuis combien de temps l'action dure : llevo dos horas esperando."
