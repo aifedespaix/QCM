@@ -6,7 +6,7 @@ import { fetchSitemapEntries } from '../lib/server/catalog.ts'
 export const prerender = false
 
 // Les adresses finissent par « / » : c'est la forme canonique servie par nginx.
-// /admin, /agent, /offline.html et les recherches libres sont exclus.
+// /admin, /agent, /moi, /offline.html et les recherches libres sont exclus.
 const PAGES = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   { path: '/bibliotheque/', priority: '0.9', changefreq: 'daily' },

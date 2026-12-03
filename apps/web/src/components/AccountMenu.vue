@@ -1,52 +1,33 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useQcmSound, useQcmTheme } from '@qcm/ui'
+import { LEVEL_LABELS } from '@qcm/core'
 import { countQcmsByStatus, useAuth } from '../lib/pb.ts'
+import { useStudentLevel } from '../lib/studentLevel.ts'
+import MoiSections from './MoiSections.vue'
 
 /**
- * Menu « Moi » : compte, réglages (sons, thème) et liens pour les profs et les parents (créer, agent IA).
- * Le même contenu sert à l'onglet de la barre du bas (téléphone) et au bouton du bandeau (ordinateur) ;
- * seule la position du panneau change.
+ * Accès à « Moi ». Dans la barre du bas (téléphone) : un onglet qui mène à la page /moi.
+ * Dans le bandeau (ordinateur) : un bouton qui ouvre le même contenu dans un menu déroulant.
  */
-const props = defineProps<{ placement: 'tabbar' | 'header' }>()
+defineProps<{ placement: 'tabbar' | 'header' }>()
 
-const { user, loginWithGoogle, logout } = useAuth()
-const { muted, toggleMute } = useQcmSound()
-const { theme, toggleTheme } = useQcmTheme()
+const { user } = useAuth()
+const { level } = useStudentLevel()
 
 const open = ref(false)
-const error = ref('')
 const pendingCount = ref(0)
 const path = window.location.pathname
-const onAdminPage = path.startsWith('/admin')
-const onAgentPage = path.startsWith('/agent')
-const onEditorPage = path.startsWith('/editeur')
 /** Pages rangées sous « Moi » : l'onglet s'allume quand on y est. */
-const inMenuPages = onAdminPage || onAgentPage || onEditorPage
+const inMoi = ['/moi', '/admin', '/agent', '/editeur'].some((prefix) => path.startsWith(prefix))
 
 const initial = computed(() => (user.value?.name?.trim()[0] ?? '?').toLocaleUpperCase('fr'))
 const firstName = computed(() => user.value?.name?.trim().split(/\s+/)[0] || 'Moi')
-const panelId = `moi-panel-${props.placement}`
-
-function login(): void {
-  error.value = ''
-  // Appel direct dans le clic : la fenêtre Google n'est pas bloquée.
-  loginWithGoogle()
-    .then(() => (open.value = false))
-    .catch(() => {
-      error.value = 'La connexion n\'a pas abouti.'
-    })
-}
-
-function signOut(): void {
-  logout()
-  open.value = false
-}
 
 function onKeydown(event: KeyboardEvent): void {
   if (event.key === 'Escape') open.value = false
 }
 
+// Pastille « QCM à valider » sur l'onglet, pour les modérateurs.
 watch(
   () => user.value?.admin === true,
   (admin) => {
@@ -65,39 +46,30 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
-  <div :class="placement === 'header' ? 'relative' : 'contents'">
-    <!-- Onglet de la barre du bas -->
-    <button
-      v-if="placement === 'tabbar'"
-      type="button"
-      class="site-tab"
-      :class="{ 'site-tab-on': inMenuPages && !open }"
-      :aria-expanded="open"
-      :aria-controls="panelId"
-      @click="open = !open"
-    >
-      <span class="site-tab-icon relative">
-        <span v-if="user" class="flex size-6 items-center justify-center rounded-full border-2 border-current text-xs leading-none font-extrabold" aria-hidden="true">{{ initial }}</span>
-        <svg v-else viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="8.5" r="3.6" />
-          <path d="M5 20c.8-3.6 3.5-5.4 7-5.4s6.2 1.8 7 5.4" />
-        </svg>
-        <span v-if="pendingCount > 0" class="site-tab-badge" :aria-label="`${pendingCount} QCM à valider`">{{ pendingCount }}</span>
-      </span>
-      Moi
-    </button>
+  <!-- Onglet de la barre du bas -->
+  <a v-if="placement === 'tabbar'" href="/moi" class="site-tab" :aria-current="inMoi ? 'page' : undefined">
+    <span class="site-tab-icon relative">
+      <span v-if="user" class="flex size-6 items-center justify-center rounded-full border-2 border-current text-xs leading-none font-extrabold" aria-hidden="true">{{ initial }}</span>
+      <svg v-else viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8.5" r="3.6" />
+        <path d="M5 20c.8-3.6 3.5-5.4 7-5.4s6.2 1.8 7 5.4" />
+      </svg>
+      <span v-if="pendingCount > 0" class="site-tab-badge" :aria-label="`${pendingCount} QCM à valider`">{{ pendingCount }}</span>
+    </span>
+    Moi
+  </a>
 
-    <!-- Bouton du bandeau -->
+  <!-- Bouton et menu du bandeau -->
+  <div v-else class="relative">
     <button
-      v-else
       type="button"
       class="site-nav-link whitespace-nowrap"
-      :aria-current="inMenuPages ? 'page' : undefined"
+      :aria-current="inMoi ? 'page' : undefined"
       :aria-expanded="open"
-      :aria-controls="panelId"
+      aria-controls="moi-menu"
       @click="open = !open"
     >
-      <span class="relative flex size-8 flex-none items-center justify-center rounded-full border-2 border-line bg-selected text-sm font-extrabold" aria-hidden="true">
+      <span class="flex size-8 flex-none items-center justify-center rounded-full border-2 border-line bg-selected text-sm font-extrabold" aria-hidden="true">
         <template v-if="user">{{ initial }}</template>
         <svg v-else viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="8.5" r="3.6" />
@@ -110,63 +82,17 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
     </button>
 
     <template v-if="open">
-      <!-- Un appui à côté referme le panneau. -->
+      <!-- Un clic à côté referme le menu. -->
       <div class="fixed inset-0 z-40" aria-hidden="true" @click="open = false" />
-      <div
-        :id="panelId"
-        class="qcm-card qcm-enter flex flex-col gap-4 p-4"
-        :class="placement === 'tabbar' ? 'site-tab-panel' : 'absolute top-full right-0 z-50 mt-2 w-80'"
-        role="dialog"
-        aria-label="Moi"
-      >
-        <!-- Compte -->
-        <div v-if="user" class="flex items-center gap-3">
-          <span class="flex size-11 flex-none items-center justify-center rounded-full border-2 border-line bg-selected text-lg font-extrabold" aria-hidden="true">{{ initial }}</span>
-          <span class="flex min-w-0 flex-col">
-            <span class="truncate text-lg font-extrabold">{{ user.name || 'Mon compte' }}</span>
-            <span class="text-sm font-semibold text-ink-soft">Connecté avec Google</span>
+      <div id="moi-menu" class="qcm-card qcm-enter absolute top-full right-0 z-50 mt-2 flex w-80 flex-col gap-4 p-4" role="dialog" aria-label="Moi">
+        <a href="/moi" class="site-menu-link rounded-2xl border-2 border-line bg-surface px-3">
+          <span class="flex items-center gap-3">
+            <span class="flex h-9 min-w-9 items-center justify-center rounded-xl border-2 border-line bg-primary px-1.5 text-sm font-extrabold" aria-hidden="true">{{ level ? LEVEL_LABELS[level] : '?' }}</span>
+            {{ level ? 'Mon niveau' : 'Choisir mon niveau' }}
           </span>
-        </div>
-        <div v-else class="flex flex-col gap-2 rounded-2xl bg-sunken p-3">
-          <p class="font-extrabold">Pas besoin de compte pour réviser</p>
-          <p class="text-sm text-ink-soft">Tes révisions restent sur cet appareil. Un compte sert à noter, commenter et proposer un QCM.</p>
-          <button type="button" class="qcm-block qcm-block-quiet qcm-block-sm w-full" @click="login">Se connecter avec Google</button>
-          <p v-if="error" role="alert" class="text-sm font-semibold text-retry-ink">{{ error }}</p>
-        </div>
-
-        <!-- Réglages -->
-        <div class="flex flex-col gap-2">
-          <p class="site-menu-label">Réglages</p>
-          <button type="button" class="qcm-block qcm-block-quiet qcm-block-sm w-full justify-between" :aria-pressed="!muted" @click="toggleMute">
-            Sons
-            <span class="qcm-chip" :class="muted ? '' : 'bg-correct text-correct-ink'">{{ muted ? 'Coupés' : 'Activés' }}</span>
-          </button>
-          <button type="button" class="qcm-block qcm-block-quiet qcm-block-sm w-full justify-between" :aria-pressed="theme === 'dark'" @click="toggleTheme">
-            Thème
-            <span class="qcm-chip">{{ theme === 'dark' ? 'Sombre' : 'Clair' }}</span>
-          </button>
-        </div>
-
-        <!-- Profs, parents, modération : présents mais discrets. -->
-        <nav class="flex flex-col" aria-label="Pour les profs et les parents">
-          <p class="site-menu-label mb-1">Pour les profs et les parents</p>
-          <a v-if="user?.admin" href="/admin" class="site-menu-link" :aria-current="onAdminPage ? 'page' : undefined">
-            Modération
-            <span v-if="pendingCount > 0" class="qcm-chip bg-retry text-retry-ink">{{ pendingCount }} à valider</span>
-            <span v-else aria-hidden="true">→</span>
-          </a>
-          <a href="/editeur" class="site-menu-link" :aria-current="onEditorPage ? 'page' : undefined">
-            Créer un QCM
-            <span aria-hidden="true">→</span>
-          </a>
-          <a href="/agent" class="site-menu-link" :aria-current="onAgentPage ? 'page' : undefined">
-            Agent IA
-            <span v-if="!user" class="text-sm font-semibold whitespace-nowrap text-ink-soft">compte requis</span>
-            <span v-else aria-hidden="true">→</span>
-          </a>
-        </nav>
-
-        <button v-if="user" type="button" class="qcm-text-button self-center" @click="signOut">Se déconnecter</button>
+          <span aria-hidden="true">→</span>
+        </a>
+        <MoiSections @done="open = false" />
       </div>
     </template>
   </div>

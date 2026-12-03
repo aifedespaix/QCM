@@ -1,0 +1,14 @@
+---
+import MoiPage from '../components/MoiPage.vue'
+import Base from '../layouts/Base.astro'
+import PageSkeleton from '../components/PageSkeleton.astro'
+---
+
+<Base noindex title="Moi" description="Ton niveau, tes réglages et ton compte.">
+  <header class="mx-auto mb-6 w-full max-w-xl">
+    <h1 class="text-3xl font-extrabold sm:text-4xl">Moi</h1>
+  </header>
+  <MoiPage client:only="vue">
+    <PageSkeleton slot="fallback" label="Chargement…" />
+  </MoiPage>
+</Base>

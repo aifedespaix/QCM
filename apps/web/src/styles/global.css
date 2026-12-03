@@ -149,15 +149,9 @@ html:not([data-standalone]) .app-only {
   }
 
   /* Onglet de la page en cours : une pastille claire, seule couleur de la barre. */
-  .site-tab[aria-current="page"],
-  .site-tab-on {
+  .site-tab[aria-current="page"] {
     background-color: var(--qcm-primary);
     color: var(--qcm-ink);
-  }
-
-  /* Menu « Moi » ouvert : simple voile, pour ne pas allumer deux onglets à la fois. */
-  .site-tab[aria-expanded="true"] {
-    background-color: color-mix(in srgb, var(--qcm-bg) 18%, transparent);
   }
 
   /* Pastille du nombre de QCM à valider (modération), sur l'icône de « Moi ». */
@@ -185,19 +179,6 @@ html:not([data-standalone]) .app-only {
       transition: none;
       transform: none;
     }
-  }
-
-  /* Panneau « Moi », posé juste au-dessus de la barre. */
-  .site-tab-panel {
-    position: fixed;
-    right: max(0.75rem, calc(50vw - 15rem));
-    bottom: calc(var(--site-tabbar) + 0.5rem);
-    z-index: 50;
-    width: min(22rem, calc(100vw - 1.5rem));
-    /* La barre est en couleurs inversées : le panneau reprend celles de la page. */
-    color: var(--qcm-ink);
-    max-height: calc(100dvh - var(--site-tabbar) - var(--site-header) - 1.5rem);
-    overflow-y: auto;
   }
 
   /* Titre de rubrique et lien du menu « Moi ». */
