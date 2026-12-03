@@ -1,0 +1,109 @@
+version: 1
+meta:
+  title: "American Schools on Screen : adjectifs"
+  subject: anglais
+  level: 3e
+  chapter: "American Schools on Screen"
+  language: fr
+  description: "Dix questions pour revoir les adjectifs qui décrivent un caractère : sens en français, synonymes et adjectifs positifs ou négatifs."
+questions:
+  - id: q1
+    prompt: "Que signifie l'adjectif « awkward » ?"
+    choices:
+      - text: "Fougueux"
+      - text: "Narquois"
+      - text: "Bizarre et gênant"
+        correct: true
+      - text: "Très froid"
+    hint: "Pense à une situation où tu te sens mal à l'aise."
+    explanation: "« Awkward » veut dire bizarre et gênant. Sam peut être awkward à cause de son autisme."
+  - id: q2
+    prompt: "Quelle est la traduction de « eccentric » ?"
+    choices:
+      - text: "Excentrique"
+        correct: true
+      - text: "Égoïste"
+      - text: "Énergique"
+      - text: "Excessif"
+    hint: "Le mot français ressemble beaucoup au mot anglais."
+    explanation: "« Eccentric » se traduit par excentrique. C'est un des adjectifs qui décrivent Sam."
+  - id: q3
+    prompt: "Que signifie l'adjectif « feisty » ?"
+    choices:
+      - text: "Craintif"
+      - text: "Fatigué"
+      - text: "Fidèle"
+      - text: "Fougueux"
+        correct: true
+    hint: "Casey est une jeune fille pleine de caractère."
+    explanation: "« Feisty » veut dire fougueux ou fougueuse. Le texte décrit Casey avec cet adjectif."
+  - id: q4
+    prompt: "Quelle est la traduction de « snarky » ?"
+    choices:
+      - text: "Gentil"
+      - text: "Narquois"
+        correct: true
+      - text: "Timide"
+      - text: "Maladroit"
+    hint: "Casey fait des commentaires moqueurs à sa mère."
+    explanation: "« Snarky » veut dire narquois. Casey a toujours des commentaires snarky."
+  - id: q5
+    prompt: "Que signifie « an overbearing mother » ?"
+    choices:
+      - text: "Une mère absente"
+      - text: "Une mère généreuse"
+      - text: "Une mère étouffante"
+        correct: true
+      - text: "Une mère fatiguée"
+    hint: "Elsa protège beaucoup ses enfants, parfois trop."
+    explanation: "« An overbearing mother » est une mère étouffante. Elsa protège ses enfants avec beaucoup d'intensité."
+  - id: q6
+    prompt: "Quelle est la traduction de « strong-willed » ?"
+    choices:
+      - text: "Déterminé"
+        correct: true
+      - text: "Costaud"
+      - text: "Faible"
+      - text: "Timide"
+    hint: "Ce mot décrit quelqu'un qui sait ce qu'il veut."
+    explanation: "« Strong-willed » veut dire déterminé ou déterminée. Casey est décrite ainsi."
+  - id: q7
+    prompt: "Que signifie « empathetic » ?"
+    choices:
+      - text: "Sympathique"
+      - text: "Enthousiaste"
+      - text: "Qui fait preuve d'empathie"
+        correct: true
+      - text: "Pathétique"
+    hint: "Cet adjectif parle de comprendre les émotions des autres."
+    explanation: "« Empathetic » veut dire qui fait preuve d'empathie. Ce n'est pas la même chose que sympathique."
+  - id: q8
+    prompt: "Quel adjectif a le même sens que « smart » ?"
+    choices:
+      - text: "awkward"
+      - text: "snarky"
+      - text: "cold"
+      - text: "clever"
+        correct: true
+    hint: "Le texte donne deux autres mots pour dire intelligent."
+    explanation: "« Smart », « clever » et « intelligent » veulent tous dire intelligent."
+  - id: q9
+    prompt: "Quel adjectif a un sens négatif ?"
+    choices:
+      - text: "brave"
+      - text: "snarky"
+        correct: true
+      - text: "kind"
+      - text: "caring"
+    hint: "Cherche l'adjectif qui décrit une mauvaise attitude."
+    explanation: "« Snarky » décrit des commentaires moqueurs, donc un défaut. « Brave », « kind » et « caring » sont des qualités."
+  - id: q10
+    prompt: "Dans « cold as chilly ice », quel est le sens de cette expression ?"
+    choices:
+      - text: "Très drôle"
+      - text: "Très timide"
+      - text: "Très calme"
+      - text: "Très froid"
+        correct: true
+    hint: "Pense à la température de la glace."
+    explanation: "« Cold as chilly ice » veut dire extrêmement froid. Sam paraît parfois froid, car il a du mal à montrer ses émotions."
