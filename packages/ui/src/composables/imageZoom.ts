@@ -93,34 +93,6 @@ export function toggleZoom(state: ZoomState, anchor: Point, view: Size, content:
   return zoomAt(state, DOUBLE_TAP_SCALE, anchor, view, content)
 }
 
-/** Appui prolongé (ms) qui fait passer, en mode zoom, du déplacement au tracé. */
-export const LONG_PRESS_MS = 350
-/** Largeur (px) de la bande, au bord de la zone visible, où le tracé fait défiler l'image. */
-export const EDGE_ZONE = 56
-/** Vitesse maximale du défilement au bord (px par image affichée). */
-export const EDGE_MAX_SPEED = 14
-
-/** Point de l'écran (repère centré) → point de l'image, indépendant du zoom et du décalage. */
-export function toContentPoint(point: Point, state: ZoomState): Point {
-  return { x: (point.x - state.x) / state.scale, y: (point.y - state.y) / state.scale }
-}
-
-/**
- * Défilement voulu quand le doigt (ou la souris) trace tout près d'un bord : plus on s'approche du
- * bord, plus l'image défile vite, dans le sens qui révèle ce qu'il y a derrière. Hors des bandes de
- * bord, la vitesse est nulle. Le résultat est un décalage à AJOUTER à `(x, y)` à chaque image.
- */
-export function edgeVelocity(point: Point, view: Size, zone = EDGE_ZONE, max = EDGE_MAX_SPEED): Point {
-  const axis = (value: number, half: number): number => {
-    if (half <= 0) return 0
-    const depth = Math.min(zone, half) // sur un écran minuscule, les deux bandes ne se chevauchent pas
-    if (value < -half + depth) return max * Math.min(1, (-half + depth - value) / depth)
-    if (value > half - depth) return -max * Math.min(1, (value - (half - depth)) / depth)
-    return 0
-  }
-  return { x: axis(point.x, view.width / 2) + 0, y: axis(point.y, view.height / 2) + 0 }
-}
-
 /** Distance entre deux doigts. */
 export function distance(a: Point, b: Point): number {
   return Math.hypot(a.x - b.x, a.y - b.y)
