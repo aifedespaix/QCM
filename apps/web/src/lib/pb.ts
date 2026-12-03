@@ -72,6 +72,11 @@ export interface CommentRecord extends RecordModel {
 const currentUser = ref<UserRecord | null>((pb.authStore.record as UserRecord | null) ?? null)
 pb.authStore.onChange(() => {
   currentUser.value = (pb.authStore.record as UserRecord | null) ?? null
+  // Repère lu par le CSS pour réserver la place des éléments du compte (voir Base.astro).
+  if (typeof document !== 'undefined') {
+    if (currentUser.value) document.documentElement.dataset.auth = ''
+    else delete document.documentElement.dataset.auth
+  }
 })
 
 /**

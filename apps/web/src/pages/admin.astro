@@ -1,8 +1,11 @@
 ---
 import AdminModeration from '../components/AdminModeration.vue'
 import Base from '../layouts/Base.astro'
+import PageSkeleton from '../components/PageSkeleton.astro'
 ---
 
 <Base noindex title="Modération" description="Validation des QCM proposés à la bibliothèque.">
-  <AdminModeration client:only="vue" />
+  <AdminModeration client:only="vue">
+    <PageSkeleton slot="fallback" label="Chargement de la modération…" />
+  </AdminModeration>
 </Base>

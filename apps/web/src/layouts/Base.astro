@@ -139,6 +139,11 @@ const inLibrary = path.startsWith('/bibliotheque') || path.startsWith('/qcm')
         const dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
         document.documentElement.dataset.theme = dark ? 'dark' : 'light'
       } catch {}
+      // Compte enregistré sur cet appareil : les pages réservent d'avance la place des éléments du
+      // compte (affichés après le chargement du code), pour que rien ne saute sous les yeux.
+      try {
+        if (localStorage.getItem('pocketbase_auth')) document.documentElement.dataset.auth = ''
+      } catch {}
     </script>
     <script is:inline>
       // App installée (écran d'accueil / fenêtre autonome) : l'accueil devient un tableau de bord.
@@ -223,7 +228,14 @@ const inLibrary = path.startsWith('/bibliotheque') || path.startsWith('/qcm')
           </nav>
         </div>
         <div class="hidden lg:block">
-          <HeaderControls client:only="vue" />
+          <HeaderControls client:only="vue">
+            <!-- Même encombrement que les boutons, le temps que le code arrive : le bandeau ne bouge pas. -->
+            <div slot="fallback" class="flex items-center gap-2" aria-hidden="true">
+              <span class="qcm-skeleton h-12 w-36 rounded-xl"></span>
+              <span class="qcm-skeleton size-12 rounded-full"></span>
+              <span class="qcm-skeleton size-12 rounded-full"></span>
+            </div>
+          </HeaderControls>
         </div>
       </div>
     </header>

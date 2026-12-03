@@ -6,6 +6,7 @@ import { deleteQcm, downloadQcm, fetchQcmArchive, getQcm, listQcms, qcmThumbnail
 import { questionCountLabel } from '../lib/subjects.ts'
 import { libraryHref } from '../lib/libraryQuery.ts'
 import { qcmPath } from '../lib/qcmUrl.ts'
+import { useSlowFlag } from '../lib/loading.ts'
 import ConfirmDialog from './ConfirmDialog.vue'
 import QcmReviews from './QcmReviews.vue'
 import UiIcon, { type IconName } from './UiIcon.vue'
@@ -69,7 +70,10 @@ function playSuggestion(id: string): void {
   const title = suggestions.value.find((item) => item.key === id)?.title
   window.location.href = qcmPath({ id, title }, { play: true })
 }
-const state = ref<'loading' | 'ready' | 'missing'>(props.initial ? 'ready' : 'loading')
+/** `error` : le serveur ne répond pas (rien ne dit que le QCM n'existe pas) ; `missing` : il a répondu « introuvable ». */
+const state = ref<'loading' | 'ready' | 'missing' | 'error'>(props.initial ? 'ready' : 'loading')
+const retrying = ref(false)
+const slow = useSlowFlag(computed(() => state.value === 'loading' || retrying.value))
 const record = shallowRef<QcmRecord | null>(props.initial ?? null)
 const archive = shallowRef<QcmArchive | null>(null)
 const playing = ref(false)
@@ -222,21 +226,57 @@ async function removeQcm(): Promise<void> {
   }
 }
 
+const AUTO_RETRY_DELAYS_MS = [2000, 5000, 10000]
+let autoRetryTimer: ReturnType<typeof setTimeout> | undefined
+let autoRetries = 0
+
+/** QCM absent du HTML (en attente, masqué, ou serveur de rendu sans réponse) : chargé ici. */
+async function loadRecord(): Promise<boolean> {
+  clearTimeout(autoRetryTimer)
+  if (state.value === 'error') retrying.value = true
+  try {
+    record.value = await getQcm(props.id)
+    document.title = `${record.value.title} · QCM`
+    state.value = 'ready'
+    return true
+  } catch (error) {
+    const status = (error as { status?: number } | null)?.status ?? 0
+    // 404 (inconnu ou non visible avec ce compte) et 400 (identifiant invalide) : vraiment introuvable.
+    if (status === 404 || status === 400 || status === 403) state.value = 'missing'
+    else {
+      state.value = 'error'
+      const delay = AUTO_RETRY_DELAYS_MS[autoRetries++]
+      if (delay !== undefined) autoRetryTimer = setTimeout(() => void loadRecord().then((ok) => ok && afterReady()), delay)
+    }
+    return false
+  } finally {
+    retrying.value = false
+  }
+}
+
+function retryRecord(): void {
+  autoRetries = 0
+  void loadRecord().then((ok) => ok && afterReady())
+}
+
+function onOnline(): void {
+  if (state.value === 'error') retryRecord()
+}
+
 onMounted(async () => {
+  window.addEventListener('online', onOnline)
   if (!record.value) {
     if (!props.id) {
       state.value = 'missing'
       return
     }
-    try {
-      record.value = await getQcm(props.id)
-      document.title = `${record.value.title} · QCM`
-      state.value = 'ready'
-    } catch {
-      state.value = 'missing'
-      return
-    }
+    if (!(await loadRecord())) return
   }
+  afterReady()
+})
+
+/** Fiche affichée : lecture directe (`?jouer=1`) ou panneau d'avis demandé par l'adresse. */
+function afterReady(): void {
   // `…?jouer=1` (lien « Relancer » du suivi, propositions de fin) démarre le lecteur tout de suite.
   if (new URLSearchParams(window.location.search).has('jouer')) void play()
   else {
@@ -253,28 +293,50 @@ onMounted(async () => {
     }
   }
   window.addEventListener('popstate', onPopState)
-})
+}
 
 onBeforeUnmount(() => {
   window.removeEventListener('popstate', onPopState)
+  window.removeEventListener('online', onOnline)
+  clearTimeout(autoRetryTimer)
   clearTimeout(toastTimer)
   for (const url of mediaUrls.values()) URL.revokeObjectURL(url)
 })
 </script>
 
 <template>
-  <div v-if="state === 'loading'" role="status" aria-label="Chargement du QCM" class="mx-auto grid max-w-6xl gap-5 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-6">
-    <div class="qcm-panel flex flex-col gap-4 p-7">
-      <div class="qcm-skeleton h-6 w-1/3" />
-      <div class="qcm-skeleton h-10 w-3/4" />
-      <div class="qcm-skeleton h-5 w-1/2" />
-      <div class="qcm-skeleton h-20 w-full" />
-    </div>
-    <div class="qcm-panel flex flex-col gap-3 p-5">
-      <div class="qcm-skeleton h-16 w-full" />
-      <div class="qcm-skeleton h-16 w-full" />
+  <!-- Squelette : même gabarit que la fiche (fil d'Ariane, carte), rien ne bouge quand elle arrive. -->
+  <div v-if="state === 'loading'" class="mx-auto flex max-w-4xl flex-col gap-4">
+    <p class="flex min-h-10 items-center text-sm font-bold text-ink-soft" role="status" aria-live="polite">
+      <span v-if="slow">Le chargement prend plus de temps que d'habitude…</span>
+      <template v-else>
+        <span class="qcm-skeleton inline-block h-5 w-40" aria-hidden="true" />
+        <span class="sr-only">Chargement du QCM…</span>
+      </template>
+    </p>
+    <div class="qcm-panel overflow-hidden" aria-hidden="true">
+      <div class="qcm-skeleton h-[2.6rem] rounded-none" />
+      <div class="flex flex-col gap-3 p-5 sm:p-7">
+        <div class="qcm-skeleton h-9 w-3/4 sm:h-11" />
+        <div class="qcm-skeleton h-5 w-1/2" />
+        <div class="qcm-skeleton h-6 w-40" />
+        <div class="flex gap-2"><div class="qcm-skeleton h-11 w-24 rounded-full" /><div class="qcm-skeleton h-11 w-32 rounded-full" /></div>
+        <div class="qcm-skeleton h-16 w-full max-w-prose" />
+        <div class="mt-1 flex gap-2.5"><div class="qcm-skeleton h-14 flex-1 sm:w-56 sm:flex-none" /><div class="qcm-skeleton h-14 w-36" /></div>
+        <div class="qcm-skeleton mt-3 h-7 w-2/3" />
+      </div>
     </div>
   </div>
+
+  <section v-else-if="state === 'error'" role="alert" class="qcm-panel mx-auto flex max-w-2xl flex-col items-center gap-4 p-10 text-center">
+    <span class="qcm-tile bg-retry text-retry-ink"><UiIcon name="info" :size="26" /></span>
+    <h1 class="text-2xl font-extrabold sm:text-3xl">Ce QCM ne se charge pas pour le moment.</h1>
+    <p class="text-lg text-ink-soft">{{ retrying ? 'Nouvel essai en cours…' : 'La connexion semble lente ou coupée. Un nouvel essai est fait tout seul, ou tu peux réessayer.' }}</p>
+    <div class="flex flex-wrap justify-center gap-3">
+      <button type="button" class="qcm-block qcm-block-primary" :disabled="retrying" @click="retryRecord">{{ retrying ? 'Chargement…' : 'Réessayer' }}</button>
+      <a href="/bibliotheque" class="qcm-block qcm-block-quiet no-underline">Bibliothèque</a>
+    </div>
+  </section>
 
   <section v-else-if="state === 'missing' || !record" class="qcm-panel mx-auto flex max-w-2xl flex-col items-center gap-4 p-10 text-center">
     <span class="qcm-tile bg-retry text-retry-ink"><UiIcon name="info" :size="26" /></span>
@@ -299,45 +361,6 @@ onBeforeUnmount(() => {
         <span aria-hidden="true">/</span>
         <a :href="libraryHref({ subject: record.subject })" class="qcm-text-button min-h-10 truncate px-2">{{ SUBJECT_LABELS[record.subject] }}</a>
       </nav>
-
-      <!-- Gestion : une barre compacte, visible uniquement par l'auteur et la modération -->
-      <section
-        v-if="isOwner || isAdmin"
-        class="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border-2 border-dashed border-ink-soft bg-surface p-3 sm:pl-4"
-        aria-labelledby="manage-title"
-      >
-        <h2 id="manage-title" class="sr-only">{{ isOwner ? 'Gérer mon QCM' : 'Modération' }}</h2>
-        <span class="qcm-chip" :class="STATUS[record.status].tone">
-          <UiIcon :name="STATUS[record.status].icon" :size="16" :stroke="2.6" />
-          {{ STATUS[record.status].label }}
-        </span>
-        <p class="min-w-0 flex-1 basis-48 text-sm text-ink-soft">
-          <template v-if="record.status === 'pending'">Pas encore visible dans la bibliothèque.</template>
-          <template v-else-if="record.status === 'hidden'">Masqué de la bibliothèque.</template>
-          <template v-else-if="isOwner && !isAdmin">Après une modification, il est relu avant de redevenir public.</template>
-          <a v-else-if="isAdmin" href="/admin" class="font-bold text-ink underline">File de modération</a>
-        </p>
-        <div class="flex flex-wrap items-center gap-2">
-          <a v-if="isOwner" :href="`/editeur?id=${record.id}`" class="qcm-block qcm-block-primary qcm-block-sm qcm-block-xs no-underline">
-            <UiIcon name="pencil" :size="18" />
-            Modifier
-          </a>
-          <template v-if="isAdmin">
-            <button v-if="record.status !== 'published'" type="button" class="qcm-block qcm-block-sm qcm-block-xs bg-correct text-correct-ink" :disabled="manageBusy" @click="moderate('published')">
-              <UiIcon name="check" :size="18" :stroke="3" />
-              Publier
-            </button>
-            <button v-if="record.status !== 'hidden'" type="button" class="qcm-block qcm-block-quiet qcm-block-sm qcm-block-xs" :disabled="manageBusy" @click="moderate('hidden')">
-              <UiIcon name="eye-off" :size="18" />
-              Masquer
-            </button>
-          </template>
-          <button type="button" class="qcm-icon-button qcm-icon-button-sm bg-retry text-retry-ink" :disabled="manageBusy" aria-label="Supprimer ce QCM" title="Supprimer" @click="((deleteError = ''), (confirmingDelete = true))">
-            <UiIcon name="trash" :size="18" />
-          </button>
-        </div>
-        <p v-if="manageError" role="alert" class="qcm-note qcm-note-retry basis-full">{{ manageError }}</p>
-      </section>
 
       <!-- Présentation et actions : tout l'essentiel tient dans le premier écran -->
       <article class="qcm-panel overflow-hidden" :class="SUBJECT_HUES[record.subject]" aria-labelledby="qcm-title">
@@ -430,6 +453,45 @@ onBeforeUnmount(() => {
         </div>
       </article>
 
+      <!-- Gestion : une barre compacte, visible uniquement par l'auteur et la modération. Sous la carte :
+           elle n'apparaît qu'une fois le compte connu, sans décaler la présentation du QCM. -->
+      <section
+        v-if="isOwner || isAdmin"
+        class="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border-2 border-dashed border-ink-soft bg-surface p-3 sm:pl-4"
+        aria-labelledby="manage-title"
+      >
+        <h2 id="manage-title" class="sr-only">{{ isOwner ? 'Gérer mon QCM' : 'Modération' }}</h2>
+        <span class="qcm-chip" :class="STATUS[record.status].tone">
+          <UiIcon :name="STATUS[record.status].icon" :size="16" :stroke="2.6" />
+          {{ STATUS[record.status].label }}
+        </span>
+        <p class="min-w-0 flex-1 basis-48 text-sm text-ink-soft">
+          <template v-if="record.status === 'pending'">Pas encore visible dans la bibliothèque.</template>
+          <template v-else-if="record.status === 'hidden'">Masqué de la bibliothèque.</template>
+          <template v-else-if="isOwner && !isAdmin">Après une modification, il est relu avant de redevenir public.</template>
+          <a v-else-if="isAdmin" href="/admin" class="font-bold text-ink underline">File de modération</a>
+        </p>
+        <div class="flex flex-wrap items-center gap-2">
+          <a v-if="isOwner" :href="`/editeur?id=${record.id}`" class="qcm-block qcm-block-primary qcm-block-sm qcm-block-xs no-underline">
+            <UiIcon name="pencil" :size="18" />
+            Modifier
+          </a>
+          <template v-if="isAdmin">
+            <button v-if="record.status !== 'published'" type="button" class="qcm-block qcm-block-sm qcm-block-xs bg-correct text-correct-ink" :disabled="manageBusy" @click="moderate('published')">
+              <UiIcon name="check" :size="18" :stroke="3" />
+              Publier
+            </button>
+            <button v-if="record.status !== 'hidden'" type="button" class="qcm-block qcm-block-quiet qcm-block-sm qcm-block-xs" :disabled="manageBusy" @click="moderate('hidden')">
+              <UiIcon name="eye-off" :size="18" />
+              Masquer
+            </button>
+          </template>
+          <button type="button" class="qcm-icon-button qcm-icon-button-sm bg-retry text-retry-ink" :disabled="manageBusy" aria-label="Supprimer ce QCM" title="Supprimer" @click="((deleteError = ''), (confirmingDelete = true))">
+            <UiIcon name="trash" :size="18" />
+          </button>
+        </div>
+        <p v-if="manageError" role="alert" class="qcm-note qcm-note-retry basis-full">{{ manageError }}</p>
+      </section>
     </div>
 
     <QcmReviews :record="record" :view="reviewsView" @close="closeReviews" @rated="record = $event" @notice="showToast" @count="commentCount = $event" />

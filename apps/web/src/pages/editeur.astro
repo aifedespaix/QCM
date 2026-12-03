@@ -1,6 +1,7 @@
 ---
 import QcmEditor from '../components/QcmEditor.vue'
 import Base from '../layouts/Base.astro'
+import PageSkeleton from '../components/PageSkeleton.astro'
 ---
 
 <Base title="Créer un QCM" description="Éditeur de QCM guidé : informations, questions, import d'un texte écrit par une IA, export .qcm.">
@@ -8,5 +9,7 @@ import Base from '../layouts/Base.astro'
     <h1 class="text-3xl font-extrabold sm:text-4xl">Créer un QCM</h1>
     <p class="mt-1 text-lg text-ink-soft">Quatre étapes. Tu peux revenir en arrière à tout moment, rien n'est envoyé avant la fin.</p>
   </header>
-  <QcmEditor client:only="vue" />
+  <QcmEditor client:only="vue">
+    <PageSkeleton slot="fallback" variant="editor" label="Chargement de l'éditeur…" />
+  </QcmEditor>
 </Base>

@@ -1,0 +1,109 @@
+version: 1
+meta:
+  title: "American Schools on Screen : habitudes et who"
+  subject: anglais
+  level: 3e
+  chapter: "American Schools on Screen"
+  language: fr
+  description: "Dix questions sur les adverbes de fréquence (de never à always), leur place dans la phrase et le pronom relatif who."
+questions:
+  - id: q1
+    prompt: "Quel adverbe correspond à 100 % du temps ?"
+    choices:
+      - text: "never"
+      - text: "always"
+        correct: true
+      - text: "sometimes"
+      - text: "often"
+    hint: "Cet adverbe veut dire toujours."
+    explanation: "« Always » veut dire toujours, donc 100 % du temps."
+  - id: q2
+    prompt: "Quel adverbe correspond à 0 % du temps ?"
+    choices:
+      - text: "always"
+      - text: "usually"
+      - text: "never"
+        correct: true
+      - text: "often"
+    hint: "Cet adverbe veut dire jamais."
+    explanation: "« Never » veut dire jamais, donc 0 % du temps."
+  - id: q3
+    prompt: "Quel adverbe correspond à 50 % du temps ?"
+    choices:
+      - text: "sometimes"
+        correct: true
+      - text: "always"
+      - text: "never"
+      - text: "usually"
+    hint: "Cet adverbe veut dire parfois."
+    explanation: "« Sometimes » veut dire parfois, donc environ 50 % du temps."
+  - id: q4
+    prompt: "Quel adverbe correspond à 70 % du temps ?"
+    choices:
+      - text: "sometimes"
+      - text: "hardly ever"
+      - text: "never"
+      - text: "often"
+        correct: true
+    hint: "Cet adverbe veut dire souvent."
+    explanation: "« Often » veut dire souvent, donc environ 70 % du temps."
+  - id: q5
+    prompt: "Quel adverbe correspond à 90 % du temps ?"
+    choices:
+      - text: "often"
+      - text: "usually"
+        correct: true
+      - text: "sometimes"
+      - text: "never"
+    hint: "Cet adverbe veut dire d'habitude."
+    explanation: "« Usually » veut dire d'habitude, donc environ 90 % du temps."
+  - id: q6
+    prompt: "Quel adverbe correspond à 5 % du temps ?"
+    choices:
+      - text: "always"
+      - text: "often"
+      - text: "hardly ever"
+        correct: true
+      - text: "usually"
+    hint: "Cet adverbe veut dire presque jamais."
+    explanation: "« Hardly ever » veut dire presque jamais, donc environ 5 % du temps."
+  - id: q7
+    prompt: "Où place-t-on l'adverbe de fréquence avec le verbe « to be » ?"
+    choices:
+      - text: "Avant le verbe"
+      - text: "Au début de la phrase"
+      - text: "Après le verbe"
+        correct: true
+      - text: "À la fin de la phrase"
+    hint: "Regarde la phrase « She is always seamlessly managing the household »."
+    explanation: "Avec « to be », l'adverbe se place après le verbe : « She is always late »."
+  - id: q8
+    prompt: "Quelle phrase est bien construite ?"
+    choices:
+      - text: "Casey teases often her brother."
+      - text: "Casey teases her often brother."
+      - text: "Casey often teases her brother."
+        correct: true
+      - text: "Casey her brother often teases."
+    hint: "Avec un verbe d'action, l'adverbe se place avant le verbe."
+    explanation: "Avec un verbe autre que « to be », l'adverbe se place avant le verbe : « Casey often teases her brother »."
+  - id: q9
+    prompt: "Complète : « It's a story about a man ___ makes jokes in a factory. »"
+    choices:
+      - text: "which"
+      - text: "who"
+        correct: true
+      - text: "where"
+      - text: "what"
+    hint: "Le mot cherché parle d'une personne."
+    explanation: "On utilise « who » après un nom de personne : « a man who makes jokes »."
+  - id: q10
+    prompt: "À quoi sert « who » dans « a young girl who would like to be popular » ?"
+    choices:
+      - text: "À poser une question sur un lieu"
+      - text: "À indiquer le moment de l'action"
+      - text: "À remplacer un objet"
+      - text: "À donner une précision sur une personne"
+        correct: true
+    hint: "Regarde le nom qui se trouve juste avant « who »."
+    explanation: "« Who » relie le nom « a young girl » à une précision sur elle. Il s'utilise pour les personnes."

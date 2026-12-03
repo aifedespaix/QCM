@@ -4,6 +4,7 @@ import { LEVELS, LEVEL_LABELS, SUBJECTS, SUBJECT_LABELS, type Level, type Subjec
 import { downloadQcm, listQcms, useAuth, type QcmRecord, type QcmSort } from '../lib/pb.ts'
 import { defaultLibraryState, libraryHeading, libraryHref, SORT_LABELS, type LibraryState } from '../lib/libraryQuery.ts'
 import { qcmPath } from '../lib/qcmUrl.ts'
+import { useSlowFlag } from '../lib/loading.ts'
 import UiIcon from './UiIcon.vue'
 import LibraryFinder from './LibraryFinder.vue'
 import { QcmSubjectBand, SUBJECT_HUES } from '@qcm/ui'
@@ -46,6 +47,13 @@ const totalItems = ref(props.initial?.totalItems ?? 0)
 const state = ref<'loading' | 'ready' | 'error'>(props.initial && !start.mine ? 'ready' : 'loading')
 /** Une recherche est en cours alors que des résultats sont affichés (pas de squelette, la liste reste). */
 const refreshing = ref(false)
+/** La dernière recherche a échoué alors qu'une liste était affichée : elle reste, avec un message. */
+const refreshError = ref(false)
+/** Nouvel essai après une erreur : le message reste en place (pas d'aller-retour avec le squelette). */
+const retrying = ref(false)
+/** Chargement plus long que d'habitude : on le dit, au lieu de laisser le squelette muet. */
+const slow = useSlowFlag(computed(() => state.value === 'loading' || refreshing.value || retrying.value))
+const countLabel = computed(() => (totalItems.value === 1 ? '1 QCM' : `${totalItems.value} QCM`))
 const filtered = computed(() => !!(filters.search.trim() || filters.subject || filters.level || filters.chapter))
 let debounce: ReturnType<typeof setTimeout> | undefined
 
@@ -103,9 +111,11 @@ async function load(): Promise<void> {
   const id = ++loadId
   clearTimeout(autoRetryTimer)
   syncUrl()
-  // Des résultats sont à l'écran : ils restent visibles pendant la recherche. Sinon, squelette.
+  // Des résultats sont à l'écran : ils restent visibles pendant la recherche. Après une erreur, le
+  // message reste affiché pendant le nouvel essai. Sinon, squelette.
   // On n'affiche jamais « la bibliothèque est vide » avant une vraie réponse du serveur.
   if (state.value === 'ready') refreshing.value = true
+  else if (state.value === 'error') retrying.value = true
   else state.value = 'loading'
   try {
     const { mine: _mine, ...query } = filters
@@ -116,15 +126,26 @@ async function load(): Promise<void> {
     totalItems.value = result.totalItems
     state.value = 'ready'
     refreshing.value = false
+    retrying.value = false
+    refreshError.value = false
     autoRetries = 0
   } catch {
     if (id !== loadId) return
     refreshing.value = false
-    state.value = 'error'
+    retrying.value = false
+    // Une liste est affichée : on la garde (atténuée) avec un message, plutôt que de tout effacer.
+    if (state.value === 'ready') refreshError.value = true
+    else state.value = 'error'
     // On réessaie seul quelques fois avant de laisser la main au bouton « Réessayer ».
     const delay = AUTO_RETRY_DELAYS_MS[autoRetries++]
     if (delay !== undefined) autoRetryTimer = setTimeout(() => void load(), delay)
   }
+}
+
+/** Bouton « Réessayer » : repart avec toute la série d'essais automatiques. */
+function retryNow(): void {
+  autoRetries = 0
+  void load()
 }
 
 function goTo(target: number): void {
@@ -164,27 +185,30 @@ watch(
 
 // Retour du réseau après une erreur : on recharge la liste sans attendre un clic.
 function onOnline(): void {
-  if (state.value === 'error') void load()
+  if (state.value === 'error' || refreshError.value) retryNow()
 }
 
 // Retour sur l'onglet ou page restaurée depuis le cache du navigateur : une requête a pu être
 // suspendue en arrière-plan. Si la liste n'est pas là, on relance.
 function onWake(): void {
-  if (document.visibilityState === 'visible' && state.value !== 'ready') {
-    autoRetries = 0
-    void load()
-  }
+  if (document.visibilityState === 'visible' && (state.value === 'error' || refreshError.value) && !retrying.value && !refreshing.value) retryNow()
+}
+
+/** Page restaurée depuis le cache du navigateur en plein chargement : la requête a été coupée. */
+function onPageShow(event: PageTransitionEvent): void {
+  if (event.persisted && state.value === 'loading') retryNow()
+  else onWake()
 }
 
 onMounted(() => {
   window.addEventListener('online', onOnline)
-  window.addEventListener('pageshow', onWake)
+  window.addEventListener('pageshow', onPageShow)
   document.addEventListener('visibilitychange', onWake)
   mounted.value = true
 })
 onBeforeUnmount(() => {
   window.removeEventListener('online', onOnline)
-  window.removeEventListener('pageshow', onWake)
+  window.removeEventListener('pageshow', onPageShow)
   document.removeEventListener('visibilitychange', onWake)
   clearTimeout(autoRetryTimer)
   clearTimeout(debounce)
@@ -273,7 +297,9 @@ onBeforeUnmount(() => {
       </form>
     </div>
 
-    <div v-if="user" role="radiogroup" aria-label="QCM affichés" class="inline-flex gap-1 self-start rounded-2xl bg-sunken p-1">
+    <!-- Place réservée dès le HTML quand un compte est enregistré sur l'appareil : la liste ne saute pas à l'arrivée du bouton. -->
+    <div class="site-auth-slot">
+    <div v-if="user" role="radiogroup" aria-label="QCM affichés" class="inline-flex h-[3.25rem] gap-1 rounded-2xl bg-sunken p-1">
       <button
         v-for="option in [
           { mine: false, label: 'Toute la bibliothèque' },
@@ -283,28 +309,58 @@ onBeforeUnmount(() => {
         type="button"
         role="radio"
         :aria-checked="filters.mine === option.mine"
-        class="min-h-11 cursor-pointer rounded-xl border-2 px-4 font-bold"
+        class="inline-flex h-11 cursor-pointer items-center rounded-xl border-2 px-4 font-bold whitespace-nowrap"
         :class="filters.mine === option.mine ? 'border-line bg-surface shadow-block-sm' : 'border-transparent text-ink-soft hover:text-ink'"
         @click="filters.mine = option.mine"
       >
         {{ option.label }}
       </button>
     </div>
+    </div>
 
-    <ul v-if="state === 'loading'" class="qcm-library-grid" role="status" aria-label="Chargement de la bibliothèque">
-      <li v-for="n in 10" :key="n" class="qcm-panel flex flex-col overflow-hidden">
-        <div class="qcm-skeleton h-10 rounded-none" />
-        <div class="flex flex-col gap-2 p-3.5">
-          <div class="qcm-skeleton h-5 w-3/4" />
+    <!-- Ligne du compteur : toujours à la même place (squelette, « Recherche… », nombre de QCM). -->
+    <div v-if="state !== 'error' && !(state === 'ready' && items.length === 0)" class="flex min-h-8 flex-wrap items-center gap-2">
+      <p class="text-base font-bold text-ink-soft" role="status" aria-live="polite">
+        <template v-if="state === 'loading'">
+          <span v-if="slow">Le chargement prend plus de temps que d'habitude…</span>
+          <template v-else>
+            <span class="qcm-skeleton inline-block h-5 w-20 align-middle" aria-hidden="true" />
+            <span class="sr-only">Chargement de la bibliothèque…</span>
+          </template>
+        </template>
+        <template v-else-if="refreshing">{{ slow ? 'Recherche… ça prend plus de temps que d\'habitude.' : 'Recherche…' }}</template>
+        <template v-else>{{ countLabel }}</template>
+      </p>
+      <button v-if="state === 'ready' && filters.chapter" type="button" class="qcm-chip max-w-full cursor-pointer" :title="`Retirer le chapitre « ${filters.chapter} »`" @click="filters.chapter = ''">
+        <span class="truncate">Chapitre : {{ filters.chapter }}</span> <span aria-hidden="true">×</span><span class="sr-only">Retirer ce filtre</span>
+      </button>
+    </div>
+
+    <!-- Squelette : mêmes dimensions qu'une carte, la liste prend sa place sans décaler la page. -->
+    <ul v-if="state === 'loading'" class="qcm-library-grid" aria-hidden="true">
+      <li v-for="n in 12" :key="n" class="qcm-panel flex flex-col overflow-hidden">
+        <div class="qcm-skeleton h-[2.6rem] flex-none rounded-none" />
+        <div class="flex flex-col gap-2 p-3.5 pt-3">
+          <div class="qcm-skeleton h-5 w-11/12" />
+          <div class="qcm-skeleton h-5 w-2/3" />
           <div class="qcm-skeleton h-4 w-1/2" />
-          <div class="qcm-skeleton mt-3 h-8 w-full" />
+          <div class="qcm-skeleton h-3.5 w-2/5" />
+          <div class="mt-1.5 flex items-center gap-2">
+            <div class="qcm-skeleton h-7 w-16" />
+            <div class="qcm-skeleton h-7 w-10" />
+            <span class="flex-1" />
+            <div class="qcm-skeleton size-10 rounded-full" />
+          </div>
         </div>
       </li>
     </ul>
 
     <div v-else-if="state === 'error'" role="alert" class="qcm-note qcm-note-retry flex flex-wrap items-center justify-between gap-3 text-lg">
-      La bibliothèque ne répond pas pour le moment. Tu peux réessayer dans un instant.
-      <button type="button" class="qcm-block qcm-block-quiet qcm-block-sm" @click="load()">Réessayer</button>
+      <span>
+        La bibliothèque ne répond pas pour le moment.
+        <span class="block text-base font-semibold">{{ retrying ? 'Nouvel essai en cours…' : 'Un nouvel essai est fait tout seul dans un instant, ou tu peux réessayer.' }}</span>
+      </span>
+      <button type="button" class="qcm-block qcm-block-quiet qcm-block-sm" :disabled="retrying" @click="retryNow">{{ retrying ? 'Chargement…' : 'Réessayer' }}</button>
     </div>
 
     <div v-else-if="items.length === 0" class="qcm-panel flex flex-col items-center gap-4 p-10 text-center">
@@ -316,18 +372,16 @@ onBeforeUnmount(() => {
     </div>
 
     <template v-else>
-      <div class="flex flex-wrap items-center gap-2">
-        <p class="text-base font-bold text-ink-soft" role="status">{{ refreshing ? 'Recherche…' : totalItems === 1 ? '1 QCM' : `${totalItems} QCM` }}</p>
-        <button v-if="filters.chapter" type="button" class="qcm-chip max-w-full cursor-pointer" :title="`Retirer le chapitre « ${filters.chapter} »`" @click="filters.chapter = ''">
-          <span class="truncate">Chapitre : {{ filters.chapter }}</span> <span aria-hidden="true">×</span><span class="sr-only">Retirer ce filtre</span>
-        </button>
+      <div v-if="refreshError" role="alert" class="qcm-note qcm-note-retry flex flex-wrap items-center justify-between gap-3">
+        <span>La recherche n'a pas abouti : la liste ci-dessous n'est pas à jour.</span>
+        <button type="button" class="qcm-block qcm-block-quiet qcm-block-sm qcm-block-xs" :disabled="refreshing" @click="retryNow">{{ refreshing ? 'Chargement…' : 'Réessayer' }}</button>
       </div>
       <!--
         Cartes compactes : toute la carte mène à la fiche (lien étiré sur le titre), seule l'icône
         de téléchargement (et « Modifier » pour ses propres QCM) reste au-dessus.
         Téléphone : une ligne par QCM, vignette à gauche. À partir de sm : grille de 2 à 4 colonnes.
       -->
-      <ul class="qcm-library-grid transition-opacity" :class="refreshing ? 'opacity-60' : ''" :aria-busy="refreshing">
+      <ul class="qcm-library-grid transition-opacity" :class="refreshing || refreshError ? 'opacity-60' : ''" :aria-busy="refreshing">
         <li
           v-for="item in items"
           :key="item.id"

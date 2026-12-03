@@ -1,8 +1,11 @@
 ---
 import AgentTokens from '../components/AgentTokens.vue'
 import Base from '../layouts/Base.astro'
+import PageSkeleton from '../components/PageSkeleton.astro'
 ---
 
 <Base noindex title="Agent IA" description="Crée un jeton pour qu'un agent publie des QCM à ton nom.">
-  <AgentTokens client:only="vue" />
+  <AgentTokens client:only="vue">
+    <PageSkeleton slot="fallback" label="Chargement…" />
+  </AgentTokens>
 </Base>
