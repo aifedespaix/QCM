@@ -76,7 +76,6 @@ const mockChoices = [
   <!-- Accueil de l'app installée : un récap des fonctions, à portée de pouce. -->
   <section class="app-only flex flex-col gap-5 pt-1" aria-labelledby="app-titre">
     <h1 id="app-titre" class="text-3xl font-extrabold">Que veux-tu faire ?</h1>
-    <AppHome client:only="vue" />
     <ul class="grid gap-4 sm:grid-cols-2">
       {
         appTiles.map((tile) => (
@@ -95,6 +94,9 @@ const mockChoices = [
         ))
       }
     </ul>
+    <!-- « Reprendre » vient de cet appareil, connu seulement une fois le code chargé : sous les tuiles,
+         son arrivée ne déplace pas ce que le doigt s'apprête à toucher. -->
+    <AppHome client:only="vue" />
     <p class="text-center text-base font-medium text-ink-soft">Les pages déjà ouvertes restent disponibles sans réseau.</p>
   </section>
 

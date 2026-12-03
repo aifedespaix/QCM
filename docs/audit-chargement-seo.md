@@ -115,3 +115,26 @@ seul un bandeau « Recharger » apparaissait, au bout de 6 s.
   maintenant que le contenu arrive dans le HTML).
 - Pages d'atterrissage par matière (`/bibliotheque/?matiere=…`) dans le sitemap une fois la
   bibliothèque assez fournie.
+
+## Décembre 2026 : retour visuel pendant le chargement
+
+Symptômes : blocs qui apparaissent après coup et décalent la page, erreurs qui clignotent avec le
+squelette, fiche annoncée « introuvable » alors que le réseau flanchait.
+
+- **Rien ne saute à l'arrivée du code** : un compte enregistré sur l'appareil est repéré avant le
+  premier affichage (`html[data-auth]`, Base.astro) ; la bascule « Toute la bibliothèque / Mes QCM »
+  a sa place réservée (`.site-auth-slot`). Le bandeau, le suivi, l'éditeur, la modération et la page
+  agent affichent un squelette de même gabarit (`PageSkeleton.astro`, fallback des îlots `client:only`).
+  Sur l'app installée, « Reprendre » s'affiche sous les tuiles au lieu de les pousser.
+- **Fiche** : la barre de gestion (auteur, modération) est sous la carte du QCM ; une panne réseau
+  donne « Ce QCM ne se charge pas pour le moment » avec nouvel essai automatique (et au retour du
+  réseau), « introuvable » est réservé à une vraie réponse 404 du serveur.
+- **Bibliothèque** : la ligne du compteur reste à sa place (squelette, « Recherche… », nombre) ; le
+  squelette a la forme exacte d'une carte ; pendant un nouvel essai, le message d'erreur reste
+  affiché (plus d'aller-retour avec le squelette) ; une recherche qui échoue garde la liste
+  précédente, atténuée, avec un message et « Réessayer ».
+- **Chargement long** (> 4 s, `useSlowFlag`) : la page le dit au lieu de laisser un squelette muet.
+- **Dates** calculées dans le fuseau de Paris côté serveur comme côté navigateur.
+
+Mesuré dans Chromium (build de production, PocketBase simulé, compte connecté) : décalage cumulé
+(CLS) de la bibliothèque 0,000 sur téléphone et 0,003 sur ordinateur, fiche 0,004.

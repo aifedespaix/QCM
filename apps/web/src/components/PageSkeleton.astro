@@ -1,0 +1,49 @@
+---
+/**
+ * Squelette affiché dans le HTML d'une page dont le contenu est construit dans le navigateur
+ * (`client:only`) : la page a tout de suite sa forme, puis le vrai contenu prend la même place.
+ */
+interface Props {
+  /** `editor` : colonne principale + sommaire ; `panel` : une barre et deux blocs. */
+  variant?: 'editor' | 'panel'
+  label?: string
+}
+const { variant = 'panel', label = 'Chargement…' } = Astro.props
+---
+
+<div role="status" class="flex flex-col gap-6">
+  <span class="sr-only">{label}</span>
+  {
+    variant === 'editor' ? (
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start" aria-hidden="true">
+        <div class="qcm-panel flex flex-col gap-4 p-5 sm:p-7">
+          <div class="qcm-skeleton h-7 w-1/2" />
+          <div class="qcm-skeleton h-14 w-full" />
+          <div class="qcm-skeleton h-14 w-full" />
+          <div class="qcm-skeleton h-28 w-full" />
+          <div class="qcm-skeleton h-14 w-40 self-end" />
+        </div>
+        <div class="qcm-panel hidden flex-col gap-3 p-5 lg:flex">
+          <div class="qcm-skeleton h-6 w-2/3" />
+          <div class="qcm-skeleton h-12 w-full" />
+          <div class="qcm-skeleton h-12 w-full" />
+          <div class="qcm-skeleton h-12 w-full" />
+        </div>
+      </div>
+    ) : (
+      <div class="flex flex-col gap-6" aria-hidden="true">
+        <div class="qcm-skeleton h-[3.25rem] w-full rounded-2xl sm:w-96" />
+        <div class="qcm-panel flex flex-col gap-4 p-6">
+          <div class="qcm-skeleton h-7 w-1/3" />
+          <div class="qcm-skeleton h-5 w-2/3" />
+          <div class="qcm-skeleton h-24 w-full" />
+        </div>
+        <div class="qcm-panel flex flex-col gap-3 p-6">
+          <div class="qcm-skeleton h-12 w-full" />
+          <div class="qcm-skeleton h-12 w-full" />
+          <div class="qcm-skeleton h-12 w-full" />
+        </div>
+      </div>
+    )
+  }
+</div>

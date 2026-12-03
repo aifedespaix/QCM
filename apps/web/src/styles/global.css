@@ -574,3 +574,17 @@ html:not([data-standalone]) .app-only {
     transition: none;
   }
 }
+
+/*
+ * Éléments réservés aux comptes connectés (affichés après le chargement du code) : leur place est
+ * gardée dès le HTML quand un compte est enregistré sur l'appareil (`data-auth`, posé dans Base.astro),
+ * pour que le contenu en dessous ne saute pas.
+ */
+.site-auth-slot {
+  display: none;
+}
+
+html[data-auth] .site-auth-slot {
+  display: block;
+  min-height: 3.25rem;
+}
