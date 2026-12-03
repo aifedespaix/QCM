@@ -62,7 +62,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
 <template>
   <button type="button" class="site-tab" :aria-expanded="openPanel === 'settings'" aria-controls="tab-panel" @click="toggle('settings')">
-    <span class="site-tab-icon" :class="openPanel === 'settings' ? 'site-tab-icon-on' : ''">
+    <span class="site-tab-icon">
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
         <circle cx="15" cy="7" r="2.2" />
@@ -72,8 +72,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
     Réglages
   </button>
 
-  <button type="button" class="site-tab" :aria-expanded="openPanel === 'account'" aria-controls="tab-panel" @click="toggle('account')">
-    <span class="site-tab-icon relative" :class="openPanel === 'account' || onAdminPage ? 'site-tab-icon-on' : ''">
+  <button type="button" class="site-tab" :class="{ 'site-tab-on': onAdminPage }" :aria-expanded="openPanel === 'account'" aria-controls="tab-panel" @click="toggle('account')">
+    <span class="site-tab-icon relative">
       <span v-if="user" class="text-base leading-none font-extrabold" aria-hidden="true">{{ initial }}</span>
       <svg v-else viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="8.5" r="3.6" />
