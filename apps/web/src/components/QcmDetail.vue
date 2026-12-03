@@ -446,19 +446,24 @@ onBeforeUnmount(() => {
             </div>
 
             <div class="mt-1 flex flex-wrap items-center gap-2.5">
-              <button type="button" class="qcm-block qcm-block-primary min-h-14 flex-1 px-6 text-lg sm:flex-none" :disabled="starting" @click="play">
-                <UiIcon name="play" :size="22" filled />
-                {{ starting ? 'Préparation…' : myStat ? 'Recommencer' : 'Commencer' }}
-              </button>
-              <!-- Le fichier sert surtout au lecteur Windows : bouton discret sur téléphone. -->
-              <button type="button" class="qcm-block qcm-block-quiet qcm-block-sm hidden min-h-14 px-5 sm:inline-flex" title="Le fichier .qcm s'ouvre dans le lecteur QCM, même sans connexion." @click="downloadQcm(record)">
-                <UiIcon name="download" :size="20" />
-                <span>Télécharger</span>
-              </button>
-              <div class="flex items-center">
-                <button type="button" class="site-icon-action sm:hidden" aria-label="Télécharger le fichier du QCM" title="Télécharger" @click="downloadQcm(record)">
-                  <UiIcon name="download" :size="20" />
+              <!-- Téléphone : « Commencer » et l'icône de téléchargement sur la même ligne. -->
+              <div class="flex w-full items-center gap-2.5 sm:w-auto">
+                <button type="button" class="qcm-block qcm-block-primary min-h-14 flex-1 px-6 text-lg sm:flex-none" :disabled="starting" @click="play">
+                  <UiIcon name="play" :size="22" filled />
+                  {{ starting ? 'Préparation…' : myStat ? 'Recommencer' : 'Commencer' }}
                 </button>
+                <button
+                  type="button"
+                  class="qcm-block qcm-block-quiet qcm-block-sm size-14 flex-none justify-center px-0 sm:w-auto sm:px-5"
+                  aria-label="Télécharger le fichier du QCM"
+                  title="Le fichier .qcm s'ouvre dans le lecteur QCM, même sans connexion."
+                  @click="downloadQcm(record)"
+                >
+                  <UiIcon name="download" :size="22" />
+                  <span class="hidden sm:inline" aria-hidden="true">Télécharger</span>
+                </button>
+              </div>
+              <div class="flex items-center">
                 <button v-if="record.status === 'published'" type="button" class="site-icon-action" aria-label="Copier le lien du QCM" title="Copier le lien" @click="copyLink">
                   <UiIcon name="link" :size="20" />
                 </button>
