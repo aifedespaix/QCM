@@ -1,0 +1,163 @@
+version: 1
+meta:
+  title: "L'URSS : Lénine, Staline et la terreur"
+  subject: histoire-geo
+  level: 3e
+  chapter: "Le régime totalitaire soviétique en URSS"
+  language: fr
+  description: "Quinze questions sur l'idéologie de Lénine, le Komintern, la collectivisation, le plan quinquennal et la Grande Terreur."
+questions:
+  - id: q1
+    prompt: "Selon Lénine, qu'est-ce que le prolétariat ?"
+    choices:
+      - text: "La classe qui possède les moyens de production"
+      - text: "La classe ouvrière exploitée par le capitalisme"
+        correct: true
+      - text: "La classe des nobles et des riches"
+      - text: "Le groupe des dirigeants de l'État"
+    hint: "Pense aux ouvriers, que l'idéologie communiste veut libérer."
+    explanation: "Pour l'idéologie communiste et socialiste, le prolétariat est la classe ouvrière exploitée par le capitalisme."
+  - id: q2
+    prompt: "Qui est un capitaliste, selon Lénine ?"
+    choices:
+      - text: "Celui qui travaille dans une usine"
+      - text: "Celui qui possède les moyens de production"
+        correct: true
+      - text: "Celui qui dirige le parti communiste"
+      - text: "Celui qui cultive la terre d'un kolkhoze"
+    hint: "Le capitaliste exploite les ouvriers."
+    explanation: "Le capitaliste est celui qui possède les moyens de production. Les communistes le considèrent comme un exploiteur."
+  - id: q3
+    prompt: "Qui sont les adversaires des révolutionnaires communistes ?"
+    choices:
+      - text: "Les capitalistes"
+        correct: true
+      - text: "Les exploiteurs et les oppresseurs"
+        correct: true
+      - text: "Les riches"
+        correct: true
+      - text: "Les ouvriers"
+    hint: "Trois réponses sont à cocher. Les ouvriers sont du côté des révolutionnaires."
+    explanation: "Les communistes combattent les capitalistes, les oppresseurs, les exploiteurs et les riches. Ils prétendent défendre les ouvriers."
+  - id: q4
+    prompt: "Quel régime Lénine veut-il instaurer pour briser la résistance des capitalistes ?"
+    choices:
+      - text: "La démocratie parlementaire"
+      - text: "La monarchie constitutionnelle"
+      - text: "La dictature du prolétariat"
+        correct: true
+      - text: "Le suffrage universel"
+    hint: "Ce régime restreint la liberté des exploiteurs."
+    explanation: "Lénine veut la dictature du prolétariat. Elle brise la résistance des capitalistes et restreint leurs libertés."
+  - id: q5
+    prompt: "Selon Lénine, que devient l'État une fois que les classes sociales sont supprimées ?"
+    choices:
+      - text: "Il devient plus fort"
+      - text: "Il cesse d'exister"
+        correct: true
+      - text: "Il passe aux mains des capitalistes"
+      - text: "Il devient une monarchie"
+    hint: "Le communisme veut une société sans classes et sans État."
+    explanation: "Quand la résistance des capitalistes est brisée et qu'il n'y a plus de classes, l'État cesse d'exister. C'est le but final du communisme."
+  - id: q6
+    prompt: "Que crée Lénine en 1919 pour coordonner les partis communistes et permettre une révolution mondiale ?"
+    choices:
+      - text: "Le Guépéou"
+      - text: "Le Komintern"
+        correct: true
+      - text: "Le kolkhoze"
+      - text: "Le Goulag"
+    hint: "Son autre nom est la IIIe Internationale communiste."
+    explanation: "Lénine crée en 1919 le Komintern, ou IIIe Internationale communiste. Il veut exporter la révolution dans le monde entier : le communisme est internationaliste."
+  - id: q7
+    prompt: "Qu'est-ce que la collectivisation des terres ?"
+    choices:
+      - text: "Le partage des terres entre tous les nobles"
+      - text: "La vente des terres aux paysans les plus riches"
+      - text: "La transformation des terres des nobles et des paysans en terres collectives"
+        correct: true
+      - text: "La restitution des terres aux propriétaires d'avant 1917"
+    hint: "Regarde le document : avant 1917, après 1917, années 1930."
+    explanation: "Les terres détenues par les nobles et les paysans sont progressivement transformées en terres collectives, appelées kolkhozes."
+  - id: q8
+    prompt: "Qu'est-ce qu'un kolkhoze ?"
+    choices:
+      - text: "Une exploitation agricole où des paysans mettent en commun terres, bétail et outils"
+        correct: true
+      - text: "Une usine d'État"
+      - text: "Un camp de travaux forcés"
+      - text: "Un conseil d'ouvriers"
+    hint: "C'est un mot du vocabulaire agricole soviétique."
+    explanation: "Un kolkhoze est une exploitation agricole appartenant à un groupe de paysans. Ils y mettent en commun leurs terres, leur bétail et leurs outils."
+  - id: q9
+    prompt: "Que décide Staline lors du « Grand Tournant » de 1929 ?"
+    choices:
+      - text: "De rendre les terres aux paysans"
+      - text: "D'exproprier les paysans et de collectiviser les terres"
+        correct: true
+      - text: "De fermer les usines"
+      - text: "D'organiser des élections libres"
+    hint: "Cette décision touche toutes les campagnes."
+    explanation: "En 1929, lors du Grand Tournant, Staline décide d'exproprier les paysans et de collectiviser les terres."
+  - id: q10
+    prompt: "Qu'est-ce que la dékoulakisation ?"
+    choices:
+      - text: "La création des kolkhozes"
+      - text: "La suppression des koulaks, décidée en 1929"
+        correct: true
+      - text: "La distribution des terres aux ouvriers"
+      - text: "La fin du plan quinquennal"
+    hint: "Un koulak est un paysan aisé opposé à la collectivisation."
+    explanation: "La dékoulakisation est la suppression des koulaks, des paysans aisés opposés à la collectivisation. Elle est décidée en 1929."
+  - id: q11
+    prompt: "Par quels moyens l'État impose-t-il la collectivisation ?"
+    choices:
+      - text: "Des arrestations par la police politique"
+        correct: true
+      - text: "Des exécutions"
+        correct: true
+      - text: "Une propagande à la radio, au cinéma et dans les livres"
+        correct: true
+      - text: "Un référendum auprès des paysans"
+    hint: "Trois réponses. Le témoin parle du Guépéou et de la propagande."
+    explanation: "Le Guépéou, la police politique, arrête les chefs de famille et le premier contingent est fusillé. La propagande est massive : radio, cinéma, écrivains, Staline lui-même."
+  - id: q12
+    prompt: "Comment la propagande présente-t-elle les koulaks ?"
+    choices:
+      - text: "Comme des héros de la révolution"
+      - text: "Comme des parasites qu'il faut anéantir"
+        correct: true
+      - text: "Comme des alliés de Staline"
+      - text: "Comme des soldats étrangers"
+    hint: "On leur reproche de brûler le blé et de tuer les enfants."
+    explanation: "Les koulaks sont présentés comme des parasites. Selon la propagande, ils brûlent le blé et il faut les anéantir en tant que classe."
+  - id: q13
+    prompt: "Quel est l'objectif du premier plan quinquennal (1929-1933) ?"
+    choices:
+      - text: "Faire passer l'URSS d'un pays agraire à un pays industriel"
+        correct: true
+      - text: "Faire revenir l'URSS à l'économie de la petite propriété"
+      - text: "Rétablir les classes sociales"
+      - text: "Ouvrir l'URSS au capitalisme"
+    hint: "Staline veut aussi une grande économie collectivisée."
+    explanation: "Le plan veut faire de l'URSS un pays industriel et puissant, avec une grande économie collectivisée. Il prépare la suppression des classes et une société socialiste."
+  - id: q14
+    prompt: "Comment s'appelle la police politique qui procède aux arrestations pendant la Grande Terreur ?"
+    choices:
+      - text: "Le NKVD"
+        correct: true
+      - text: "La Gestapo"
+      - text: "La Komintern"
+      - text: "Le Soviet"
+    hint: "Son nom apparaît dans le tableau du document 6."
+    explanation: "Le NKVD est la police politique soviétique. Pendant la Grande Terreur (1937-1938), il procède à 1 420 711 arrestations selon le document."
+  - id: q15
+    prompt: "Quel est le bilan de la Grande Terreur (1937-1938) dans le document ?"
+    choices:
+      - text: "Environ 14 000 arrestations"
+      - text: "Plus de 1,4 million d'arrestations et 1 124 000 condamnations"
+        correct: true
+      - text: "Aucune condamnation à mort"
+      - text: "Seulement des condamnations à 5 ans de camp"
+    hint: "La peine de mort et les camps sont les condamnations les plus fréquentes."
+    explanation: "La Grande Terreur fait 1 420 711 arrestations et 1 124 000 condamnations. 556 259 personnes sont condamnées à mort et 460 954 à dix ans de camp."
