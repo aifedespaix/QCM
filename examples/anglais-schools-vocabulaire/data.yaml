@@ -1,0 +1,109 @@
+version: 1
+meta:
+  title: "American Schools on Screen : adverbes, verbes, noms"
+  subject: anglais
+  level: 3e
+  chapter: "American Schools on Screen"
+  language: fr
+  description: "Dix questions de vocabulaire sur les adverbes, les verbes et les noms de la fiche : blatantly, fiercely, seamlessly, to tease, to pick on, a habit, a household."
+questions:
+  - id: q1
+    prompt: "Que signifie l'adverbe « blatantly » ?"
+    choices:
+      - text: "Avec force"
+      - text: "De façon directe"
+        correct: true
+      - text: "Sans heurt"
+      - text: "Avec calme"
+    hint: "Sam dit toujours ce qu'il pense, sans détour."
+    explanation: "« Blatantly » veut dire de façon directe. Sam peut être blatantly honest."
+  - id: q2
+    prompt: "Que signifie l'adverbe « fiercely » ?"
+    choices:
+      - text: "De façon directe"
+      - text: "Sans heurt"
+      - text: "Avec calme"
+      - text: "Avec force, avec intensité"
+        correct: true
+    hint: "Elsa protège ses enfants de cette façon."
+    explanation: "« Fiercely » veut dire avec force, avec intensité. Elsa est fiercely protective."
+  - id: q3
+    prompt: "Que signifie l'adverbe « seamlessly » ?"
+    choices:
+      - text: "Sans heurt"
+        correct: true
+      - text: "Sans bruit"
+      - text: "Avec difficulté"
+      - text: "De façon directe"
+    hint: "Cet adverbe décrit une action qui se passe très facilement."
+    explanation: "« Seamlessly » veut dire sans heurt. Elsa gère la maison seamlessly."
+  - id: q4
+    prompt: "Que signifie « to tease someone » ?"
+    choices:
+      - text: "Aider quelqu'un"
+      - text: "Inviter quelqu'un"
+      - text: "Se moquer de quelqu'un"
+        correct: true
+      - text: "Écouter quelqu'un"
+    hint: "Casey fait cela à son frère, mais de façon amicale."
+    explanation: "« To tease someone » veut dire se moquer de quelqu'un. L'expression « to make fun of someone » a le même sens."
+  - id: q5
+    prompt: "Que signifie « to pick on someone » ?"
+    choices:
+      - text: "Choisir quelqu'un"
+      - text: "Embêter quelqu'un"
+        correct: true
+      - text: "Féliciter quelqu'un"
+      - text: "Protéger quelqu'un"
+    hint: "Le mot « pick » ne veut pas dire choisir ici."
+    explanation: "« To pick on someone » veut dire embêter quelqu'un. Ce n'est pas du tout choisir quelqu'un."
+  - id: q6
+    prompt: "Quelle est la traduction de « a habit » ?"
+    choices:
+      - text: "Un habit"
+      - text: "Un habitant"
+      - text: "Une habitude"
+        correct: true
+      - text: "Une histoire"
+    hint: "Ce mot est un faux ami."
+    explanation: "« A habit » veut dire une habitude. Pour dire un vêtement, on utilise « clothes »."
+  - id: q7
+    prompt: "Que signifie « a household » ?"
+    choices:
+      - text: "Une tâche ménagère"
+      - text: "Une maisonnée, un foyer"
+        correct: true
+      - text: "Un jardin"
+      - text: "Une école"
+    hint: "Ce nom désigne les personnes qui vivent ensemble dans une maison."
+    explanation: "« A household » est une maisonnée, c'est-à-dire un foyer ou une famille."
+  - id: q8
+    prompt: "Dans « Casey often picks on her brother », que fait Casey ?"
+    choices:
+      - text: "Elle l'aide"
+      - text: "Elle le choisit"
+      - text: "Elle l'invite"
+      - text: "Elle l'embête"
+        correct: true
+    hint: "Regarde le sens de « to pick on »."
+    explanation: "« To pick on » veut dire embêter. Casey embête souvent son frère de façon amicale."
+  - id: q9
+    prompt: "Complète : « The team works ___ together, without any problem. »"
+    choices:
+      - text: "seamlessly"
+        correct: true
+      - text: "blatantly"
+      - text: "fiercely"
+      - text: "sadly"
+    hint: "Cherche l'adverbe qui veut dire sans heurt."
+    explanation: "« Seamlessly » veut dire sans heurt. C'est donc l'adverbe qui correspond à « without any problem »."
+  - id: q10
+    prompt: "Quelle expression a le même sens que « to tease » ?"
+    choices:
+      - text: "to pick up"
+      - text: "to take care of"
+      - text: "to make fun of"
+        correct: true
+      - text: "to look for"
+    hint: "Le texte sur Casey utilise cette expression avec sa mère."
+    explanation: "« To tease » et « to make fun of » veulent tous les deux dire se moquer de quelqu'un."
