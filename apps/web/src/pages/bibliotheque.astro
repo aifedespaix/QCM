@@ -61,7 +61,7 @@ const jsonLd = initial
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Accueil', item: new URL('/', site).href },
-          { '@type': 'ListItem', position: 2, name: 'Bibliothèque', item: new URL('/bibliotheque/', site).href },
+          { '@type': 'ListItem', position: 2, name: 'Matières', item: new URL('/bibliotheque/', site).href },
           ...(scope ? [{ '@type': 'ListItem', position: 3, name: heading, item: new URL(canonical, site).href }] : []),
         ],
       },

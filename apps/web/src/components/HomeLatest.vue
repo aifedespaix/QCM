@@ -46,7 +46,7 @@ watch(level, load)
       <h2 id="nouveautes-titre" class="text-2xl font-extrabold sm:text-3xl">
         Nouveautés<span v-if="shownLevel" class="text-ink-soft"> · {{ LEVEL_LABELS[shownLevel] }}</span>
       </h2>
-      <a href="/bibliotheque/" class="font-bold whitespace-nowrap">Toute la bibliothèque</a>
+      <a href="/bibliotheque/" class="font-bold whitespace-nowrap">Tous les QCM</a>
     </div>
     <ul class="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4" :aria-busy="state === 'loading'">
       <template v-if="state === 'loading'">

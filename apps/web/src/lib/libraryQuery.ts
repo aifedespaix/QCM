@@ -93,7 +93,7 @@ export function libraryScope(subject: Subject | '', level: Level | ''): string {
 /** Titre principal de la bibliothèque, selon la matière et le niveau choisis. */
 export function libraryHeading(subject: Subject | '', level: Level | ''): string {
   const scope = libraryScope(subject, level)
-  return scope ? `QCM ${scope}` : 'Bibliothèque'
+  return scope ? `QCM ${scope}` : 'Matières'
 }
 
 // ---------------------------------------------------------------- Assistant de recherche
