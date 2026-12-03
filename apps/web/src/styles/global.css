@@ -572,6 +572,122 @@ html:not([data-standalone]) .app-only {
   }
 }
 
+/* Accueil : recherche, choix de la classe et tuiles des matières. */
+@layer components {
+  .site-search {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 0.4rem 0.4rem 1rem;
+    background-color: var(--qcm-surface);
+    border: 2px solid var(--qcm-line);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-block);
+  }
+
+  .site-search:focus-within {
+    outline: 3px solid var(--qcm-focus);
+    outline-offset: 3px;
+  }
+
+  .site-search-input {
+    flex: 1;
+    min-width: 0;
+    height: 3rem;
+    border: 0;
+    background: transparent;
+    color: var(--qcm-ink);
+    font: inherit;
+    font-size: 1.1rem;
+    outline: none;
+  }
+
+  .site-search-input::placeholder {
+    color: var(--qcm-ink-soft);
+    opacity: 0.85;
+  }
+
+  .site-level-chip {
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1.5px solid var(--qcm-line-soft);
+    border-radius: 9999px;
+    background-color: var(--qcm-surface);
+    color: var(--qcm-ink);
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 120ms ease-out, background-color 120ms ease-out;
+  }
+
+  .site-level-chip:hover {
+    border-color: var(--qcm-line);
+  }
+
+  .site-level-chip[aria-pressed="true"] {
+    border: 2px solid var(--qcm-line);
+    background-color: var(--qcm-ink);
+    color: var(--qcm-bg);
+  }
+
+  /* Tuile d'une matière : fond pastel de sa teinte, pictogramme sur une pastille claire. */
+  .site-subject-tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.9rem;
+    height: 100%;
+    min-height: 7rem;
+    padding: 0.9rem;
+    border: 2px solid var(--qcm-line);
+    border-radius: 1.25rem;
+    background-color: var(--subject-tint, var(--qcm-surface));
+    color: var(--qcm-ink);
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1.2;
+    hyphens: auto;
+    text-decoration: none;
+    transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+  }
+
+  @media (min-width: 40rem) {
+    .site-subject-tile {
+      min-height: 8.5rem;
+      padding: 1rem;
+      font-size: 1.05rem;
+    }
+  }
+
+  .site-subject-tile:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-block);
+  }
+
+  .site-subject-tile-all {
+    border-color: var(--qcm-line-soft);
+    background-color: var(--qcm-surface);
+  }
+
+  .site-subject-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.9rem;
+    background-color: var(--subject-strong, var(--qcm-sunken));
+    color: var(--subject-on-strong, var(--qcm-ink));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-subject-tile,
+    .site-subject-tile:hover {
+      transition: none;
+      transform: none;
+    }
+  }
+}
+
 /* Fond décoratif de la page d'accueil : grandes taches pastel, immobiles. */
 .home-glow {
   background:

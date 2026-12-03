@@ -22,6 +22,8 @@ function read(): Level | '' {
 let shared: Ref<Level | ''> | null = null
 
 export function useStudentLevel(): { level: Ref<Level | ''>; setLevel: (value: Level | '') => void } {
+  // Rendu sur le serveur : pas de niveau connu, la page se complète dans le navigateur.
+  if (typeof window === 'undefined') return { level: ref(''), setLevel: () => {} }
   if (!shared) {
     const level = ref<Level | ''>(read())
     shared = level
