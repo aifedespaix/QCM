@@ -1,0 +1,148 @@
+version: 1
+meta:
+  title: "Vocabulaire de technologie"
+  subject: technologie
+  level: 3e
+  difficulty: decouverte
+  chapter: "Synthèses de vocabulaire"
+  language: fr
+  description: "Quinze questions pour retenir le vocabulaire : réseau, énergie, prototype, schéma et système automatisé."
+questions:
+  - id: q1
+    prompt: "Que donne-t-on à un système d'IA pour obtenir une réponse ?"
+    choices:
+      - text: "Un prompt"
+        correct: true
+      - text: "Une variable"
+      - text: "Un croquis"
+    hint: "C'est une instruction ou une série de données."
+    explanation: "Le prompt est l'instruction fournie à l'IA. L'IA s'en sert pour générer une réponse ou une création."
+  - id: q2
+    prompt: "Qu'est-ce qu'un réseau informatique ?"
+    choices:
+      - text: "Un seul ordinateur qui stocke des données"
+      - text: "Plusieurs ordinateurs reliés pour communiquer"
+        correct: true
+      - text: "Un programme qui génère des images"
+    hint: "Pense au nombre d'ordinateurs et à leur liaison."
+    explanation: "Un réseau relie plusieurs ordinateurs par des câbles ou des ondes sans fil. Ils peuvent ainsi communiquer."
+  - id: q3
+    prompt: "À quoi sert un câble Ethernet ?"
+    choices:
+      - text: "À fournir de l'énergie à un ordinateur"
+      - text: "À dessiner un objet à main levée"
+      - text: "À transmettre des données informatiques"
+        correct: true
+    hint: "Il relie une console ou un ordinateur à Internet."
+    explanation: "Le câble Ethernet transmet des données informatiques. Il connecte une console, un décodeur ou un ordinateur à Internet."
+  - id: q4
+    prompt: "Comment appelle-t-on une donnée associée à un nom, mémorisée et modifiable pendant l'exécution d'un programme ?"
+    choices:
+      - text: "Un prototype"
+      - text: "Une variable"
+        correct: true
+      - text: "Une adresse IP"
+      - text: "Un schéma"
+    hint: "Sa valeur peut changer au cours du temps."
+    explanation: "Une variable est une donnée mémorisée sous un nom. Sa valeur peut changer quand le programme s'exécute."
+  - id: q5
+    prompt: "Qu'est-ce que l'énergie ?"
+    choices:
+      - text: "La capacité à produire une action"
+        correct: true
+      - text: "Une donnée associée à un nom"
+      - text: "Un numéro attribué à un appareil"
+    hint: "On ne la voit pas, mais on perçoit son résultat."
+    explanation: "L'énergie est la capacité à produire une action. On perçoit son résultat : un mouvement, de la chaleur ou de la lumière."
+  - id: q6
+    prompt: "Quel objet technique est une réalisation complète qui sert à tester toutes les fonctions techniques ?"
+    choices:
+      - text: "Un croquis"
+      - text: "Un schéma"
+      - text: "Un prototype"
+        correct: true
+    hint: "Il est réalisé avec les composants définitifs."
+    explanation: "Le prototype est une réalisation complète d'un objet technique. Il permet de tester l'ensemble de ses fonctions techniques."
+  - id: q7
+    prompt: "Que signifie le sigle LAN ?"
+    choices:
+      - text: "Réseau local"
+        correct: true
+      - text: "Réseau mondial"
+      - text: "Réseau sans fil"
+    hint: "Le premier mot anglais est Local."
+    explanation: "LAN veut dire Local Area Network, soit réseau local. Il relie des appareils numériques dans un espace limité, comme un foyer ou une entreprise."
+  - id: q8
+    prompt: "Quel numéro identifie de façon unique chaque appareil connecté à Internet ?"
+    choices:
+      - text: "L'adresse IP"
+        correct: true
+      - text: "La carte réseau"
+      - text: "Le prompt"
+      - text: "La variable"
+    hint: "Ce numéro est attribué à chaque appareil."
+    explanation: "L'adresse IP est le numéro d'identification unique d'un appareil connecté à Internet."
+  - id: q9
+    prompt: "Quel élément permet à un ordinateur d'envoyer et de recevoir des données par câble Ethernet ou par Wi-Fi ?"
+    choices:
+      - text: "Le prototype"
+      - text: "Le croquis"
+      - text: "La carte réseau"
+        correct: true
+    hint: "Un smartphone ou une console en possède une aussi."
+    explanation: "La carte réseau envoie et reçoit les données. Elle fonctionne avec les câbles Ethernet et les ondes radio Wi-Fi."
+  - id: q10
+    prompt: "Comment s'appelle une représentation simplifiée utilisée pour communiquer ?"
+    choices:
+      - text: "Un schéma"
+        correct: true
+      - text: "Un prototype"
+      - text: "Une énergie"
+    hint: "Elle garde seulement l'essentiel."
+    explanation: "Un schéma est une représentation simplifiée. Il sert à communiquer une idée ou un fonctionnement."
+  - id: q11
+    prompt: "Comment appelle-t-on un dessin rapide d'un objet, fait généralement à main levée ?"
+    choices:
+      - text: "Un schéma"
+      - text: "Un croquis"
+        correct: true
+      - text: "Un prototype"
+    hint: "Il est réalisé vite, sans instrument."
+    explanation: "Le croquis représente un objet par un dessin rapide, généralement à main levée."
+  - id: q12
+    prompt: "Quelle fonction fournit l'énergie utilisée par un système ?"
+    choices:
+      - text: "Convertir"
+      - text: "Distribuer"
+      - text: "Alimenter"
+        correct: true
+    hint: "Cette fonction apporte l'énergie au départ."
+    explanation: "Alimenter consiste à fournir l'énergie utilisée par un système."
+  - id: q13
+    prompt: "Quelle fonction modifie la forme de l'énergie ?"
+    choices:
+      - text: "Convertir"
+        correct: true
+      - text: "Alimenter"
+      - text: "Distribuer"
+    hint: "Par exemple, l'énergie électrique devient de la lumière."
+    explanation: "Convertir consiste à modifier la forme de l'énergie, par exemple de l'électrique vers la lumière."
+  - id: q14
+    prompt: "Quelle fonction transmet l'énergie en quantité désirée ou sous une condition définie ?"
+    choices:
+      - text: "Alimenter"
+      - text: "Distribuer"
+        correct: true
+      - text: "Convertir"
+    hint: "Elle gère la quantité d'énergie transmise."
+    explanation: "Distribuer consiste à transmettre l'énergie en quantité désirée ou sous une condition définie."
+  - id: q15
+    prompt: "Comment appelle-t-on un système conçu pour effectuer une série de tâches sans intervention humaine ?"
+    choices:
+      - text: "Un réseau local"
+      - text: "Un croquis"
+      - text: "Un prototype"
+      - text: "Un système automatisé"
+        correct: true
+    hint: "Aucune personne n'a besoin d'agir pendant les tâches."
+    explanation: "Un système automatisé effectue une série de tâches sans intervention humaine."
