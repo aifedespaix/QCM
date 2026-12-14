@@ -209,8 +209,15 @@ export async function downloadQcm(record: QcmRecord): Promise<void> {
     if (!response.ok) throw new Error(String(response.status))
     saveQcmLocally(new Uint8Array(await response.arrayBuffer()), record.title)
   } catch {
-    // Repli : téléchargement direct (le nom contient alors le suffixe du serveur).
-    window.location.href = qcmDownloadUrl(record)
+    // Repli : téléchargement direct (le nom contient alors le suffixe du serveur). Un lien « download »
+    // plutôt qu'une navigation : dans l'app installée, la page en cours reste en place.
+    const link = document.createElement('a')
+    link.href = qcmDownloadUrl(record)
+    link.download = qcmFileName(record.title)
+    link.rel = 'noopener'
+    document.body.append(link)
+    link.click()
+    link.remove()
   }
 }
 
@@ -298,7 +305,8 @@ export function saveQcmLocally(bytes: Uint8Array, title: string): void {
   document.body.append(link)
   link.click()
   link.remove()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  // Délai large : certains navigateurs (Edge installé sous Windows) lisent le blob après le clic.
+  setTimeout(() => URL.revokeObjectURL(url), 60_000)
 }
 
 // ---------------------------------------------------------------- Notes et commentaires
