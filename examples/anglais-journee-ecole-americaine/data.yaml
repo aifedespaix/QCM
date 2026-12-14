@@ -1,0 +1,141 @@
+version: 1
+meta:
+  title: "A typical day in an American school"
+  subject: anglais
+  level: 3e
+  difficulty: entrainement
+  chapter: "American Schools on Screen"
+  language: en
+  description: "Twelve questions on Tia's daily schedule and on a typical school day in the United States: times, school subjects and activities."
+questions:
+  - id: q1
+    prompt: "Look at Tia's schedule. What time does Tia wake up?"
+    image: media/tia_schedule.webp
+    choices:
+      - text: "At 5 a.m."
+        correct: true
+      - text: "At 6.30 a.m."
+      - text: "At 7.20 a.m."
+      - text: "At 3 p.m."
+    hint: "Read the first line of the table."
+    explanation: "The first line says 5 a.m.: wake up and get ready."
+  - id: q2
+    prompt: "Look at Tia's schedule. What does Tia do at 6.30 a.m.?"
+    image: media/tia_schedule.webp
+    choices:
+      - text: "She eats lunch."
+      - text: "She catches the bus."
+        correct: true
+      - text: "She goes to bed."
+      - text: "She plays sports."
+    hint: "Find 6.30 a.m. in the first column."
+    explanation: "At 6.30 a.m. Tia catches the bus and goes to school."
+  - id: q3
+    prompt: "Look at Tia's schedule. When does her school class start?"
+    image: media/tia_schedule.webp
+    choices:
+      - text: "At 6.30 a.m."
+      - text: "At 3 p.m."
+      - text: "At 7.20 a.m."
+        correct: true
+      - text: "At 5 p.m."
+    hint: "Look at the right table, first line."
+    explanation: "School class goes from 7.20 a.m. to 2.45 p.m., so it starts at 7.20 a.m."
+  - id: q4
+    prompt: "Look at Tia's schedule. What does Tia do between 3 p.m. and 5 p.m.?"
+    image: media/tia_schedule.webp
+    choices:
+      - text: "She does extra-activities, like sport practice."
+        correct: true
+      - text: "She does her homework."
+      - text: "She eats breakfast."
+      - text: "She goes to school."
+    hint: "Find 3 p.m. in the right table."
+    explanation: "From 3 p.m. to 5 p.m. Tia does extra-activities such as sport practice."
+  - id: q5
+    prompt: "Look at Tia's schedule. What can Tia do after 5 p.m.?"
+    image: media/tia_schedule.webp
+    choices:
+      - text: "Catch the bus"
+      - text: "Wake up"
+      - text: "Eat breakfast"
+      - text: "Do homework, volunteering or work"
+        correct: true
+    hint: "Read the line that starts with after 5 p.m."
+    explanation: "After 5 p.m. and until 9 or 10 p.m., Tia does homework, volunteering or work."
+  - id: q6
+    prompt: "Look at Tia's schedule. When does Tia go to bed?"
+    image: media/tia_schedule.webp
+    choices:
+      - text: "Between 9 p.m. and 10 p.m."
+      - text: "Between 11 p.m. and 12 p.m."
+        correct: true
+      - text: "Between 5 p.m. and 6 p.m."
+      - text: "Between 2.45 p.m. and 3 p.m."
+    hint: "Read the last line of the right table."
+    explanation: "The last line says that Tia goes to bed between 11 p.m. and 12 p.m."
+  - id: q7
+    prompt: "Look at the school day. What is the first activity at 7:30 am?"
+    image: media/typical_day.webp
+    choices:
+      - text: "Homeroom"
+        correct: true
+      - text: "English"
+      - text: "Study hall"
+      - text: "Lunch"
+    hint: "Read the first line of the table."
+    explanation: "The day starts with homeroom at 7:30 am. English begins at 8 am."
+  - id: q8
+    prompt: "Look at the school day. Which subject is at 11 am?"
+    image: media/typical_day.webp
+    choices:
+      - text: "History"
+      - text: "Art"
+      - text: "Science"
+      - text: "Math"
+        correct: true
+    hint: "Find 11 am in the first column."
+    explanation: "Math is at 11 am. History is at 9 am, Art at 10 am and Science at 2 pm."
+  - id: q9
+    prompt: "Look at the school day. What happens at 12 pm?"
+    image: media/typical_day.webp
+    choices:
+      - text: "Physical education"
+      - text: "Lunch"
+        correct: true
+      - text: "Homeroom"
+      - text: "Study hall"
+    hint: "At noon, students are hungry."
+    explanation: "Lunch is at 12 pm. Physical education starts half an hour later, at 12:30 pm."
+  - id: q10
+    prompt: "In English, what is the abbreviation PE for?"
+    choices:
+      - text: "Physical education"
+        correct: true
+      - text: "Personal English"
+      - text: "Practice exam"
+      - text: "Public enterprise"
+    hint: "It is a school subject with sport."
+    explanation: "PE means physical education, the sport lesson at school."
+  - id: q11
+    prompt: "Look at the school day. What can students do between 3 pm and 6 pm?"
+    image: media/typical_day.webp
+    choices:
+      - text: "Go to a mandatory science class"
+      - text: "Join optional activities, like sports or drama practice"
+        correct: true
+      - text: "Have lunch in the cafeteria"
+      - text: "Go to homeroom"
+    hint: "Read the last line of the table."
+    explanation: "From 3 pm to 6 pm, extracurricular activities are optional: sports, drama, games or club meetings."
+  - id: q12
+    prompt: "Look at Tia's schedule. At what time does her school class end?"
+    image: media/tia_schedule.webp
+    choices:
+      - text: "At 5 p.m."
+      - text: "At 3 p.m."
+      - text: "At 2.45 p.m."
+        correct: true
+      - text: "At 6.30 a.m."
+    hint: "Look at the end time of school class."
+    explanation: "Tia's school class ends at 2.45 p.m. After that she can do extra-activities."
