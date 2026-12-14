@@ -1,0 +1,181 @@
+version: 1
+meta:
+  title: "Les figures de style"
+  subject: francais
+  level: 3e
+  difficulty: entrainement
+  chapter: "Les figures de style (procédés d'écriture)"
+  language: fr
+  description: "Dix-huit questions pour reconnaître les figures de l'opposition, de la répétition, de l'exagération et de la ressemblance."
+questions:
+  - id: q1
+    prompt: "Qu'est-ce qu'une figure de style ?"
+    choices:
+      - text: "Une règle de conjugaison"
+      - text: "Une façon d'utiliser les mots pour donner de la force à une idée"
+        correct: true
+      - text: "Un type de texte"
+    hint: "L'auteur l'utilise pour exprimer une idée ou un sentiment."
+    explanation: "Une figure de style est une façon d'utiliser les mots pour donner une force à une idée ou à un sentiment. Elle peut jouer sur le lexique ou sur la syntaxe."
+  - id: q2
+    prompt: "Quelle figure de style oppose deux mots ou deux expressions ?"
+    choices:
+      - text: "L'antithèse"
+        correct: true
+      - text: "L'anaphore"
+      - text: "La comparaison"
+    hint: "C'est une figure de l'opposition."
+    explanation: "L'antithèse oppose deux mots ou deux expressions, comme « monter » et « descendre »."
+  - id: q3
+    prompt: "Quelle figure de style trouve-t-on dans « J'ai vu l'aube et l'ombre en mes cieux » ?"
+    choices:
+      - text: "Une comparaison"
+      - text: "Une hyperbole"
+      - text: "Une antithèse"
+        correct: true
+      - text: "Une anaphore"
+    hint: "Cherche deux mots de sens contraire."
+    explanation: "Les mots « aube » et « ombre » s'opposent. C'est une antithèse."
+  - id: q4
+    prompt: "Quelle figure de style rapproche deux termes opposés, comme dans « un mort-vivant » ?"
+    choices:
+      - text: "La personnification"
+      - text: "L'allégorie"
+      - text: "La litote"
+      - text: "L'oxymore"
+        correct: true
+    hint: "Les deux termes sont placés ensemble dans la même expression."
+    explanation: "L'oxymore rapproche deux termes normalement opposés. Dans « un mort-vivant », « mort » et « vivant » sont opposés."
+  - id: q5
+    prompt: "Quelle figure de style exprime une idée par son contraire, de façon ironique ?"
+    choices:
+      - text: "L'antiphrase"
+        correct: true
+      - text: "L'oxymore"
+      - text: "L'hyperbole"
+    hint: "Celui qui parle dit le contraire de ce qu'il pense."
+    explanation: "L'antiphrase exprime une idée par son contraire, avec ironie. Dire « Ah, tu es belle comme ça ! » à quelqu'un de mal habillé en est un exemple."
+  - id: q6
+    prompt: "Quelle figure de style répète la même construction dans deux phrases ou deux propositions ?"
+    choices:
+      - text: "L'énumération"
+      - text: "Le parallélisme"
+        correct: true
+      - text: "L'antithèse"
+    hint: "C'est une figure de la répétition."
+    explanation: "Le parallélisme répète la même construction, comme « cria-t-elle en lui jetant une pierre » et « hurla-t-il en se précipitant vers elle »."
+  - id: q7
+    prompt: "Quelle figure de style répète un mot ou une expression en tête de phrase ou de vers ?"
+    choices:
+      - text: "La litote"
+      - text: "La métaphore"
+      - text: "L'anaphore"
+        correct: true
+    hint: "Regarde le début de chaque phrase ou de chaque vers."
+    explanation: "L'anaphore est la répétition d'un mot ou d'une expression au début de plusieurs phrases ou vers."
+  - id: q8
+    prompt: "Quel effet produit une énumération de mots séparés par des virgules ?"
+    choices:
+      - text: "Elle ralentit le rythme"
+      - text: "Elle transforme une chose en personne"
+      - text: "Elle accélère le rythme"
+        correct: true
+      - text: "Elle oppose deux idées"
+    hint: "Pense à la vitesse de lecture."
+    explanation: "L'énumération juxtapose des mots séparés par des virgules. Elle accélère le rythme, crée du suspense ou souligne l'abondance."
+  - id: q9
+    prompt: "Quelles deux figures de style appartiennent aux figures de la répétition ?"
+    choices:
+      - text: "L'antithèse"
+      - text: "L'anaphore"
+        correct: true
+      - text: "Le parallélisme"
+        correct: true
+      - text: "La comparaison"
+    hint: "Ces deux figures répètent un mot ou une construction."
+    explanation: "L'anaphore répète un mot en début de phrase. Le parallélisme répète une construction. L'antithèse est une figure de l'opposition et la comparaison est une figure de la ressemblance."
+  - id: q10
+    prompt: "Quelle figure de style est une exagération qui dépasse la réalité ?"
+    choices:
+      - text: "L'hyperbole"
+        correct: true
+      - text: "La litote"
+      - text: "L'antiphrase"
+    hint: "Une phrase comme « Tu es un génie » en est un exemple."
+    explanation: "L'hyperbole exagère en dépassant la réalité."
+  - id: q11
+    prompt: "Quelle figure de style consiste à dire le moins pour exprimer le plus ?"
+    choices:
+      - text: "L'hyperbole"
+      - text: "La litote"
+        correct: true
+      - text: "L'oxymore"
+    hint: "Elle fait l'inverse de l'hyperbole."
+    explanation: "La litote dit le moins pour exprimer le plus. Elle appartient aux figures de l'exagération, comme l'hyperbole."
+  - id: q12
+    prompt: "Dans quelle famille se range l'hyperbole ?"
+    choices:
+      - text: "Les figures de l'opposition"
+      - text: "Les figures de la répétition"
+      - text: "Les figures de la ressemblance"
+      - text: "Les figures de l'exagération"
+        correct: true
+    hint: "Le nom de la famille rappelle le sens de la figure."
+    explanation: "L'hyperbole exagère la réalité. Elle appartient aux figures de l'exagération."
+  - id: q13
+    prompt: "Quelle figure de style rapproche deux éléments grâce à un mot-outil comme « comme » ou « pareil à » ?"
+    choices:
+      - text: "La métaphore"
+      - text: "La comparaison"
+        correct: true
+      - text: "L'allégorie"
+    hint: "Un mot-outil relie les deux éléments."
+    explanation: "La comparaison rapproche deux éléments qui ont un point commun, avec un mot-outil de comparaison."
+  - id: q14
+    prompt: "Quelle figure de style trouve-t-on dans « Cet océan de blé est superbe » ?"
+    choices:
+      - text: "Une comparaison"
+      - text: "Une métaphore"
+        correct: true
+      - text: "Une litote"
+    hint: "Cherche si un mot-outil relie le blé et l'océan."
+    explanation: "Le blé est comparé à un océan sans mot-outil. C'est une métaphore."
+  - id: q15
+    prompt: "Quelle figure de style trouve-t-on dans « Le vent mugissait dans les branches » ?"
+    choices:
+      - text: "Une personnification"
+        correct: true
+      - text: "Une antiphrase"
+      - text: "Une anaphore"
+      - text: "Une énumération"
+    hint: "Le verbe « mugir » s'applique d'habitude à un animal."
+    explanation: "Le vent agit comme un être vivant qui mugit. C'est une personnification."
+  - id: q16
+    prompt: "De quelle figure la personnification est-elle un cas particulier ?"
+    choices:
+      - text: "De l'oxymore"
+      - text: "De la litote"
+      - text: "De la métaphore"
+        correct: true
+    hint: "Les deux font partie des figures de la ressemblance."
+    explanation: "La personnification est un cas particulier de la métaphore : une chose ou un animal prend une forme humaine."
+  - id: q17
+    prompt: "Quelle figure de style utilise un être vivant ou une chose pour représenter une idée ?"
+    choices:
+      - text: "L'allégorie"
+        correct: true
+      - text: "La comparaison"
+      - text: "L'antithèse"
+    hint: "La mort représentée par un personnage en est un exemple."
+    explanation: "L'allégorie utilise un être vivant ou une chose pour représenter une idée, par exemple la mort sous les traits d'une femme."
+  - id: q18
+    prompt: "Quelles deux figures de style appartiennent aux figures de la ressemblance ?"
+    choices:
+      - text: "La litote"
+      - text: "L'oxymore"
+      - text: "La comparaison"
+        correct: true
+      - text: "La métaphore"
+        correct: true
+    hint: "Ces deux figures rapprochent deux éléments qui se ressemblent."
+    explanation: "La comparaison et la métaphore rapprochent deux éléments à cause d'un point commun. La litote est une figure de l'exagération et l'oxymore une figure de l'opposition."
