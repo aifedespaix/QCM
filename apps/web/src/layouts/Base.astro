@@ -1,6 +1,5 @@
 ---
 import { QcmLogo } from '@qcm/ui'
-import { ClientRouter } from 'astro:transitions'
 import AccountMenu from '../components/AccountMenu.vue'
 import '../styles/global.css'
 
@@ -136,8 +135,7 @@ const links = [
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script type="application/ld+json" set:html={JSON.stringify(structured).replace(/</g, '\\u003c')} />
     <script is:inline>
-      // Attributs de <html> posés avant le premier affichage (pas de flash), puis reposés après chaque
-      // changement de page sans rechargement : la nouvelle page arrive avec ceux du serveur.
+      // Attributs de <html> posés avant le premier affichage (pas de flash).
       ;(function () {
         function apply() {
           var root = document.documentElement
@@ -160,44 +158,8 @@ const links = [
           } catch (e) {}
         }
         apply()
-        document.addEventListener('astro:after-swap', apply)
       })()
     </script>
-    <script is:inline>
-      // Changement de page : la nouvelle page n'apparaît qu'une fois ses îlots « client:only » montés
-      // (suivi, « Moi »…), au plus 400 ms. Sinon la transition montre un squelette puis le contenu
-      // surgit, comme un rechargement.
-      ;(function () {
-        var start = document.startViewTransition && document.startViewTransition.bind(document)
-        if (!start) return
-        function islandsReady() {
-          return new Promise(function (resolve) {
-            var limit = performance.now() + 400
-            ;(function check() {
-              if (!document.querySelector('astro-island[client="only"][ssr]') || performance.now() > limit) resolve()
-              // Pas requestAnimationFrame : il est suspendu pendant la mise à jour d'une transition.
-              else setTimeout(check, 16)
-            })()
-          })
-        }
-        function wrap(update) {
-          return function () {
-            return Promise.resolve(update && update()).then(islandsReady)
-          }
-        }
-        document.startViewTransition = function (arg) {
-          if (typeof arg === 'function') return start(wrap(arg))
-          if (arg && typeof arg.update === 'function') return start(Object.assign({}, arg, { update: wrap(arg.update) }))
-          return start(arg)
-        }
-      })()
-    </script>
-    <!--
-      Changement de page sans rechargement : seul le contenu change, l'en-tête et la barre du bas restent
-      en place (et « Moi » garde son état). Sans transitions de vue : échange direct, sans fondu de toute
-      la page (l'en-tête ne clignote pas).
-    -->
-    <ClientRouter fallback="swap" />
     <script is:inline>
       // Reprise après une coupure : si le code d'une page ne se charge pas (réseau instable), on recharge
       // une fois automatiquement, puis on propose un bouton si l'îlot reste vide.
@@ -274,7 +236,7 @@ const links = [
           </nav>
         </div>
         <div class="hidden lg:block">
-          <AccountMenu client:only="vue" placement="header" transition:persist="account-header">
+          <AccountMenu client:only="vue" placement="header">
             <!-- Même encombrement que le bouton, le temps que le code arrive : le bandeau ne bouge pas. -->
             <span slot="fallback" class="qcm-skeleton block h-11 w-28 rounded-full" aria-hidden="true"></span>
           </AccountMenu>
@@ -330,7 +292,7 @@ const links = [
           </span>
           Révisions
         </a>
-        <AccountMenu client:only="vue" placement="tabbar" transition:persist="account-tabbar">
+        <AccountMenu client:only="vue" placement="tabbar">
           <a slot="fallback" href="/moi/" class="site-tab" aria-current={current(inMoi)}>
             <span class="site-pill" aria-hidden="true"></span>
             <span class="site-tab-icon">

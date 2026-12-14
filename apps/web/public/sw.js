@@ -1,14 +1,14 @@
-/* Service worker de QCM : le site reste utilisable sans réseau pour les pages déjà visitées.
+/* Service worker de QCM : fichiers générés en cache, page « hors connexion » si le réseau est coupé.
  * - Fichiers générés (/_astro/, icônes) : cache d'abord (noms avec empreinte, donc immuables).
- * - Pages : réseau d'abord, copie en cache si le réseau échoue, sinon page « hors connexion ».
- *   Bibliothèque et fiches sont rendues par le serveur : la copie en cache contient la liste.
+ * - Pages : toujours le réseau ; seule une coupure affiche /offline.html. Jamais de copie de page
+ *   (elle pointerait vers des fichiers d'un ancien déploiement).
  * - Tout ce qui n'est pas du même domaine (PocketBase, etc.) ou pas en GET passe sans interception.
  * Incrémenter VERSION force le renouvellement des caches. */
-const VERSION = 'v4'
+const VERSION = 'v5'
 const PAGES = `qcm-pages-${VERSION}`
 const ASSETS = `qcm-assets-${VERSION}`
 const OFFLINE_URL = '/offline.html'
-const PRECACHE = ['/', '/bibliotheque/', '/editeur/', '/statistiques/', OFFLINE_URL, '/manifest.webmanifest', '/register-sw.js', '/favicon.svg', '/icon-192.png']
+const PRECACHE = [OFFLINE_URL, '/manifest.webmanifest', '/register-sw.js', '/favicon.svg', '/icon-192.png']
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -42,7 +42,7 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/_/')) return
 
   if (request.mode === 'navigate') {
-    event.respondWith(navigate(request, url))
+    event.respondWith(navigate(request))
     return
   }
 
@@ -60,32 +60,11 @@ self.addEventListener('fetch', (event) => {
   }
 })
 
-/** Au-delà, une page déjà visitée s'affiche depuis le cache plutôt que de laisser l'écran blanc. */
-const NAVIGATION_TIMEOUT_MS = 6000
-
-async function cachedPage(request, url) {
-  const cache = await caches.open(PAGES)
-  // Repli sur la page sans paramètres (?source=pwa, filtres de la bibliothèque…) : mieux que rien.
-  return (
-    (await cache.match(request)) ||
-    (await cache.match(url.pathname)) ||
-    (await cache.match(url.pathname.replace(/\/?$/, '/'))) ||
-    undefined
-  )
-}
-
-function navigate(request, url) {
-  const network = fetch(request).then((response) => {
-    if (response.ok) {
-      const copy = response.clone()
-      caches.open(PAGES).then((cache) => cache.put(request, copy))
-    }
-    return response
-  })
-  // Réseau qui traîne (connexion mobile endormie, Wi-Fi capricieux) : copie en cache si elle existe,
-  // sinon on continue d'attendre le réseau. La copie fraîche est rangée dès qu'elle arrive.
-  const slow = new Promise((resolve) => setTimeout(resolve, NAVIGATION_TIMEOUT_MS))
-    .then(() => cachedPage(request, url))
-    .then((cached) => cached || network)
-  return Promise.race([network, slow]).catch(async () => (await cachedPage(request, url)) || (await caches.match(OFFLINE_URL)) || Response.error())
+/**
+ * Pages : toujours le réseau. Une copie de page gardée en cache réclamerait des fichiers /_astro/
+ * d'un ancien déploiement et laisserait des pages vides ou des données absentes. Seul un vrai échec
+ * réseau (hors connexion) affiche la page « hors connexion ».
+ */
+function navigate(request) {
+  return fetch(request).catch(async () => (await caches.match(OFFLINE_URL)) || Response.error())
 }
