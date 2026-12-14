@@ -1,0 +1,140 @@
+version: 1
+meta:
+  title: 'Les figures de style : opposition et exagération'
+  subject: francais
+  level: 3e
+  difficulty: decouverte
+  chapter: L'opposition et l'exagération
+  language: fr
+  description: Apprends l'antithèse, l'oxymore, l'antiphrase, l'hyperbole et la litote, avec l'exemple du cours pour chaque réponse.
+questions:
+- id: q1
+  prompt: Quelle figure fait s'opposer deux mots ou deux expressions ?
+  choices:
+  - text: L'antithèse
+    correct: true
+  - text: La métaphore
+  - text: L'anaphore
+  - text: L'allégorie
+  hint: C'est une figure de l'opposition.
+  explanation: 'L''antithèse oppose deux mots ou deux expressions. Exemple : « J''ai su monter, j''ai su descendre ».'
+- id: q2
+  prompt: Dans « J'ai vu l'aube et l'ombre en mes cieux », quels mots s'opposent ?
+  choices:
+  - text: J'ai vu et mes cieux
+  - text: aube et ombre
+    correct: true
+  - text: l'aube et J'ai vu
+  - text: ombre et cieux
+  hint: Cherche deux mots de sens contraire.
+  explanation: 'L''aube évoque la lumière et l''ombre évoque l''obscurité. Ces deux mots s''opposent : c''est une antithèse.'
+- id: q3
+  prompt: Quelle figure rapproche deux termes normalement opposés ?
+  choices:
+  - text: L'antithèse
+  - text: L'oxymore
+    correct: true
+  - text: L'hyperbole
+  - text: L'énumération
+  hint: Les deux termes sont collés l'un à l'autre.
+  explanation: 'L''oxymore rapproche deux termes normalement antithétiques. Exemples : « le noir soleil de la mélancolie » ; « un mort-vivant ».'
+- id: q4
+  prompt: Dans quelle expression trouves-tu un oxymore ?
+  choices:
+  - text: Un ciel bleu
+  - text: Un mort-vivant
+    correct: true
+  - text: Un grand soleil
+  - text: Un vent glacé
+  hint: Cherche deux mots de sens contraire dans un même groupe.
+  explanation: '« Mort » et « vivant » sont des contraires réunis dans un seul groupe : c''est un oxymore. Un autre exemple du cours est « le noir soleil ».'
+- id: q5
+  prompt: Quelle figure exprime une idée par son contraire, avec ironie ?
+  choices:
+  - text: La litote
+  - text: L'oxymore
+  - text: L'antiphrase
+    correct: true
+  - text: L'antithèse
+  hint: Celui qui parle veut dire l'inverse de ses mots.
+  explanation: 'L''antiphrase est une expression ironique d''une idée par son contraire. Exemple : « Ah, tu es belle comme ça » veut dire « tu n''es pas belle du tout ».'
+- id: q6
+  prompt: Quelqu'un dit « Ah, tu es belle comme ça » à une personne en mauvais état. Que veut-il faire comprendre ?
+  choices:
+  - text: Que la personne est très belle
+  - text: Que la personne est fatiguée
+  - text: Que la personne est en retard
+  - text: Que la personne est laide
+    correct: true
+  hint: L'ironie fait entendre le contraire des mots.
+  explanation: 'Dans l''antiphrase, le sens est l''inverse des mots. Le cours donne la traduction : « tu n''es pas belle du tout ».'
+- id: q7
+  prompt: Quelle figure est une exagération qui dépasse la réalité ?
+  choices:
+  - text: L'hyperbole
+    correct: true
+  - text: La litote
+  - text: L'antiphrase
+  - text: L'allégorie
+  hint: Les mots sont plus forts que la réalité.
+  explanation: 'L''hyperbole est une exagération qui dépasse la réalité. Exemple du cours : « Tu es un génie ».'
+- id: q8
+  prompt: Quelle phrase contient une hyperbole ?
+  choices:
+  - text: Cette lettre est une catastrophe mondiale
+    correct: true
+  - text: Cette lettre est courte
+  - text: Cette lettre est arrivée hier
+  - text: Cette lettre est dans le tiroir
+  hint: Cherche l'expression la plus exagérée.
+  explanation: 'Une lettre ne peut pas être une catastrophe mondiale : l''expression dépasse la réalité. C''est la même idée que « Tu es un génie », qui exagère aussi.'
+- id: q9
+  prompt: Quelle figure consiste à dire le moins pour exprimer le plus ?
+  choices:
+  - text: L'hyperbole
+  - text: L'oxymore
+  - text: La litote
+    correct: true
+  - text: L'anaphore
+  hint: Les mots sont plus faibles que la pensée.
+  explanation: 'La litote dit le moins pour exprimer le plus. Exemple du cours : « Va, je ne te hais point », qui signifie « je t''aime ».'
+- id: q10
+  prompt: Quelle phrase est une litote qui exprime une grande beauté ?
+  choices:
+  - text: Ce paysage est le plus beau du monde entier
+  - text: Ce paysage est assez joli
+    correct: true
+  - text: Ce paysage est grand comme un pays
+  - text: Ce paysage est une féerie éternelle
+  hint: Les mots sont discrets mais laissent entendre beaucoup.
+  explanation: 'Dire « assez joli » pour un paysage magnifique est une façon discrète d''en dire beaucoup. Les autres phrases exagèrent : ce sont des hyperboles.'
+- id: q11
+  prompt: Quelle est la différence entre une antithèse et un oxymore ?
+  choices:
+  - text: L'oxymore réunit les deux contraires dans un seul groupe de mots
+    correct: true
+  - text: L'antithèse répète le même mot, l'oxymore le change
+  - text: L'antithèse est ironique, l'oxymore est un vrai conseil
+  - text: L'oxymore exagère, l'antithèse adoucit
+  hint: Compare où se trouvent les deux mots opposés.
+  explanation: 'Dans l''antithèse, deux mots ou expressions s''opposent : « monter » et « descendre ». Dans l''oxymore, les contraires sont rapprochés dans un même groupe : « noir soleil ».'
+- id: q12
+  prompt: Quelle est la différence entre une hyperbole et une litote ?
+  choices:
+  - text: L'hyperbole utilise un mot-outil, la litote une virgule
+  - text: L'hyperbole dit moins, la litote dit plus
+  - text: L'hyperbole oppose deux mots, la litote en répète un
+  - text: L'hyperbole dit plus, la litote dit moins
+    correct: true
+  hint: L'une exagère, l'autre atténue.
+  explanation: 'L''hyperbole dépasse la réalité : « Tu es un génie ». La litote dit le moins pour exprimer le plus : « Va, je ne te hais point ».'
+- id: q13
+  prompt: Quelle est la différence entre une antiphrase et une antithèse ?
+  choices:
+  - text: L'antiphrase répète un mot, l'antithèse répète un plan
+  - text: L'antiphrase est ironique et dit le contraire, l'antithèse oppose deux mots
+    correct: true
+  - text: L'antiphrase exagère, l'antithèse atténue
+  - text: L'antiphrase compare, l'antithèse personnifie
+  hint: Une figure change le sens, l'autre met deux sens face à face.
+  explanation: 'Dans l''antiphrase, « Ah, tu es belle comme ça » signifie l''inverse. Dans l''antithèse, deux termes opposés sont présents : « monter » et « descendre ».'

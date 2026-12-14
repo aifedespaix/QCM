@@ -1,0 +1,130 @@
+version: 1
+meta:
+  title: Les figures de style
+  subject: francais
+  level: 3e
+  difficulty: decouverte
+  chapter: La ressemblance
+  language: fr
+  description: 'Apprends les figures de la ressemblance : comparaison, métaphore, personnification, allégorie. Chaque réponse est expliquée avec l''exemple du cours.'
+questions:
+- id: q1
+  prompt: À quoi sert une figure de style ?
+  choices:
+  - text: À corriger les fautes d'orthographe d'un texte
+  - text: À résumer un texte en peu de mots
+  - text: À exprimer une idée ou un sentiment avec plus de force
+    correct: true
+  - text: À raconter une histoire dans l'ordre
+  hint: Pense à l'effet que l'auteur veut produire sur le lecteur.
+  explanation: Une figure de style est une façon d'exprimer une idée ou un sentiment en donnant de la force aux mots. Elle peut jouer sur le lexique ou sur la syntaxe des phrases.
+- id: q2
+  prompt: Quelle figure rapproche deux éléments à cause d'un point commun, grâce à un mot-outil ?
+  choices:
+  - text: La métaphore
+  - text: La comparaison
+    correct: true
+  - text: La personnification
+  - text: L'allégorie
+  hint: Le rapprochement est signalé par un petit mot.
+  explanation: 'La comparaison rapproche deux éléments qui ont un point commun. Exemple : « Elle avait des yeux pareils à des agates ».'
+- id: q3
+  prompt: Quel mot est un mot-outil de comparaison ?
+  choices:
+  - text: mais
+  - text: donc
+  - text: puis
+  - text: comme
+    correct: true
+  hint: Le cours cite « tel », « pareil à », « sembler ».
+  explanation: 'Les mots-outils de comparaison sont : comme, tel, sembler, pareil à... Dans « Ce champ de blé ressemble à un océan », le verbe « ressembler à » relie les deux éléments.'
+- id: q4
+  prompt: Comment s'appelle une comparaison sans mot-outil, avec un point commun évident ?
+  choices:
+  - text: L'oxymore
+  - text: La litote
+  - text: La métaphore
+    correct: true
+  - text: L'anaphore
+  hint: Elle est plus frappante que la comparaison.
+  explanation: 'La métaphore est une comparaison sans mot-outil. Exemple : « Les agathes de ses yeux brillaient ».'
+- id: q5
+  prompt: Dans « Cet océan de blé est superbe », comment sais-tu qu'il s'agit d'une métaphore ?
+  choices:
+  - text: Le champ est comparé à l'océan sans mot-outil
+    correct: true
+  - text: Le mot « comme » relie le champ à l'océan
+  - text: Le blé reçoit une action humaine
+  - text: Le même mot est répété au début
+  hint: Cherche un mot comme « comme » ou « pareil à » dans la phrase.
+  explanation: Le champ de blé et l'océan sont rapprochés directement, sans « comme » ni « ressembler à ». C'est la différence avec la comparaison « Ce champ de blé ressemble à un océan ».
+- id: q6
+  prompt: Quelle figure donne une forme humaine à une chose ou à un animal ?
+  choices:
+  - text: La personnification
+    correct: true
+  - text: La comparaison
+  - text: L'antiphrase
+  - text: L'hyperbole
+  hint: Le mot contient « personne ».
+  explanation: La personnification représente une chose ou un animal sous une forme humaine. C'est un cas particulier de la métaphore.
+- id: q7
+  prompt: Dans « Le vent mugissait dans les branches et hurlait sous les portes », qu'est-ce qui est personnifié ?
+  choices:
+  - text: Les branches
+  - text: Le vent
+    correct: true
+  - text: Les portes
+  - text: La nuit
+  hint: Qui fait des actions que seuls des êtres vivants font ?
+  explanation: 'Le vent « mugit » et « hurle » : ce sont des cris d''êtres vivants. Le vent reçoit donc un comportement vivant, c''est une personnification.'
+- id: q8
+  prompt: Quelle figure utilise un être vivant ou une chose pour représenter une idée ?
+  choices:
+  - text: La litote
+  - text: Le parallélisme
+  - text: L'énumération
+  - text: L'allégorie
+    correct: true
+  hint: Elle représente une idée abstraite par une image.
+  explanation: 'L''allégorie symbolise une idée par un être vivant ou une chose. Exemple : « La mort est souvent symbolisée par une femme armée d''une faux ».'
+- id: q9
+  prompt: Dans « La mort est souvent symbolisée par une femme armée d'une faux », quelle est l'idée représentée ?
+  choices:
+  - text: La femme
+  - text: La faux
+  - text: La mort
+    correct: true
+  - text: L'arme
+  hint: L'idée est ce que l'image veut faire comprendre.
+  explanation: La femme armée d'une faux est l'image. L'idée représentée est la mort. C'est le principe de l'allégorie.
+- id: q10
+  prompt: Quelle est la différence entre une comparaison et une métaphore ?
+  choices:
+  - text: La comparaison oppose deux idées, la métaphore les répète
+  - text: La comparaison exagère, la métaphore adoucit
+  - text: La comparaison a un mot-outil, la métaphore n'en a pas
+    correct: true
+  - text: La comparaison utilise des virgules, la métaphore un tiret
+  hint: Regarde si un petit mot relie les deux éléments.
+  explanation: « Elle avait des yeux pareils à des agates » est une comparaison avec « pareils à ». « Les agathes de ses yeux brillaient » est une métaphore sans mot-outil.
+- id: q11
+  prompt: Quelle est la différence entre une métaphore et une personnification ?
+  choices:
+  - text: La personnification est une comparaison avec « comme »
+  - text: La personnification donne une forme humaine, c'est un cas particulier de métaphore
+    correct: true
+  - text: La personnification oppose deux mots, la métaphore en répète un
+  - text: La personnification dit moins, la métaphore dit plus
+  hint: Une figure est incluse dans l'autre.
+  explanation: 'La métaphore rapproche deux éléments sans mot-outil. La personnification, cas particulier de la métaphore, représente une chose ou un animal sous une forme humaine : « le vent hurlait ».'
+- id: q12
+  prompt: Quelle est la différence entre une allégorie et une personnification ?
+  choices:
+  - text: L'allégorie représente une idée par une image, la personnification donne une forme humaine
+    correct: true
+  - text: L'allégorie répète un mot, la personnification répète une construction
+  - text: L'allégorie dit le moins, la personnification dit le plus
+  - text: L'allégorie oppose deux mots, la personnification les réunit
+  hint: Demande-toi quelle figure symbolise une idée.
+  explanation: 'L''allégorie symbolise une idée : la mort est représentée par une femme armée d''une faux. La personnification donne une forme humaine à une chose ou à un animal : le vent qui hurle.'

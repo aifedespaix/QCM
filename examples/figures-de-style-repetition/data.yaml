@@ -1,0 +1,120 @@
+version: 1
+meta:
+  title: 'Les figures de style : répétition et bilan'
+  subject: francais
+  level: 3e
+  difficulty: decouverte
+  chapter: La répétition et bilan des familles
+  language: fr
+  description: Apprends le parallélisme, l'anaphore et l'énumération, puis fais le bilan des quatre familles de figures de style.
+questions:
+- id: q1
+  prompt: Quelle figure répète la même construction dans deux phrases ou deux propositions ?
+  choices:
+  - text: L'anaphore
+  - text: Le parallélisme
+    correct: true
+  - text: L'allégorie
+  - text: La comparaison
+  hint: Ce sont les phrases qui se ressemblent, pas un mot.
+  explanation: 'Le parallélisme répète la même construction. Exemple : « cria-t-elle en lui jetant une pierre ; hurla-t-il en se précipitant vers elle ».'
+- id: q2
+  prompt: Dans « cria-t-elle en lui jetant une pierre ; hurla-t-il en se précipitant vers elle », que se répète-t-il ?
+  choices:
+  - text: Le même mot à la fin
+  - text: Un mot de sens contraire
+  - text: La même construction de phrase
+    correct: true
+  - text: Une liste de noms
+  hint: Compare l'ordre des mots dans les deux propositions.
+  explanation: 'Les deux propositions suivent le même plan : verbe, pronom, groupe « en + participe », complément. Cette répétition d''une construction est un parallélisme.'
+- id: q3
+  prompt: Quelle figure répète un mot ou une expression en tête de phrase ou de vers ?
+  choices:
+  - text: L'énumération
+  - text: Le parallélisme
+  - text: L'antiphrase
+  - text: L'anaphore
+    correct: true
+  hint: La répétition se trouve au tout début.
+  explanation: L'anaphore est un mot ou une expression répétés en tête de phrase ou de vers. Elle donne du rythme et insiste sur une idée.
+- id: q4
+  prompt: Dans « Où il se fixe, où il se lasse, où il s'assied, où il oublie de dîner », quel mot est répété au début de chaque groupe ?
+  choices:
+  - text: « il »
+  - text: « où »
+    correct: true
+  - text: « se »
+  - text: « de »
+  hint: Regarde le premier mot de chaque groupe séparé par une virgule.
+  explanation: 'Le mot « où » ouvre chaque groupe : c''est une anaphore. Les groupes sont aussi séparés par des virgules, ce qui forme une énumération.'
+- id: q5
+  prompt: Quelle figure juxtapose des mots ou des groupes séparés par des virgules ?
+  choices:
+  - text: L'oxymore
+  - text: La litote
+  - text: L'antithèse
+  - text: L'énumération
+    correct: true
+  hint: Elle est aussi appelée accumulation.
+  explanation: L'énumération, ou accumulation, juxtapose des éléments séparés par des virgules. Elle accélère le rythme, crée le suspense ou souligne l'abondance.
+- id: q6
+  prompt: Quel effet produit une énumération ?
+  choices:
+  - text: Elle ralentit le texte et le rend plus calme
+  - text: Elle accélère le rythme et souligne l'abondance
+    correct: true
+  - text: Elle transforme les mots en leur contraire
+  - text: Elle donne une forme humaine aux objets
+  hint: Pense à une longue liste lue à voix haute.
+  explanation: Selon le cours, l'énumération accélère le rythme, crée le suspense ou souligne l'abondance.
+- id: q7
+  prompt: Quelle est la différence entre une anaphore et un parallélisme ?
+  choices:
+  - text: L'anaphore répète un mot en début de phrase, le parallélisme répète une construction
+    correct: true
+  - text: L'anaphore répète une construction, le parallélisme répète un mot
+  - text: L'anaphore exagère, le parallélisme oppose deux mots
+  - text: L'anaphore compare, le parallélisme représente une idée
+  hint: Une figure répète un mot, l'autre répète un plan de phrase.
+  explanation: 'Anaphore : « où il se fixe, où il se lasse » répète « où » au début. Parallélisme : deux phrases ou propositions construites de la même façon.'
+- id: q8
+  prompt: Quelles sont les quatre familles de figures de style étudiées dans ce cours ?
+  choices:
+  - text: Ressemblance, opposition, répétition, exagération
+    correct: true
+  - text: Passé, présent, futur, conditionnel
+  - text: Description, narration, dialogue, argumentation
+  - text: Poésie, théâtre, roman, fable
+  hint: Chaque famille porte le nom de ce que la figure produit.
+  explanation: 'Le cours classe les figures en quatre familles : la ressemblance, l''opposition, la répétition et l''exagération.'
+- id: q9
+  prompt: Quelles deux figures appartiennent à la famille de l'exagération ?
+  choices:
+  - text: L'hyperbole et la litote
+    correct: true
+  - text: L'anaphore et la litote
+  - text: L'antiphrase et l'hyperbole
+  - text: L'oxymore et la litote
+  hint: Une figure exagère et l'autre adoucit.
+  explanation: Selon le cours, l'hyperbole et la litote sont les deux figures de l'exagération.
+- id: q10
+  prompt: Quelles trois figures appartiennent à la famille de la répétition ?
+  choices:
+  - text: Le parallélisme, l'oxymore, l'anaphore
+  - text: Le parallélisme, l'anaphore, l'énumération
+    correct: true
+  - text: L'antiphrase, l'anaphore, l'énumération
+  - text: Le parallélisme, la litote, l'énumération
+  hint: Trois figures sur les douze répètent quelque chose.
+  explanation: Les figures de la répétition sont le parallélisme, l'anaphore et l'énumération (ou accumulation).
+- id: q11
+  prompt: Quelles trois figures appartiennent à la famille de l'opposition ?
+  choices:
+  - text: L'antithèse, l'oxymore, l'antiphrase
+    correct: true
+  - text: L'antithèse, l'allégorie, l'antiphrase
+  - text: L'antithèse, l'oxymore, l'hyperbole
+  - text: La comparaison, l'oxymore, l'antiphrase
+  hint: Ces figures mettent en jeu des contraires.
+  explanation: Les figures de l'opposition sont l'antithèse, l'oxymore et l'antiphrase.
