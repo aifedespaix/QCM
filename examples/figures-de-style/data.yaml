@@ -1,0 +1,370 @@
+version: 1
+meta:
+  title: "Les figures de style"
+  subject: francais
+  level: 3e
+  difficulty: decouverte
+  chapter: "Les figures de style"
+  language: fr
+  description: "Apprends les 12 figures de style du cours : ressemblance, opposition, répétition et exagération. Chaque réponse est expliquée avec un exemple."
+questions:
+  - id: q1
+    prompt: "À quoi sert une figure de style ?"
+    choices:
+      - text: "À corriger les fautes d'orthographe d'un texte"
+      - text: "À résumer un texte en peu de mots"
+      - text: "À exprimer une idée ou un sentiment avec plus de force"
+        correct: true
+      - text: "À raconter une histoire dans l'ordre"
+    hint: "Pense à l'effet que l'auteur veut produire sur le lecteur."
+    explanation: "Une figure de style est une façon d'exprimer une idée ou un sentiment en donnant de la force aux mots. Elle peut jouer sur le lexique ou sur la syntaxe des phrases."
+  - id: q2
+    prompt: "Quelles sont les quatre familles de figures de style étudiées dans ce cours ?"
+    choices:
+      - text: "Ressemblance, opposition, répétition, exagération"
+        correct: true
+      - text: "Passé, présent, futur, conditionnel"
+      - text: "Description, narration, dialogue, argumentation"
+      - text: "Poésie, théâtre, roman, fable"
+    hint: "Chaque famille porte le nom de ce que la figure produit."
+    explanation: "Le cours classe les figures en quatre familles : la ressemblance, l'opposition, la répétition et l'exagération."
+  - id: q3
+    prompt: "Quelle figure rapproche deux éléments à cause d'un point commun, grâce à un mot-outil ?"
+    choices:
+      - text: "La métaphore"
+      - text: "La comparaison"
+        correct: true
+      - text: "La personnification"
+      - text: "L'allégorie"
+    hint: "Le rapprochement est signalé par un petit mot."
+    explanation: "La comparaison rapproche deux éléments qui ont un point commun. Exemple : « Elle avait des yeux pareils à des agates »."
+  - id: q4
+    prompt: "Quel mot est un mot-outil de comparaison ?"
+    choices:
+      - text: "mais"
+      - text: "donc"
+      - text: "puis"
+      - text: "comme"
+        correct: true
+    hint: "Le cours cite « tel », « pareil à », « sembler »."
+    explanation: "Les mots-outils de comparaison sont : comme, tel, sembler, pareil à... Dans « Ce champ de blé ressemble à un océan », le verbe « ressembler à » relie les deux éléments."
+  - id: q5
+    prompt: "Comment s'appelle une comparaison sans mot-outil, avec un point commun évident ?"
+    choices:
+      - text: "L'oxymore"
+      - text: "La litote"
+      - text: "La métaphore"
+        correct: true
+      - text: "L'anaphore"
+    hint: "Elle est plus frappante que la comparaison."
+    explanation: "La métaphore est une comparaison sans mot-outil. Exemple : « Les agathes de ses yeux brillaient »."
+  - id: q6
+    prompt: "Dans « Cet océan de blé est superbe », comment sais-tu qu'il s'agit d'une métaphore ?"
+    choices:
+      - text: "Le champ est comparé à l'océan sans mot-outil"
+        correct: true
+      - text: "Le mot « comme » relie le champ à l'océan"
+      - text: "Le blé reçoit une action humaine"
+      - text: "Le même mot est répété au début"
+    hint: "Cherche un mot comme « comme » ou « pareil à » dans la phrase."
+    explanation: "Le champ de blé et l'océan sont rapprochés directement, sans « comme » ni « ressembler à ». C'est la différence avec la comparaison « Ce champ de blé ressemble à un océan »."
+  - id: q7
+    prompt: "Quelle figure donne une forme humaine à une chose ou à un animal ?"
+    choices:
+      - text: "La personnification"
+        correct: true
+      - text: "La comparaison"
+      - text: "L'antiphrase"
+      - text: "L'hyperbole"
+    hint: "Le mot contient « personne »."
+    explanation: "La personnification représente une chose ou un animal sous une forme humaine. C'est un cas particulier de la métaphore."
+  - id: q8
+    prompt: "Dans « Le vent mugissait dans les branches et hurlait sous les portes », qu'est-ce qui est personnifié ?"
+    choices:
+      - text: "Les branches"
+      - text: "Le vent"
+        correct: true
+      - text: "Les portes"
+      - text: "La nuit"
+    hint: "Qui fait des actions que seuls des êtres vivants font ?"
+    explanation: "Le vent « mugit » et « hurle » : ce sont des cris d'êtres vivants. Le vent reçoit donc un comportement vivant, c'est une personnification."
+  - id: q9
+    prompt: "Quelle figure utilise un être vivant ou une chose pour représenter une idée ?"
+    choices:
+      - text: "La litote"
+      - text: "Le parallélisme"
+      - text: "L'énumération"
+      - text: "L'allégorie"
+        correct: true
+    hint: "Elle représente une idée abstraite par une image."
+    explanation: "L'allégorie symbolise une idée par un être vivant ou une chose. Exemple : « La mort est souvent symbolisée par une femme armée d'une faux »."
+  - id: q10
+    prompt: "Dans « La mort est souvent symbolisée par une femme armée d'une faux », quelle est l'idée représentée ?"
+    choices:
+      - text: "La femme"
+      - text: "La faux"
+      - text: "La mort"
+        correct: true
+      - text: "L'arme"
+    hint: "L'idée est ce que l'image veut faire comprendre."
+    explanation: "La femme armée d'une faux est l'image. L'idée représentée est la mort. C'est le principe de l'allégorie."
+  - id: q11
+    prompt: "Quelle figure fait s'opposer deux mots ou deux expressions ?"
+    choices:
+      - text: "L'antithèse"
+        correct: true
+      - text: "La métaphore"
+      - text: "L'anaphore"
+      - text: "L'allégorie"
+    hint: "C'est une figure de l'opposition."
+    explanation: "L'antithèse oppose deux mots ou deux expressions. Exemple : « J'ai su monter, j'ai su descendre »."
+  - id: q12
+    prompt: "Dans « J'ai vu l'aube et l'ombre en mes cieux », quels mots s'opposent ?"
+    choices:
+      - text: "J'ai vu et mes cieux"
+      - text: "aube et ombre"
+        correct: true
+      - text: "l'aube et J'ai vu"
+      - text: "ombre et cieux"
+    hint: "Cherche deux mots de sens contraire."
+    explanation: "L'aube évoque la lumière et l'ombre évoque l'obscurité. Ces deux mots s'opposent : c'est une antithèse."
+  - id: q13
+    prompt: "Quelle figure rapproche deux termes normalement opposés ?"
+    choices:
+      - text: "L'antithèse"
+      - text: "L'oxymore"
+        correct: true
+      - text: "L'hyperbole"
+      - text: "L'énumération"
+    hint: "Les deux termes sont collés l'un à l'autre."
+    explanation: "L'oxymore rapproche deux termes normalement antithétiques. Exemples : « le noir soleil de la mélancolie » ; « un mort-vivant »."
+  - id: q14
+    prompt: "Dans quelle expression trouves-tu un oxymore ?"
+    choices:
+      - text: "Un ciel bleu"
+      - text: "Un mort-vivant"
+        correct: true
+      - text: "Un grand soleil"
+      - text: "Un vent glacé"
+    hint: "Cherche deux mots de sens contraire dans un même groupe."
+    explanation: "« Mort » et « vivant » sont des contraires réunis dans un seul groupe : c'est un oxymore. Un autre exemple du cours est « le noir soleil »."
+  - id: q15
+    prompt: "Quelle figure exprime une idée par son contraire, avec ironie ?"
+    choices:
+      - text: "La litote"
+      - text: "L'oxymore"
+      - text: "L'antiphrase"
+        correct: true
+      - text: "L'antithèse"
+    hint: "Celui qui parle veut dire l'inverse de ses mots."
+    explanation: "L'antiphrase est une expression ironique d'une idée par son contraire. Exemple : « Ah, tu es belle comme ça » veut dire « tu n'es pas belle du tout »."
+  - id: q16
+    prompt: "Quelqu'un dit « Ah, tu es belle comme ça » à une personne en mauvais état. Que veut-il faire comprendre ?"
+    choices:
+      - text: "Que la personne est très belle"
+      - text: "Que la personne est fatiguée"
+      - text: "Que la personne est en retard"
+      - text: "Que la personne est laide"
+        correct: true
+    hint: "L'ironie fait entendre le contraire des mots."
+    explanation: "Dans l'antiphrase, le sens est l'inverse des mots. Le cours donne la traduction : « tu n'es pas belle du tout »."
+  - id: q17
+    prompt: "Quelle figure répète la même construction dans deux phrases ou deux propositions ?"
+    choices:
+      - text: "L'anaphore"
+      - text: "Le parallélisme"
+        correct: true
+      - text: "L'allégorie"
+      - text: "La comparaison"
+    hint: "Ce sont les phrases qui se ressemblent, pas un mot."
+    explanation: "Le parallélisme répète la même construction. Exemple : « cria-t-elle en lui jetant une pierre ; hurla-t-il en se précipitant vers elle »."
+  - id: q18
+    prompt: "Dans « cria-t-elle en lui jetant une pierre ; hurla-t-il en se précipitant vers elle », que se répète-t-il ?"
+    choices:
+      - text: "Le même mot à la fin"
+      - text: "Un mot de sens contraire"
+      - text: "La même construction de phrase"
+        correct: true
+      - text: "Une liste de noms"
+    hint: "Compare l'ordre des mots dans les deux propositions."
+    explanation: "Les deux propositions suivent le même plan : verbe, pronom, groupe « en + participe », complément. Cette répétition d'une construction est un parallélisme."
+  - id: q19
+    prompt: "Quelle figure répète un mot ou une expression en tête de phrase ou de vers ?"
+    choices:
+      - text: "L'énumération"
+      - text: "Le parallélisme"
+      - text: "L'antiphrase"
+      - text: "L'anaphore"
+        correct: true
+    hint: "La répétition se trouve au tout début."
+    explanation: "L'anaphore est un mot ou une expression répétés en tête de phrase ou de vers. Elle donne du rythme et insiste sur une idée."
+  - id: q20
+    prompt: "Dans « Où il se fixe, où il se lasse, où il s'assied, où il oublie de dîner », quel mot est répété au début de chaque groupe ?"
+    choices:
+      - text: "« il »"
+      - text: "« où »"
+        correct: true
+      - text: "« se »"
+      - text: "« de »"
+    hint: "Regarde le premier mot de chaque groupe séparé par une virgule."
+    explanation: "Le mot « où » ouvre chaque groupe : c'est une anaphore. Les groupes sont aussi séparés par des virgules, ce qui forme une énumération."
+  - id: q21
+    prompt: "Quelle figure juxtapose des mots ou des groupes séparés par des virgules ?"
+    choices:
+      - text: "L'oxymore"
+      - text: "La litote"
+      - text: "L'antithèse"
+      - text: "L'énumération"
+        correct: true
+    hint: "Elle est aussi appelée accumulation."
+    explanation: "L'énumération, ou accumulation, juxtapose des éléments séparés par des virgules. Elle accélère le rythme, crée le suspense ou souligne l'abondance."
+  - id: q22
+    prompt: "Quel effet produit une énumération ?"
+    choices:
+      - text: "Elle ralentit le texte et le rend plus calme"
+      - text: "Elle accélère le rythme et souligne l'abondance"
+        correct: true
+      - text: "Elle transforme les mots en leur contraire"
+      - text: "Elle donne une forme humaine aux objets"
+    hint: "Pense à une longue liste lue à voix haute."
+    explanation: "Selon le cours, l'énumération accélère le rythme, crée le suspense ou souligne l'abondance."
+  - id: q23
+    prompt: "Quelle figure est une exagération qui dépasse la réalité ?"
+    choices:
+      - text: "L'hyperbole"
+        correct: true
+      - text: "La litote"
+      - text: "L'antiphrase"
+      - text: "L'allégorie"
+    hint: "Les mots sont plus forts que la réalité."
+    explanation: "L'hyperbole est une exagération qui dépasse la réalité. Exemple du cours : « Tu es un génie »."
+  - id: q24
+    prompt: "Quelle phrase contient une hyperbole ?"
+    choices:
+      - text: "Cette lettre est une catastrophe mondiale"
+        correct: true
+      - text: "Cette lettre est courte"
+      - text: "Cette lettre est arrivée hier"
+      - text: "Cette lettre est dans le tiroir"
+    hint: "Cherche l'expression la plus exagérée."
+    explanation: "Une lettre ne peut pas être une catastrophe mondiale : l'expression dépasse la réalité. C'est la même idée que « Tu es un génie », qui exagère aussi."
+  - id: q25
+    prompt: "Quelle figure consiste à dire le moins pour exprimer le plus ?"
+    choices:
+      - text: "L'hyperbole"
+      - text: "L'oxymore"
+      - text: "La litote"
+        correct: true
+      - text: "L'anaphore"
+    hint: "Les mots sont plus faibles que la pensée."
+    explanation: "La litote dit le moins pour exprimer le plus. Exemple du cours : « Va, je ne te hais point », qui signifie « je t'aime »."
+  - id: q26
+    prompt: "Quelle phrase est une litote qui exprime une grande beauté ?"
+    choices:
+      - text: "Ce paysage est le plus beau du monde entier"
+      - text: "Ce paysage est assez joli"
+        correct: true
+      - text: "Ce paysage est grand comme un pays"
+      - text: "Ce paysage est une féerie éternelle"
+    hint: "Les mots sont discrets mais laissent entendre beaucoup."
+    explanation: "Dire « assez joli » pour un paysage magnifique est une façon discrète d'en dire beaucoup. Les autres phrases exagèrent : ce sont des hyperboles."
+  - id: q27
+    prompt: "Quelle est la différence entre une comparaison et une métaphore ?"
+    choices:
+      - text: "La comparaison oppose deux idées, la métaphore les répète"
+      - text: "La comparaison exagère, la métaphore adoucit"
+      - text: "La comparaison a un mot-outil, la métaphore n'en a pas"
+        correct: true
+      - text: "La comparaison utilise des virgules, la métaphore un tiret"
+    hint: "Regarde si un petit mot relie les deux éléments."
+    explanation: "« Elle avait des yeux pareils à des agates » est une comparaison avec « pareils à ». « Les agathes de ses yeux brillaient » est une métaphore sans mot-outil."
+  - id: q28
+    prompt: "Quelle est la différence entre une antithèse et un oxymore ?"
+    choices:
+      - text: "L'oxymore réunit les deux contraires dans un seul groupe de mots"
+        correct: true
+      - text: "L'antithèse répète le même mot, l'oxymore le change"
+      - text: "L'antithèse est ironique, l'oxymore est un vrai conseil"
+      - text: "L'oxymore exagère, l'antithèse adoucit"
+    hint: "Compare où se trouvent les deux mots opposés."
+    explanation: "Dans l'antithèse, deux mots ou expressions s'opposent : « monter » et « descendre ». Dans l'oxymore, les contraires sont rapprochés dans un même groupe : « noir soleil »."
+  - id: q29
+    prompt: "Quelle est la différence entre une hyperbole et une litote ?"
+    choices:
+      - text: "L'hyperbole utilise un mot-outil, la litote une virgule"
+      - text: "L'hyperbole dit moins, la litote dit plus"
+      - text: "L'hyperbole oppose deux mots, la litote en répète un"
+      - text: "L'hyperbole dit plus, la litote dit moins"
+        correct: true
+    hint: "L'une exagère, l'autre atténue."
+    explanation: "L'hyperbole dépasse la réalité : « Tu es un génie ». La litote dit le moins pour exprimer le plus : « Va, je ne te hais point »."
+  - id: q30
+    prompt: "Quelle est la différence entre une anaphore et un parallélisme ?"
+    choices:
+      - text: "L'anaphore répète un mot en début de phrase, le parallélisme répète une construction"
+        correct: true
+      - text: "L'anaphore répète une construction, le parallélisme répète un mot"
+      - text: "L'anaphore exagère, le parallélisme oppose deux mots"
+      - text: "L'anaphore compare, le parallélisme représente une idée"
+    hint: "Une figure répète un mot, l'autre répète un plan de phrase."
+    explanation: "Anaphore : « où il se fixe, où il se lasse » répète « où » au début. Parallélisme : deux phrases ou propositions construites de la même façon."
+  - id: q31
+    prompt: "Quelle est la différence entre une métaphore et une personnification ?"
+    choices:
+      - text: "La personnification est une comparaison avec « comme »"
+      - text: "La personnification donne une forme humaine, c'est un cas particulier de métaphore"
+        correct: true
+      - text: "La personnification oppose deux mots, la métaphore en répète un"
+      - text: "La personnification dit moins, la métaphore dit plus"
+    hint: "Une figure est incluse dans l'autre."
+    explanation: "La métaphore rapproche deux éléments sans mot-outil. La personnification, cas particulier de la métaphore, représente une chose ou un animal sous une forme humaine : « le vent hurlait »."
+  - id: q32
+    prompt: "Quelle est la différence entre une antiphrase et une antithèse ?"
+    choices:
+      - text: "L'antiphrase répète un mot, l'antithèse répète un plan"
+      - text: "L'antiphrase est ironique et dit le contraire, l'antithèse oppose deux mots"
+        correct: true
+      - text: "L'antiphrase exagère, l'antithèse atténue"
+      - text: "L'antiphrase compare, l'antithèse personnifie"
+    hint: "Une figure change le sens, l'autre met deux sens face à face."
+    explanation: "Dans l'antiphrase, « Ah, tu es belle comme ça » signifie l'inverse. Dans l'antithèse, deux termes opposés sont présents : « monter » et « descendre »."
+  - id: q33
+    prompt: "Quelle est la différence entre une allégorie et une personnification ?"
+    choices:
+      - text: "L'allégorie représente une idée par une image, la personnification donne une forme humaine"
+        correct: true
+      - text: "L'allégorie répète un mot, la personnification répète une construction"
+      - text: "L'allégorie dit le moins, la personnification dit le plus"
+      - text: "L'allégorie oppose deux mots, la personnification les réunit"
+    hint: "Demande-toi quelle figure symbolise une idée."
+    explanation: "L'allégorie symbolise une idée : la mort est représentée par une femme armée d'une faux. La personnification donne une forme humaine à une chose ou à un animal : le vent qui hurle."
+  - id: q34
+    prompt: "Quelles deux figures appartiennent à la famille de l'exagération ?"
+    choices:
+      - text: "L'hyperbole et la litote"
+        correct: true
+      - text: "L'anaphore et la litote"
+      - text: "L'antiphrase et l'hyperbole"
+      - text: "L'oxymore et la litote"
+    hint: "Une figure exagère et l'autre adoucit."
+    explanation: "Selon le cours, l'hyperbole et la litote sont les deux figures de l'exagération."
+  - id: q35
+    prompt: "Quelles trois figures appartiennent à la famille de la répétition ?"
+    choices:
+      - text: "Le parallélisme, l'oxymore, l'anaphore"
+      - text: "Le parallélisme, l'anaphore, l'énumération"
+        correct: true
+      - text: "L'antiphrase, l'anaphore, l'énumération"
+      - text: "Le parallélisme, la litote, l'énumération"
+    hint: "Trois figures sur les douze répètent quelque chose."
+    explanation: "Les figures de la répétition sont le parallélisme, l'anaphore et l'énumération (ou accumulation)."
+  - id: q36
+    prompt: "Quelles trois figures appartiennent à la famille de l'opposition ?"
+    choices:
+      - text: "L'antithèse, l'oxymore, l'antiphrase"
+        correct: true
+      - text: "L'antithèse, l'allégorie, l'antiphrase"
+      - text: "L'antithèse, l'oxymore, l'hyperbole"
+      - text: "La comparaison, l'oxymore, l'antiphrase"
+    hint: "Ces figures mettent en jeu des contraires."
+    explanation: "Les figures de l'opposition sont l'antithèse, l'oxymore et l'antiphrase."
